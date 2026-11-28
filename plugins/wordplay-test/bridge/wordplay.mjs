@@ -36275,7 +36275,7 @@ init_define_WORDPLAY_ENGINE();
 
 // packages/player/src/bridge/site.ts
 init_define_WORDPLAY_ENGINE();
-var PREVIEW_BUILD = false ? "source" : "b89a28935c89";
+var PREVIEW_BUILD = false ? "source" : "04a5faf4977c";
 function modelOf(value) {
   const one = value;
   return one && typeof one.model === "string" && one.model ? { model: one.model, effort: typeof one.effort === "string" ? one.effort : null } : null;
@@ -64586,6 +64586,11 @@ function srcsetOf(value) {
     return { url: url2, rest: rest.join(" ") };
   });
 }
+function srcsetMapped(value, change) {
+  const parts = srcsetOf(value).map(({ url: url2, rest }) => ({ url: url2, next: change(url2), rest }));
+  if (parts.every(({ url: url2, next }) => next === url2)) return value;
+  return parts.map(({ next, rest }) => [next, rest].filter(Boolean).join(" ")).join(", ");
+}
 function rewriteReferences(document2, change) {
   let changed = false;
   const swap = (url2, link = false) => {
@@ -64605,12 +64610,8 @@ function rewriteReferences(document2, change) {
     }
   for (const element of Array.from(document2.querySelectorAll("[srcset]"))) {
     const value = element.getAttribute("srcset") ?? "";
-    const parts = srcsetOf(value).map(({ url: url2, rest }) => ({ url: url2, next: swap(url2), rest }));
-    if (parts.some(({ url: url2, next }) => next !== url2))
-      element.setAttribute(
-        "srcset",
-        parts.map(({ next, rest }) => [next, rest].filter(Boolean).join(" ")).join(", ")
-      );
+    const next = srcsetMapped(value, swap);
+    if (next !== value) element.setAttribute("srcset", next);
   }
   for (const element of Array.from(document2.querySelectorAll("[style]"))) {
     const value = element.getAttribute("style") ?? "";
