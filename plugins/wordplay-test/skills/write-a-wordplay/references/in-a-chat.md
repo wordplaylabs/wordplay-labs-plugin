@@ -192,16 +192,15 @@ failed. What the command changed, the script writes in the block's
 `data-state`, and keeps in the block's store (Scripts), so a page drawn
 again shows it.
 
-**What the tutor reads at each turn.** The blocks of what is given and its
-announcements; what the page told it since its last turn (`tell`); what
-the reader worked out on a calculator, where the page has one
-(`data-calculator`, under What Wordplay adds); the calls of its own that
-failed since, at most 5; the context; and each waiting
-reveal and calculator key, by id and condition, a reveal with its
-blocks, so the tutor knows what it holds back. Where a reader is
-in the wordplay is never in the file: it follows from the conversation.
-With no conversation, where there is no tutor to give anything, a host
-gives every reveal.
+**What the tutor reads at each turn.** A prompt the same every turn: the
+context; the page as written, every reveal given, each block named; and
+each reveal and calculator key, by id and condition. With each reader's
+message, kept with it: what changed on the page since, and now and then
+all of it; what the page told it (`tell`) or announced; what the reader
+worked out on a calculator (`data-calculator`); its calls that failed, at
+most 5. Where a reader is in the wordplay is never in the
+file: it follows from the conversation. With no conversation, where there
+is no tutor to give anything, a host gives every reveal.
 
 ## Privacy
 

@@ -1661,6 +1661,9 @@ var MAX_OPENING = 400;
 var MAX_KEYS = 12;
 var WORDPLAY_VERSION = "1";
 var MAX_TURNS = 40;
+var TUTOR_MESSAGES = 60;
+var TUTOR_DROP = 30;
+var TUTOR_CHARS = 2e5;
 var MAX_TUTOR_MESSAGE = 4e3;
 var MAX_PICTURE = 5 * 1024 * 1024;
 var FOLDER_TYPES = {
@@ -36275,7 +36278,7 @@ init_define_WORDPLAY_ENGINE();
 
 // packages/player/src/bridge/site.ts
 init_define_WORDPLAY_ENGINE();
-var PREVIEW_BUILD = false ? "source" : "04a5faf4977c";
+var PREVIEW_BUILD = false ? "source" : "3bd3e54c0934";
 function modelOf(value) {
   const one = value;
   return one && typeof one.model === "string" && one.model ? { model: one.model, effort: typeof one.effort === "string" ? one.effort : null } : null;
@@ -36773,12 +36776,12 @@ function readSharedJson(text3) {
       problems.push(`The shared block's "${key3}" is true or false.`);
   const tally = [];
   if (sent.tally !== void 0) {
-    const named = Array.isArray(sent.tally) ? sent.tally : [sent.tally];
-    if (named.length > MAX_FIELDS)
+    const named2 = Array.isArray(sent.tally) ? sent.tally : [sent.tally];
+    if (named2.length > MAX_FIELDS)
       problems.push(
-        `The shared block's "tally" names ${named.length} fields; it may name ${MAX_FIELDS}.`
+        `The shared block's "tally" names ${named2.length} fields; it may name ${MAX_FIELDS}.`
       );
-    for (const name of named.slice(0, MAX_FIELDS)) {
+    for (const name of named2.slice(0, MAX_FIELDS)) {
       const field = typeof name === "string" ? fields?.[name] : void 0;
       if (!field)
         problems.push(`The shared block's "tally" names "${String(name)}", which is not a field.`);
@@ -48871,6 +48874,7 @@ function commandProblems(body2) {
 }
 
 // packages/format/src/blocks.ts
+var MET = "data-met";
 var MAX_TABLE_ROWS = 20;
 var MAX_PICTURES = 20;
 var squash3 = (text3) => text3.replace(/\s+/g, " ").trim();
@@ -48937,8 +48941,8 @@ function isCustom(element) {
   if (READ.has(tag) || pictureIn(element)) return false;
   if (["table", "details", "output", "hr", "br", "figure"].includes(tag)) return false;
   if (BOXES.has(tag)) {
-    const named = element.hasAttribute("class") || element.hasAttribute("id");
-    return named && !Array.from(element.children).some((one) => READ.has(tagOf(one)));
+    const named2 = element.hasAttribute("class") || element.hasAttribute("id");
+    return named2 && !Array.from(element.children).some((one) => READ.has(tagOf(one)));
   }
   return true;
 }
@@ -49111,10 +49115,14 @@ function withExtras(block, element) {
     ...styledAway(element) || hidByItself(element) ? { hidden: true } : {}
   };
 }
-function blocksOfElement(element, reading) {
+function blocksOfElement(element, within) {
   if (skipped(element)) return [];
   const tag = tagOf(element);
-  const finish = (block) => [withExtras(block, element)];
+  const met = element.getAttribute(MET);
+  const reading = met ? { ...within, part: met } : within;
+  const finish = (block) => [
+    { ...withExtras(block, element), ...reading.part ? { in: reading.part } : {} }
+  ];
   if (element.hasAttribute("data-chat"))
     return finish({
       kind: "chat",
@@ -49156,14 +49164,14 @@ function blocksOfElement(element, reading) {
     return finish({ kind: "control", text: "" });
   if (isCustom(element)) {
     const description = descriptionOf(element);
-    const named = description ? "" : squash3(element.getAttribute("aria-label") ?? "");
+    const named2 = description ? "" : squash3(element.getAttribute("aria-label") ?? "");
     const words3 = description ? "" : wordsIn(element);
     const state = squash3(element.getAttribute("data-state") ?? "");
     if (!description && !words3 && !state && !element.matches(DRAWN) && !element.querySelector(DRAWN) && !codeOf(element).trim() && controlsIn(element).length)
-      return finish({ kind: "control", text: named });
+      return finish({ kind: "control", text: named2 });
     return finish({
       kind: "custom",
-      text: description || [named, words3].filter(Boolean).join(": "),
+      text: description || [named2, words3].filter(Boolean).join(": "),
       ...description ? {} : { undescribed: true },
       ...state && state.length <= MAX_STATE ? { state } : {}
     });
@@ -49194,7 +49202,12 @@ function blocksIn2(holder, reading = readingOf(holder)) {
   const out = [];
   let loose = "";
   const flush = () => {
-    if (squash3(loose)) out.push({ kind: "text", text: squash3(loose) });
+    if (squash3(loose))
+      out.push({
+        kind: "text",
+        text: squash3(loose),
+        ...reading.part ? { in: reading.part } : {}
+      });
     loose = "";
   };
   for (const child of Array.from(holder.childNodes)) {
@@ -49238,13 +49251,6 @@ function pageBlocks(body2, current = 0) {
       children: blocksIn2(section, reading)
     }))
   ];
-}
-function partBlocks(element) {
-  const copy = element.cloneNode(true);
-  for (const inner2 of Array.from(copy.querySelectorAll("[data-context], [data-expect]")))
-    inner2.remove();
-  copy.removeAttribute("data-expect");
-  return blocksOfElement(copy, readingOf(element));
 }
 function headOf(block) {
   const words2 = JSON.stringify(block.text);
@@ -49356,8 +49362,8 @@ function conditionOf(element) {
 }
 var squash4 = (text3) => text3.replace(/\s+/g, " ").trim();
 function nameOfElement(element, fallback) {
-  const named = squash4(element.getAttribute("data-name") ?? "");
-  if (named) return named;
+  const named2 = squash4(element.getAttribute("data-name") ?? "");
+  if (named2) return named2;
   const label = squash4(element.getAttribute("aria-label") ?? "");
   if (label) return label;
   const heading = element.querySelector("h1, h2, h3, h4, h5, h6");
@@ -49593,7 +49599,7 @@ var SILENT_ATTRIBUTES = /* @__PURE__ */ new Set(["data-progress", "data-skip"]);
 function nearlyKnown(attribute3) {
   if (KNOWN_ATTRIBUTES.includes(attribute3) || attribute3 in RETIRED_ATTRIBUTES || SILENT_ATTRIBUTES.has(attribute3))
     return null;
-  const close3 = KNOWN_ATTRIBUTES.find((known) => distance(attribute3, known) <= 2);
+  const close3 = KNOWN_ATTRIBUTES.find((known2) => distance(attribute3, known2) <= 2);
   if (close3) return close3;
   if (attribute3.startsWith("data-wordplay")) return "data-wordplay";
   return null;
@@ -49626,10 +49632,10 @@ function readableProblems(wordplay) {
         retired.add(attribute3.name);
         problems.push(RETIRED_ATTRIBUTES[attribute3.name]);
       }
-      const known = nearlyKnown(attribute3.name);
-      if (known)
+      const known2 = nearlyKnown(attribute3.name);
+      if (known2)
         problems.push(
-          `${attribute3.name} on a ${describe3(element)} is not an attribute Wordplay knows. Did you mean ${known}?`
+          `${attribute3.name} on a ${describe3(element)} is not an attribute Wordplay knows. Did you mean ${known2}?`
         );
     }
     if (element.tagName.toLowerCase() === "script" && /\bdocument\.wordplay\??\.(keep|kept)\b/.test(element.textContent ?? "") && !retired.has("keep")) {
@@ -49855,13 +49861,13 @@ function notesProblems(wordplay) {
     problems.push(
       `Notes for the tutor are read from the start, so the condition on this ${describe3(waits.element)} only leads its text. Write the moment in front of its note, in the general notes or the chat's.`
     );
-  const control = notes.some(
+  const control2 = notes.some(
     (note) => [note, ...Array.from(note.querySelectorAll("*"))].some((one) => {
       const role = roleOf(one);
       return CONTROL_TAGS.has(one.tagName.toLowerCase()) || role !== null && role !== "link" && CONTROL_ROLES.has(role);
     })
   );
-  if (control)
+  if (control2)
     problems.push(
       "A control inside the tutor's notes is one nobody can use: the reader never sees it, and the tutor reads notes as text. Put it on the page, named, and the tutor can set it."
     );
@@ -49882,7 +49888,7 @@ function regions(wordplay) {
 }
 function unseenControls(region) {
   const unnamed = [];
-  let named = false;
+  let named2 = false;
   let live = false;
   const visit2 = (element) => {
     for (const child of Array.from(element.children)) {
@@ -49890,14 +49896,14 @@ function unseenControls(region) {
       if (isLive(child)) live = true;
       const role = roleOf(child);
       if (role && CONTROL_ROLES.has(role) || child.tagName.toLowerCase() === "canvas") {
-        if (nameOf(child)) named = true;
+        if (nameOf(child)) named2 = true;
         else unnamed.push(child);
       }
       visit2(child);
     }
   };
   visit2(region.element);
-  if (named || live || !unnamed.length) return [];
+  if (named2 || live || !unnamed.length) return [];
   return [
     `${region.name}, ${unnamed.length === 1 ? `a ${describe3(unnamed[0])} has` : `${unnamed.length} controls have`} no accessible name, and nothing there is named or live, so the tutor cannot see what it does. Name it with a label or aria-label, or add a live status line.`
   ];
@@ -49907,10 +49913,10 @@ function storeProblems(wordplay) {
   const { body: body2 } = wordplay;
   const code = Array.from(body2.querySelectorAll("script")).map((one) => one.textContent ?? "").join("\n");
   const ids = new Set(Array.from(body2.querySelectorAll("[id]")).map((one) => one.id));
-  const named = /* @__PURE__ */ new Set();
+  const named2 = /* @__PURE__ */ new Set();
   for (const found of code.matchAll(/\bstore\(\s*(["'`])([^"'`]+)\1\s*\)/g)) {
-    if (named.has(found[2])) continue;
-    named.add(found[2]);
+    if (named2.has(found[2])) continue;
+    named2.add(found[2]);
     if (!ids.has(found[2]))
       problems.push(
         `A script keeps a store for "${found[2]}", and no block has that id. Give the block id="${found[2]}", or name the store for the block's id.`
@@ -49950,8 +49956,8 @@ function keepsStore(block, scripts) {
 }
 function codeFor(element, scripts) {
   const id = element.getAttribute("id");
-  const named = id ? scripts.filter((one) => one.includes(id)) : [];
-  return [codeOf(element), ...named].join("\n");
+  const named2 = id ? scripts.filter((one) => one.includes(id)) : [];
+  return [codeOf(element), ...named2].join("\n");
 }
 var keepsState = (code) => /dataset\.state|data-state|"state"\]/.test(code);
 function undescribedElements(wordplay) {
@@ -49983,8 +49989,8 @@ function undescribedElements(wordplay) {
 }
 function whichElement(element) {
   const id = element.getAttribute("id");
-  const named = element.getAttribute("class")?.trim().split(/\s+/)[0];
-  return `${describe3(element)}${id ? ` "${id}"` : named ? ` "${named}"` : ""}`;
+  const named2 = element.getAttribute("class")?.trim().split(/\s+/)[0];
+  return `${describe3(element)}${id ? ` "${id}"` : named2 ? ` "${named2}"` : ""}`;
 }
 function publishableProblems(wordplay, source) {
   const problems = [];
@@ -64657,7 +64663,7 @@ function stripDocument(document2) {
 var CONDITION_ATTRIBUTES = ["data-expect"];
 
 // packages/format/src/reader.ts
-var MET = "data-met";
+var MET2 = "data-met";
 function loadingLater(wordplay) {
   const first = wordplay.pages[0]?.element;
   if (first)
@@ -64747,7 +64753,7 @@ function slotted(wordplay, given, order = []) {
   contained(wordplay, given, order);
   for (const part of wordplay.slotted) {
     if (given.has(part.id)) {
-      if (part.kind !== "key") part.element.setAttribute(MET, part.id);
+      if (part.kind !== "key") part.element.setAttribute(MET2, part.id);
       for (const name of CONDITION_ATTRIBUTES) part.element.removeAttribute(name);
       continue;
     }
@@ -65045,8 +65051,8 @@ function callsLanded(turns, ids) {
 }
 function blockName(block) {
   const squash6 = (text3) => text3.replace(/\s+/g, " ").trim();
-  const named = squash6(block.getAttribute("data-name") ?? "");
-  if (named) return named;
+  const named2 = squash6(block.getAttribute("data-name") ?? "");
+  if (named2) return named2;
   const label = squash6(block.getAttribute("aria-label") ?? "");
   if (label) return label;
   const heading = block.querySelector("h1, h2, h3, h4, h5, h6, legend, caption");
@@ -65135,6 +65141,313 @@ init_define_WORDPLAY_ENGINE();
 
 // packages/player/src/lib/tutor-envelope.ts
 init_define_WORDPLAY_ENGINE();
+
+// packages/player/src/lib/page-note.ts
+init_define_WORDPLAY_ENGINE();
+var FULL_EVERY = 5;
+function asData(line) {
+  let was;
+  let now = line;
+  do {
+    was = now;
+    now = was.replace(/<\/?\s*browser\s*>/gi, "");
+  } while (now !== was);
+  return now;
+}
+var asLine = (line) => asData(line).replace(/\s*\n\s*/g, " ").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function keyed(blocks) {
+  const counts = /* @__PURE__ */ new Map();
+  const out = [];
+  const visit2 = (list, depth) => {
+    for (const block of list) {
+      const scope = block.in ?? "";
+      const n = (counts.get(scope) ?? 0) + 1;
+      counts.set(scope, n);
+      out.push({ key: scope ? `${scope}/b${n}` : `b${n}`, block, depth, scope });
+      if (block.children) visit2(block.children, depth + 1);
+    }
+  };
+  visit2(blocks, 0);
+  return out;
+}
+var MOST_COMPARED = 2e3;
+function named(written2, blocks) {
+  const now = [];
+  const visit2 = (list, depth) => {
+    for (const block of list) {
+      now.push({ block, depth, scope: block.in ?? "" });
+      if (block.children) visit2(block.children, depth + 1);
+    }
+  };
+  visit2(blocks, 0);
+  const reading = /* @__PURE__ */ new Map();
+  const read = (one) => {
+    let had = reading.get(one.block);
+    if (had === void 0) reading.set(one.block, had = isOf(one.block, false).join("\n"));
+    return `${one.depth}:${had}`;
+  };
+  const same = (a, b) => read(a) === read(b);
+  const out = [];
+  const scopes = [...new Set(now.map((one) => one.scope))];
+  for (const scope of scopes) {
+    const was = written2.filter((one) => one.scope === scope);
+    const is3 = now.filter((one) => one.scope === scope);
+    const pairs = [];
+    if (was.length * is3.length <= MOST_COMPARED * MOST_COMPARED) {
+      const run2 = Array.from(
+        { length: was.length + 1 },
+        () => new Array(is3.length + 1).fill(0)
+      );
+      for (let w2 = was.length - 1; w2 >= 0; w2--)
+        for (let i3 = is3.length - 1; i3 >= 0; i3--)
+          run2[w2][i3] = same(was[w2], is3[i3]) ? run2[w2 + 1][i3 + 1] + 1 : Math.max(run2[w2 + 1][i3], run2[w2][i3 + 1]);
+      for (let w2 = 0, i3 = 0; w2 < was.length && i3 < is3.length; )
+        if (same(was[w2], is3[i3])) pairs.push([w2++, i3++]);
+        else if (run2[w2 + 1][i3] >= run2[w2][i3 + 1]) w2++;
+        else i3++;
+    }
+    let w = 0;
+    let i2 = 0;
+    const scopeKey = (n) => scope ? `${scope}/b${n}` : `b${n}`;
+    for (const [pw, pi] of [...pairs, [was.length, is3.length]]) {
+      let after2 = w > 0 ? was[w - 1].key : scopeKey(0);
+      let added = 0;
+      for (; i2 < pi; i2++) {
+        if (w < pw) {
+          out.push({ key: was[w].key, block: is3[i2].block, rewritten: true });
+          after2 = was[w].key;
+          w++;
+        } else out.push({ key: `${after2}+${++added}`, block: is3[i2].block, rewritten: true });
+      }
+      w = pw;
+      if (pi < is3.length) {
+        out.push({ key: was[pw].key, block: is3[pi].block, rewritten: false });
+        w = pw + 1;
+        i2 = pi + 1;
+      }
+    }
+  }
+  return out;
+}
+var CONTROL = /^(\S+ "(?:[^"\\]|\\.)*"(?: with a calculator)?)(.*)$/;
+function control(line) {
+  const found = CONTROL.exec(line);
+  return found ? { is: found[1], now: found[2].trim() } : { is: line, now: "" };
+}
+function isOf(block, controls = true, picture2 = false) {
+  const bare = {
+    ...block,
+    state: void 0,
+    hidden: void 0,
+    // **A picture is numbered as the written page numbers it** (`picturesOf`), in the
+    // prompt alone: the frame numbers the page as it is, which a part shown renumbers.
+    picture: picture2 ? block.picture : void 0,
+    children: void 0,
+    // A chat reads "(folded)" unless it is open: neither, here.
+    open: block.kind === "chat" ? true : void 0,
+    controls: controls ? block.controls?.map((line) => control(line).is) : void 0
+  };
+  const lines = blocksText([bare]);
+  if (block.kind === "fold") lines[0] = lines[0].replace(/ \((?:open|closed)\)$/, "");
+  return lines.map(asData);
+}
+function nowOf(block) {
+  const parts = [];
+  if (block.state)
+    parts.push(`Now: ${block.kind === "custom" ? JSON.stringify(block.state) : block.state}`);
+  if (block.kind === "page" && block.open) parts.push("open, in front of them");
+  if (block.kind === "chat" && !block.open) parts.push("folded");
+  if (block.kind === "fold" && block.open) parts.push("open");
+  if (block.hidden) parts.push("hidden by the page");
+  for (const line of block.controls ?? []) {
+    const { is: is3, now } = control(line);
+    if (now) parts.push(`${is3} ${now}`);
+  }
+  return asData(parts.join("; "));
+}
+var partsOf = (wordplay) => wordplay.parts.filter((part) => part.condition !== null);
+var writtenPartIds = (wordplay) => partsOf(wordplay).map((part) => part.id);
+var written = /* @__PURE__ */ new Map();
+function writtenBlocks(wordplay, source) {
+  const had = written.get(source);
+  if (had) return had;
+  const blocks = pageBlocks(readerDocument(source, writtenPartIds(wordplay)).body);
+  if (written.size > 20) written.clear();
+  written.set(source, blocks);
+  return blocks;
+}
+function writtenText(blocks) {
+  return keyed(blocks).flatMap(({ key: key3, block, depth }) => {
+    const pad2 = "  ".repeat(depth);
+    const [head, ...rest] = isOf(block, true, true);
+    return [`${pad2}- [${key3}] ${head.replace(/^- /, "")}`, ...rest.map((line) => `${pad2}${line}`)];
+  });
+}
+function shownNow(wordplay, source, view) {
+  const blocks = view.blocks?.length ? view.blocks : pageBlocks(readerDocument(source, view.held).body);
+  const out = {};
+  for (const { key: key3, block, rewritten } of named(keyed(writtenBlocks(wordplay, source)), blocks)) {
+    const now = nowOf(block);
+    const line = rewritten ? `reads now: ${isOf(block).join("\n").replace(/^- /, "")}${now ? `
+    ${now}` : ""}` : now;
+    if (line) out[key3] = line;
+  }
+  const given = givenParts(wordplay, view.held);
+  const waiting = new Set(waitingParts(wordplay, view.held).map((part) => part.id));
+  for (const part of partsOf(wordplay))
+    out[`part:${part.id}`] = given.has(part.id) ? "shown" : waiting.has(part.id) ? "waiting" : "not yet";
+  return out;
+}
+function known(before2) {
+  let lines = {};
+  let since = -1;
+  let heard = [];
+  for (const turn of before2) {
+    const note = turn.role === "user" ? turn.page : void 0;
+    if (!note) continue;
+    if (note.full) {
+      lines = { ...note.lines };
+      since = 0;
+    } else {
+      for (const [key3, line] of Object.entries(note.lines)) {
+        if (line) lines[key3] = line;
+        else delete lines[key3];
+      }
+      since = since < 0 ? FULL_EVERY : since + 1;
+    }
+    if (note.heard) heard = note.heard;
+  }
+  return { lines, since, heard };
+}
+function newlyAnnounced(heard, now) {
+  for (let overlap = Math.min(heard.length, now.length); overlap > 0; overlap--) {
+    const tail = heard.slice(-overlap);
+    if (tail.every((line, at) => line === now[at])) return now.slice(overlap);
+  }
+  return now;
+}
+function calculationLine({ on, line, value, error: error62, put }) {
+  const shown = line.replace(/\s*\*\s*/g, " \xD7 ");
+  const gave = value !== void 0 ? `${shown} = ${value}` : `${shown} gave no value: ${error62}`;
+  return `for "${on}": ${gave}${put ? ", put in it" : ""}`;
+}
+function pageNote(wordplay, source, view, before2) {
+  const was = known(before2);
+  const now = shownNow(wordplay, source, view);
+  const full = was.since < 0 || was.since >= FULL_EVERY - 1;
+  const lines = {};
+  if (full) Object.assign(lines, now);
+  else {
+    for (const [key3, line] of Object.entries(now)) if (was.lines[key3] !== line) lines[key3] = line;
+    for (const key3 of Object.keys(was.lines)) if (!(key3 in now)) lines[key3] = "";
+  }
+  const announced = view.announced ?? [];
+  const said2 = [
+    ...(view.told ?? []).slice(-MAX_TOLD).map((line) => `The page told you, and they have not seen it: ${asLine(line)}`),
+    ...(view.failed ?? []).slice(-MAX_FAILURES).map((line) => `Your call that failed: ${asLine(line)}`),
+    ...(view.calculations ?? []).slice(-MAX_CALCULATIONS).filter((one) => !one.seen).map((one) => `They worked out on a calculator ${asLine(calculationLine(one))}`),
+    ...newlyAnnounced(was.heard, announced).map((line) => `Announced: ${asLine(line)}`)
+  ];
+  return {
+    ...full ? { full: true } : {},
+    lines,
+    ...said2.length ? { said: said2 } : {},
+    ...announced.length ? { heard: announced } : {}
+  };
+}
+function inOrder([a], [b]) {
+  const rank = (key3) => key3.startsWith("part:") ? 2 : key3.includes("/") ? 1 : 0;
+  if (rank(a) !== rank(b)) return rank(a) - rank(b);
+  const pieces = (key3) => key3.split(/(\d+)/);
+  const [x, y] = [pieces(a), pieces(b)];
+  for (let at = 0; at < Math.min(x.length, y.length); at++) {
+    if (x[at] === y[at]) continue;
+    const numbers = at % 2 === 1;
+    return numbers ? Number(x[at]) - Number(y[at]) || (x[at] < y[at] ? -1 : 1) : x[at] < y[at] ? -1 : 1;
+  }
+  return x.length - y.length;
+}
+function noteText(note) {
+  const entries2 = Object.entries(note.lines).sort(inOrder);
+  const line = ([key3, value]) => {
+    const name = key3.startsWith("part:") ? `Part ${key3.slice(5)}` : `[${key3}]`;
+    if (!value) return `- ${name} is no longer on the page`;
+    const [first, ...rest] = asData(value).split("\n");
+    return [`- ${name} ${first}`, ...rest.map((one) => `  ${one}`)].join("\n");
+  };
+  return [
+    "<browser>",
+    ...entries2.length ? [
+      note.full ? "Their page now, everything on it that changes:" : "On their page since your last message:",
+      ...entries2.map(line)
+    ] : [note.full ? "Nothing on their page changes." : "Nothing changed on their page."],
+    ...(note.said ?? []).map((one) => `- ${asData(one)}`),
+    "</browser>"
+  ].join("\n");
+}
+function spoken(turns) {
+  return turns.map(
+    ({ page: page2, ...turn }) => turn.role === "user" ? {
+      ...turn,
+      content: page2 ? `${asData(turn.content)}
+
+${noteText(page2)}` : asData(turn.content)
+    } : turn
+  );
+}
+var MAX_LINE = 6e4;
+function readNote(value) {
+  if (!value || typeof value !== "object") return void 0;
+  const sent = value;
+  const strings = (list, most) => (Array.isArray(list) ? list : []).filter((one) => typeof one === "string").slice(0, most).map((one) => one.slice(0, 4e3));
+  const lines = {};
+  if (sent.lines && typeof sent.lines === "object") {
+    for (const [key3, line] of Object.entries(sent.lines).slice(0, 4e3))
+      if (/^[A-Za-z0-9_:./+-]{1,200}$/.test(key3) && typeof line === "string")
+        lines[key3] = line.slice(0, MAX_LINE);
+  }
+  const said2 = strings(sent.said, 100);
+  const heard = strings(sent.heard, 40);
+  return {
+    ...sent.full === true ? { full: true } : {},
+    lines,
+    ...said2.length ? { said: said2 } : {},
+    ...heard.length ? { heard } : {}
+  };
+}
+function withEarlier(turn, before2) {
+  const note = turn.page;
+  if (!note || note.full || !before2.some((one) => one.role === "user" && one.page?.full))
+    return turn;
+  const { lines } = known([...before2, turn]);
+  return { ...turn, page: { ...note, full: true, lines } };
+}
+function tutorWindow(kept, {
+  letGo = 0,
+  most = TUTOR_MESSAGES,
+  drop = TUTOR_DROP,
+  chars = TUTOR_CHARS
+} = {}) {
+  const said2 = spoken(kept);
+  const messages = said2.flatMap((turn, at) => turn.role === "user" ? [at] : []);
+  const total = letGo + messages.length;
+  const turnOf2 = (place) => place <= letGo ? 0 : messages[place - letGo];
+  const sizeFrom = (at) => said2.slice(at).reduce((all, turn) => all + turn.content.length, 0);
+  let from = total > most ? Math.ceil((total - most) / drop) * drop : 0;
+  while (from < total && sizeFrom(turnOf2(from)) > chars) from += drop;
+  let start = turnOf2(from);
+  if (from >= total) {
+    start = messages.at(-1) ?? said2.length;
+    for (let n = messages.length - 2; n >= 0 && sizeFrom(messages[n]) <= chars; n--)
+      start = messages[n];
+  }
+  while (start < kept.length && kept[start].role === "assistant") start++;
+  if (start >= kept.length) return [];
+  const first = withEarlier(kept[start], kept.slice(0, start));
+  return spoken([first, ...kept.slice(start + 1)]);
+}
+
+// packages/player/src/lib/tutor-envelope.ts
 var MAX_ANNOUNCED = 40;
 var MAX_TOLD = 20;
 var MAX_CALCULATIONS = 20;
@@ -65146,18 +65459,14 @@ function tutorEnvelope(wordplay, source, title, view) {
       const chat = wordplay.chats.find((one) => one.element.contains(context.element))?.name;
       return { id: context.id, text: context.text, ...chat ? { chat } : {} };
     }),
-    waiting: waitingParts(wordplay, view.held).filter((part) => part.condition !== null).map((part) => ({
+    parts: wordplay.parts.filter((part) => part.condition !== null).map((part) => ({
       id: part.id,
       kind: part.kind,
-      ...part.kind === "reveal" ? { name: part.name, blocks: partBlocks(part.element) } : {},
-      ...part.kind === "key" ? { name: part.label } : {},
-      condition: part.condition
+      ...part.kind === "reveal" ? { name: part.name } : { name: part.label },
+      condition: part.condition,
+      ...part.parent ? { inside: part.parent.id } : {}
     })),
-    blocks: view.blocks?.length ? view.blocks : pageBlocks(readerDocument(source, view.held).body),
-    announced: (view.announced ?? []).slice(-MAX_ANNOUNCED),
-    told: (view.told ?? []).slice(-MAX_TOLD),
-    failed: (view.failed ?? []).slice(-MAX_FAILURES),
-    calculations: (view.calculations ?? []).slice(-MAX_CALCULATIONS),
+    blocks: writtenBlocks(wordplay, source),
     pictures: view.pictures ?? 0,
     share: wordplay.shared?.tutor ? fieldsInWords(wordplay.shared.fields) : null,
     report: view.report ?? false,
@@ -65180,43 +65489,15 @@ var WHAT = {
   reveal: (name) => `The part "${name}"`,
   key: (name) => `The calculator key "${name}"`
 };
-function calculationLine({ on, line, value, error: error62, put, seen }) {
-  const shown = line.replace(/\s*\*\s*/g, " \xD7 ");
-  const gave = value !== void 0 ? `${shown} = ${value}` : `${shown} gave no value: ${error62}`;
-  return `- for "${on}": ${gave}${put ? ", put in it" : ""}${seen ? "" : " (new)"}`;
-}
-function whereIn(blocks) {
-  const pages = blocks.filter((block) => block.kind === "page");
-  const at = pages.findIndex((block) => block.open);
-  if (pages.length < 2 || at < 0) return "";
-  const name = pages[at].text;
-  return `page ${at + 1} of ${pages.length}${name && name !== `Page ${at + 1}` ? `, "${name}"` : ""}`;
-}
-function asData(line) {
-  let was;
-  let now = line;
-  do {
-    was = now;
-    now = was.replace(/<\/?\s*browser\s*>/gi, "");
-  } while (now !== was);
-  return now;
-}
-var asLine = (line) => asData(line).replace(/\s*\n\s*/g, " ").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 function envelopeBindings(envelope) {
   return {
     title: envelope.title,
     context: envelope.context.map((one) => `${one.id}${one.chat ? ` (the chat "${one.chat}" alone)` : ""}: ${one.text}`).join("\n\n"),
-    waiting: envelope.waiting.flatMap((one) => [
-      `- ${WHAT[one.kind](one.name ?? "")}: \`${one.id}.show()\` when ${one.condition}`,
-      ...blocksText(one.blocks ?? [], 1).map(asData)
-    ]),
-    page: blocksText(envelope.blocks).map(asData),
+    parts: envelope.parts.map(
+      (one) => `- ${one.id}: ${WHAT[one.kind](one.name ?? "")}${one.inside ? `, inside ${one.inside}` : ""}; \`${one.id}.show()\` when ${one.condition}`
+    ),
+    page: writtenText(envelope.blocks),
     pictures: envelope.pictures > 0,
-    where: whereIn(envelope.blocks),
-    announced: envelope.announced.map((line) => `- ${asLine(line)}`),
-    told: envelope.told.map((line) => `- ${asLine(line)}`),
-    failed: (envelope.failed ?? []).map((line) => `- ${asLine(line)}`),
-    calculations: envelope.calculations.map((one) => asLine(calculationLine(one))),
     share: envelope.share,
     report: envelope.report,
     openings: envelope.openings.map((line) => `- ${line}`)
@@ -65375,6 +65656,8 @@ function readBlocks(value) {
       if (commands.length) kept.commands = commands;
       if (typeof block.id === "string" && /^[A-Za-z_][\w-]{0,99}$/.test(block.id))
         kept.id = block.id;
+      if (typeof block.in === "string" && /^[A-Za-z0-9_:.-]{1,100}$/.test(block.in))
+        kept.in = block.in;
       if (typeof block.state === "string") kept.state = take(block.state.slice(0, MAX_STATE * 4));
       if (count2(block.level)) kept.level = count2(block.level);
       if (count2(block.of)) kept.of = count2(block.of);
@@ -65525,19 +65808,25 @@ function localRoutes({ source, meta: meta4, trials: trials2, ask, folder }) {
       return json2(429, { error: PAGE_SAYS_REFUSED });
     const before2 = find3(sent.conversationId);
     const id = before2?.id ?? (typeof sent.conversationId === "string" && sent.conversationId ? sent.conversationId : newId());
-    const turns = [
-      ...turnsBeforeEdit(before2?.turns ?? [], sent.replaces),
-      { role: "user", content: message }
-    ];
+    const earlier = turnsBeforeEdit(before2?.turns ?? [], sent.replaces);
     const held = before2?.held ?? [];
     const file2 = source();
+    const view = readView(sent);
+    const turns = [
+      ...earlier,
+      {
+        role: "user",
+        content: message,
+        page: pageNote(parseWordplay(file2), file2, { held, ...view }, earlier)
+      }
+    ];
     const response = await ask(
       {
         conversationId: id,
         source: file2,
         messages: turns,
         held,
-        ...readView(sent),
+        ...view,
         sent
       },
       init?.signal
@@ -66025,8 +66314,8 @@ function tikzDrawer(deps) {
   const recleaned = /* @__PURE__ */ new Map();
   return async (source) => {
     const hash2 = createHash("sha256").update(source.trim()).digest("hex");
-    const known = failed2.get(hash2);
-    if (known !== void 0) return { error: known };
+    const known2 = failed2.get(hash2);
+    if (known2 !== void 0) return { error: known2 };
     let clean2 = recleaned.get(hash2);
     if (clean2 === void 0) {
       const cached2 = await deps.store.get(hash2);
@@ -66071,8 +66360,8 @@ var engineDir = () => join4(cacheDir(), "engine");
 var installing2 = /* @__PURE__ */ new Map();
 function ensureEngine() {
   const dir = engineDir();
-  const known = installing2.get(dir);
-  if (known) return known;
+  const known2 = installing2.get(dir);
+  if (known2) return known2;
   const install = (async () => {
     const stamp = join4(dir, "installed.json");
     const wanted = JSON.stringify(ENGINE);
@@ -66654,13 +66943,14 @@ var MAX_BUILD_MESSAGE = 3e4;
 var TRIAL_TURNS = 30;
 var TRIAL_CHARS = 2e3;
 var BUILD_MAX_TOKENS = 8e3;
-function readTurns(value, maxLength) {
+function readTurns(value, maxLength, { notes = false, most = MAX_TURNS } = {}) {
   return (Array.isArray(value) ? value : []).filter(
     (turn) => typeof turn === "object" && turn !== null && typeof turn.content === "string"
-  ).map((turn) => ({
-    role: turn.role === "assistant" ? "assistant" : "user",
-    content: turn.content.slice(0, maxLength)
-  })).slice(-MAX_TURNS);
+  ).map((turn) => {
+    const role = turn.role === "assistant" ? "assistant" : "user";
+    const page2 = notes && role === "user" ? readNote(turn.page) : void 0;
+    return { role, content: turn.content.slice(0, maxLength), ...page2 ? { page: page2 } : {} };
+  }).slice(-most);
 }
 function readChanges(value) {
   return (Array.isArray(value) ? value : []).filter(
@@ -66812,13 +67102,25 @@ function tutorMeasure(envelope) {
   const of = (keys2) => Math.max(0, whole - lengthWithout(envelope, keys2));
   const context = of(["context"]);
   const page2 = of(["page"]);
-  const waiting = of(["waiting"]);
-  const activity = of(["announced", "told", "calculations"]);
-  return { rules: whole - context - page2 - waiting - activity, context, page: page2, waiting, activity };
+  const waiting = of(["parts"]);
+  return { rules: whole - context - page2 - waiting, context, page: page2, waiting };
 }
-function tutorTurn(wordplay, source, title, view) {
+function withNote(wordplay, source, view, conversation) {
+  const last = conversation.at(-1);
+  if (last?.role !== "user" || last.page) return conversation;
+  const before2 = conversation.slice(0, -1);
+  return [...before2, { ...last, page: pageNote(wordplay, source, view, before2) }];
+}
+function tutorTurn(wordplay, source, title, view, conversation = []) {
   const envelope = tutorEnvelope(wordplay, source, title, view);
-  return { parts: tutorParts(envelope), envelope, measure: tutorMeasure(envelope) };
+  const kept = withNote(wordplay, source, view, conversation);
+  return {
+    parts: tutorParts(envelope),
+    envelope,
+    measure: tutorMeasure(envelope),
+    kept,
+    messages: spoken(kept)
+  };
 }
 
 // packages/player/src/lib/simulate.ts
@@ -66971,16 +67273,20 @@ async function simulate(source, persona, id, host) {
       if (!reader || DONE.test(reader)) break;
       const { content: message, page: where } = inTheirChat(reader.slice(0, MAX_TUTOR_MESSAGE));
       pageOf.set(turns.length, where);
-      turns.push({ role: "user", content: message });
-      host.send({ role: "user", content: message, page: where });
-      const pictures = await host.pictures?.(held) ?? [];
       const blocks = pageBlocks(readerDocument(source, held).body, onPage - 1);
+      turns.push({
+        role: "user",
+        content: message,
+        page: pageNote(wordplay, source, { held, blocks }, turns)
+      });
+      host.send({ role: "user", content: message, page: where });
+      const pictures = await host.pictures?.() ?? [];
       const promptFor = (count2) => tutorTurn(wordplay, source, title, { held, blocks, pictures: count2 });
       const { parts, measure } = promptFor(pictures.length);
       const tutor = await host.ask({
         who: "tutor",
         system: parts,
-        messages: turns,
+        messages: tutorWindow(turns),
         maxTokens: TUTOR_MAX_TOKENS,
         measure,
         pictures,
@@ -67349,13 +67655,19 @@ function tryTutor(s, sent, response) {
   const file2 = typeof sent.file === "string" ? sent.file : "";
   if (!file2.trim()) return json3(response, 400, { error: "There is no wordplay to try yet." });
   if (file2.length > MAX_FILE) return json3(response, 413, { error: "The wordplay is too long." });
-  const messages = readTurns(sent.messages, MAX_MESSAGE);
-  if (messages[messages.length - 1]?.role !== "user") {
+  const conversation = readTurns(sent.messages, MAX_MESSAGE, { notes: true });
+  if (conversation[conversation.length - 1]?.role !== "user") {
     return json3(response, 400, { error: "Say something." });
   }
   const held = (Array.isArray(sent.held) ? sent.held : []).filter((one) => typeof one === "string").slice(0, 2e3);
   const wordplay = parseWordplay(file2);
-  const { parts } = tutorTurn(wordplay, file2, titleOf(wordplay), { held, ...readView(sent) });
+  const { parts, messages } = tutorTurn(
+    wordplay,
+    file2,
+    titleOf(wordplay),
+    { held, ...readView(sent) },
+    conversation
+  );
   const settings = withChoice(settingsOf(s), choicesOf(s), sent.tutor);
   const reply = replyOn(settings, { system: parts, messages });
   return streamTo(s, response, reply, "The tutor");
@@ -67453,9 +67765,9 @@ async function picture(s, request, response) {
     });
   }
 }
-function turnOf(s, { dir, stem }, source, id, messages, view, choice) {
+function turnOf(s, { dir, stem }, source, id, conversation, view, choice) {
   const wordplay = parseWordplay(source);
-  const { parts } = tutorTurn(wordplay, source, titleOf(wordplay), view);
+  const { parts, messages } = tutorTurn(wordplay, source, titleOf(wordplay), view, conversation);
   const before2 = readTrial(dir, stem, id);
   const resume = Boolean(
     before2 && before2.turns.length > 0 && before2.turns.length === messages.length - 1
@@ -67671,11 +67983,11 @@ function page(s, response) {
   ];
   if (existsSync7(join8(s.options.player, "creator.js"))) {
     const guide = `${s.options.site.replace(/\/$/, "")}/create/how`.replace(/"/g, "&quot;");
-    const named = (title || "Wordplay").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const named2 = (title || "Wordplay").replace(/&/g, "&amp;").replace(/</g, "&lt;");
     return response.end(
       [
         ...head,
-        `<title>${named}</title>`,
+        `<title>${named2}</title>`,
         '<link rel="stylesheet" href="/preview/creator.css"></head>',
         `<body><div id="creator" data-guide="${guide}"><p class="px-4 py-6 text-[14px]">Opening the wordplay\u2026</p></div>`,
         '<script type="module" src="/preview/creator.js"></script>',
@@ -68082,28 +68394,28 @@ function controlNamed(document2, name) {
   return null;
 }
 function operate(document2, { name, value }) {
-  const control = controlNamed(document2, name);
-  if (!control) return `Nothing on the page is a control named "${name}".`;
-  if (control.hasAttribute("disabled") || control.getAttribute("aria-disabled") === "true")
+  const control2 = controlNamed(document2, name);
+  if (!control2) return `Nothing on the page is a control named "${name}".`;
+  if (control2.hasAttribute("disabled") || control2.getAttribute("aria-disabled") === "true")
     return `"${name}" is disabled.`;
-  const tag = control.tagName.toLowerCase();
-  const type = (control.getAttribute("type") ?? "").toLowerCase();
+  const tag = control2.tagName.toLowerCase();
+  const type = (control2.getAttribute("type") ?? "").toLowerCase();
   const checkable = tag === "input" && (type === "checkbox" || type === "radio");
   if (value === void 0) {
     if (checkable) {
-      toggleChecked(document2, control, !control.hasAttribute("checked"));
+      toggleChecked(document2, control2, !control2.hasAttribute("checked"));
       return null;
     }
-    const pressed = control.getAttribute("aria-pressed");
+    const pressed = control2.getAttribute("aria-pressed");
     if (pressed === "true" || pressed === "false")
-      control.setAttribute("aria-pressed", pressed === "true" ? "false" : "true");
-    const expanded = control.getAttribute("aria-expanded");
+      control2.setAttribute("aria-pressed", pressed === "true" ? "false" : "true");
+    const expanded = control2.getAttribute("aria-expanded");
     if (expanded === "true" || expanded === "false")
-      control.setAttribute("aria-expanded", expanded === "true" ? "false" : "true");
+      control2.setAttribute("aria-expanded", expanded === "true" ? "false" : "true");
     return null;
   }
   if (tag === "select") {
-    const options = Array.from(control.querySelectorAll("option"));
+    const options = Array.from(control2.querySelectorAll("option"));
     const option = options.find(
       (one) => matchKey(one.textContent ?? "") === matchKey(value) || matchKey(one.getAttribute("value") ?? "") === matchKey(value)
     );
@@ -68113,29 +68425,29 @@ function operate(document2, { name, value }) {
     return null;
   }
   if (checkable) {
-    toggleChecked(document2, control, !/^(false|no|off|unchecked)$/i.test(value.trim()));
+    toggleChecked(document2, control2, !/^(false|no|off|unchecked)$/i.test(value.trim()));
     return null;
   }
   if (tag === "textarea") {
-    control.textContent = value;
+    control2.textContent = value;
     return null;
   }
   if (tag === "input") {
-    control.setAttribute("value", value);
+    control2.setAttribute("value", value);
     return null;
   }
-  return `"${name}" is a ${roleOf(control)}, which takes no value.`;
+  return `"${name}" is a ${roleOf(control2)}, which takes no value.`;
 }
-function toggleChecked(document2, control, want) {
-  if (want && control.getAttribute("type")?.toLowerCase() === "radio") {
-    const group = control.getAttribute("name");
+function toggleChecked(document2, control2, want) {
+  if (want && control2.getAttribute("type")?.toLowerCase() === "radio") {
+    const group = control2.getAttribute("name");
     if (group) {
       for (const other of Array.from(document2.querySelectorAll(`input[type="radio"]`)))
         if (other.getAttribute("name") === group) other.removeAttribute("checked");
     }
   }
-  if (want) control.setAttribute("checked", "");
-  else control.removeAttribute("checked");
+  if (want) control2.setAttribute("checked", "");
+  else control2.removeAttribute("checked");
 }
 function simulatedBlocks(source, held, operations) {
   const document2 = readerDocument(source, held);
@@ -68575,9 +68887,9 @@ server.registerTool(
     },
     annotations: TRIAL
   },
-  async ({ trial, control, value }) => {
+  async ({ trial, control: control2, value }) => {
     try {
-      const done = preview.act(trial, control, value);
+      const done = preview.act(trial, control2, value);
       return say2(
         [`${done.line}.`, ...done.changes, `
 The page now reads:
