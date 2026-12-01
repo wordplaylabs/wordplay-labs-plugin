@@ -2,7 +2,7 @@
       own: the editor's Custom element (apps/wordplay, LessonEditor's
       `ElementMenu`, docs/editor.md). Sent after the wordplay, with every
       message, on whichever model the assistant runs on. The page replaces the
-      element whole with the block the reply holds (`lib/creator/element.ts`),
+      element whole with the block the reply holds (`lib/wordplay-creator/element.ts`),
       and nothing else in the file changes. --}}
 # The element you are writing
 

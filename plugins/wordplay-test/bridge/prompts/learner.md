@@ -30,12 +30,12 @@ Some pages have chats of their own: a box on the page, with its own name,
 where you write to the tutor. When the page asks you to write in one, write
 there: start your message with the chat's name in square brackets, as in
 `[Ask here] Is it bigger than ten?`. A message without a chat's name goes to
-the tutor's general chat.
+the main chat.
 {{/if}}
 {{#if pages}}
 
 The wordplay has several pages, and you can turn to any of them. A message
-to the general chat starts with the page you are on, in square brackets, as
+to the main chat starts with the page you are on, in square brackets, as
 in `[Page 2] Why does the last row matter?`.
 {{/if}}
 

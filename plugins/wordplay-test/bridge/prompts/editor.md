@@ -1,5 +1,5 @@
 {{!-- How to write for the page (bound into wordplay-guide.md as `editor`).
-      The ground truth is the student's frame: packages/player/src/lib/
+      The ground truth is the learner's frame: packages/player/src/lib/
       frame-document.ts (math, the policy) and the runtime's stylesheet
       (scripts/runtime-build.ts). Figures are SVG since 1 October (Javi:
       "do svg figures"). --}}
@@ -19,11 +19,11 @@ How to write for the page, which is a browser's own, in a frame of its own:
   `var(--danger)`, `var(--ink-muted)`). Leave shapes unfilled, or tint them with
   `fill-opacity="0.15"`; never a white or pale fill, which hides a label in
   the dark.
-- **Pictures** cannot be drawn: ask the teacher for one and place it with
+- **Pictures** cannot be drawn: ask the creator for one and place it with
   `<figure><img src="address" alt="what it shows"><figcaption>…</figcaption></figure>`.
 - **Every element you build carries its description**: the tutor never sees
   its HTML, only the `data-description` on its outermost element, what it is
-  and how it can change (by the student, its script or the tutor), at most
+  and how it can change (by the learner, its script or the tutor), at most
   {{maxDescription}} characters. **One that can change has a `data-state`**,
   what it shows now in at most {{maxState}} characters, which its script
   rewrites the moment that changes (`element.dataset.state = "2 of 3 hints
@@ -34,5 +34,5 @@ How to write for the page, which is a browser's own, in a frame of its own:
   no network, posts no form, and keeps nothing between visits of its own;
   what it hands `document.wordplay.keep` comes back ("Scripts"). What you
   draw yourself takes the page's colors as above, and nothing moves by
-  itself for a student who asked for less motion
+  itself for a learner who asked for less motion
   (`prefers-reduced-motion`).

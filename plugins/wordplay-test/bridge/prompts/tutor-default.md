@@ -2,10 +2,10 @@
 
 The tutor's fixed prompt keeps one rule, that it talks about the page and
 nothing else (tutor.md). How it answers is the teacher's, and this is what
-we recommend: every new wordplay starts with it in the general chat's
-Notes for the tutor (apps/wordplay/src/lib/creator/blank-file.ts), the
-builder's guide starts every wordplay's notes from it (wordplay-guide.md,
-bound as `tutorDefault`), and the wordplays written before it were given it
+we recommend: every new wordplay starts with it in the main chat's
+Notes for the tutor (packages/player/src/lib/new-wordplay.ts), the
+wordplay guide shows that starter file whole (wordplay-guide.md, bound as
+`starter`), and the wordplays written before it were given it
 once (apps/wordplay/src/lib/migrate.ts). A teacher changes or deletes any
 of it.
 
@@ -13,7 +13,11 @@ It is written to the tutor, since the tutor reads it, and is plain
 paragraphs, since the notes box keeps nothing else: one paragraph each,
 separated by a blank line. The first paragraph says what follows; the
 second is what the migration looks for to know a file has it already, so
-change it only with the migration gone. --}}
+change it only with the migration gone. The paragraph on the answer is the
+one the guide leaves out of a wordplay with no answer to reach (#163), and
+Wordplay Creator knows the notes without it by its first words
+(apps/wordplay/src/lib/wordplay-creator/tutor-notes.ts), so change them together, and
+change none of its words while wordplays keep them as they were. --}}
 How to answer:
 
 Keep it a conversation, not an essay: two or three short, warm sentences about what they just said, not about the topic. Use the words they have met by this point; a term or a topic they have not met is introduced in a sentence, or left out.

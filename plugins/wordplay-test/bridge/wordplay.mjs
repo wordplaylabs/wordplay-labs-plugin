@@ -36278,7 +36278,7 @@ init_define_WORDPLAY_ENGINE();
 
 // packages/player/src/bridge/site.ts
 init_define_WORDPLAY_ENGINE();
-var PREVIEW_BUILD = false ? "source" : "3bd3e54c0934";
+var PREVIEW_BUILD = false ? "source" : "7b375e1028fb";
 function modelOf(value) {
   const one = value;
   return one && typeof one.model === "string" && one.model ? { model: one.model, effort: typeof one.effort === "string" ? one.effort : null } : null;
@@ -36333,7 +36333,7 @@ function roleSettings(role, site2) {
   const siteEffort = siteModel && site2?.effort && EFFORTS.includes(site2.effort) ? site2.effort : null;
   const ownModel = process.env[`WORDPLAY_${role.toUpperCase()}_MODEL`]?.trim();
   const ownEffort = process.env[`WORDPLAY_${role.toUpperCase()}_EFFORT`]?.trim();
-  const from = (own2, fromSite) => own2 ? "author" : fromSite ? "site" : "default";
+  const from = (own2, fromSite) => own2 ? "creator" : fromSite ? "site" : "default";
   const fallback = role === "builder" ? DEFAULT_BUILDER_MODEL : TUTOR_DEFAULT_MODEL;
   return {
     command: process.env.WORDPLAY_CLAUDE || "claude",
@@ -36376,8 +36376,8 @@ function withChoice(settings, choices, choice) {
   const offered = choices.models.find((one) => one.id === model);
   return {
     ...settings,
-    ...offered ? { model: offered.id, modelFrom: offered.site ? "site" : "author" } : {},
-    ...typeof effort === "string" && EFFORTS.includes(effort) ? { effort, effortFrom: "author" } : {}
+    ...offered ? { model: offered.id, modelFrom: offered.site ? "site" : "creator" } : {},
+    ...typeof effort === "string" && EFFORTS.includes(effort) ? { effort, effortFrom: "creator" } : {}
   };
 }
 function modelName(model) {
@@ -36393,7 +36393,7 @@ function tutorWords(settings) {
     return `${lead}, as on the site, ${tail}`;
   }
   if (settings.modelFrom === "site") {
-    const effort = settings.effortFrom === "author" ? "the effort yours" : settings.siteSetsNoEffort ? "the effort the preview's own, since the site sets none" : "the effort the preview's own";
+    const effort = settings.effortFrom === "creator" ? "the effort yours" : settings.siteSetsNoEffort ? "the effort the preview's own, since the site sets none" : "the effort the preview's own";
     return `${lead} (the site's model, ${effort}), ${tail}`;
   }
   return `${lead}, ${tail}`;
@@ -36899,849 +36899,34 @@ function countsOver(block, values) {
 
 // packages/format/src/adds.ts
 init_define_WORDPLAY_ENGINE();
-var DECLARATIONS = ["data-chat", "data-pages"];
-function addsOf(wordplay) {
-  const has = (name) => wordplay.body?.hasAttribute(name) ?? false;
-  return { chat: has("data-chat"), pages: has("data-pages") };
-}
-var isChatLink = (id) => id === "chat";
 
-// packages/format/src/blocks.ts
+// packages/format/src/scripts.ts
 init_define_WORDPLAY_ENGINE();
-
-// packages/format/src/names.ts
-init_define_WORDPLAY_ENGINE();
-
-// node_modules/dom-accessibility-api/dist/index.mjs
-init_define_WORDPLAY_ENGINE();
-
-// node_modules/dom-accessibility-api/dist/accessible-description.mjs
-init_define_WORDPLAY_ENGINE();
-
-// node_modules/dom-accessibility-api/dist/accessible-name-and-description.mjs
-init_define_WORDPLAY_ENGINE();
-
-// node_modules/dom-accessibility-api/dist/polyfills/array.from.mjs
-init_define_WORDPLAY_ENGINE();
-var toStr = Object.prototype.toString;
-function isCallable(fn) {
-  return typeof fn === "function" || toStr.call(fn) === "[object Function]";
-}
-function toInteger(value) {
-  var number4 = Number(value);
-  if (isNaN(number4)) {
-    return 0;
-  }
-  if (number4 === 0 || !isFinite(number4)) {
-    return number4;
-  }
-  return (number4 > 0 ? 1 : -1) * Math.floor(Math.abs(number4));
-}
-var maxSafeInteger = Math.pow(2, 53) - 1;
-function toLength(value) {
-  var len = toInteger(value);
-  return Math.min(Math.max(len, 0), maxSafeInteger);
-}
-function arrayFrom(arrayLike, mapFn) {
-  var C = Array;
-  var items = Object(arrayLike);
-  if (arrayLike == null) {
-    throw new TypeError("Array.from requires an array-like object - not null or undefined");
-  }
-  if (typeof mapFn !== "undefined") {
-    if (!isCallable(mapFn)) {
-      throw new TypeError("Array.from: when provided, the second argument must be a function");
-    }
-  }
-  var len = toLength(items.length);
-  var A = isCallable(C) ? Object(new C(len)) : new Array(len);
-  var k = 0;
-  var kValue;
-  while (k < len) {
-    kValue = items[k];
-    if (mapFn) {
-      A[k] = mapFn(kValue, k);
-    } else {
-      A[k] = kValue;
-    }
-    k += 1;
-  }
-  A.length = len;
-  return A;
-}
-
-// node_modules/dom-accessibility-api/dist/polyfills/SetLike.mjs
-init_define_WORDPLAY_ENGINE();
-function _typeof(o) {
-  "@babel/helpers - typeof";
-  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
-    return typeof o2;
-  } : function(o2) {
-    return o2 && "function" == typeof Symbol && o2.constructor === Symbol && o2 !== Symbol.prototype ? "symbol" : typeof o2;
-  }, _typeof(o);
-}
-function _classCallCheck(instance, Constructor) {
-  if (!(instance instanceof Constructor)) {
-    throw new TypeError("Cannot call a class as a function");
-  }
-}
-function _defineProperties(target, props) {
-  for (var i2 = 0; i2 < props.length; i2++) {
-    var descriptor = props[i2];
-    descriptor.enumerable = descriptor.enumerable || false;
-    descriptor.configurable = true;
-    if ("value" in descriptor) descriptor.writable = true;
-    Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
-  }
-}
-function _createClass(Constructor, protoProps, staticProps) {
-  if (protoProps) _defineProperties(Constructor.prototype, protoProps);
-  if (staticProps) _defineProperties(Constructor, staticProps);
-  Object.defineProperty(Constructor, "prototype", { writable: false });
-  return Constructor;
-}
-function _defineProperty(obj, key3, value) {
-  key3 = _toPropertyKey(key3);
-  if (key3 in obj) {
-    Object.defineProperty(obj, key3, { value, enumerable: true, configurable: true, writable: true });
-  } else {
-    obj[key3] = value;
-  }
-  return obj;
-}
-function _toPropertyKey(t) {
-  var i2 = _toPrimitive(t, "string");
-  return "symbol" == _typeof(i2) ? i2 : i2 + "";
-}
-function _toPrimitive(t, r) {
-  if ("object" != _typeof(t) || !t) return t;
-  var e = t[Symbol.toPrimitive];
-  if (void 0 !== e) {
-    var i2 = e.call(t, r || "default");
-    if ("object" != _typeof(i2)) return i2;
-    throw new TypeError("@@toPrimitive must return a primitive value.");
-  }
-  return ("string" === r ? String : Number)(t);
-}
-var SetLike = /* @__PURE__ */ (function() {
-  function SetLike2() {
-    var items = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : [];
-    _classCallCheck(this, SetLike2);
-    _defineProperty(this, "items", void 0);
-    this.items = items;
-  }
-  return _createClass(SetLike2, [{
-    key: "add",
-    value: function add2(value) {
-      if (this.has(value) === false) {
-        this.items.push(value);
-      }
-      return this;
-    }
-  }, {
-    key: "clear",
-    value: function clear() {
-      this.items = [];
-    }
-  }, {
-    key: "delete",
-    value: function _delete(value) {
-      var previousLength = this.items.length;
-      this.items = this.items.filter(function(item) {
-        return item !== value;
-      });
-      return previousLength !== this.items.length;
-    }
-  }, {
-    key: "forEach",
-    value: function forEach(callbackfn) {
-      var _this = this;
-      this.items.forEach(function(item) {
-        callbackfn(item, item, _this);
-      });
-    }
-  }, {
-    key: "has",
-    value: function has(value) {
-      return this.items.indexOf(value) !== -1;
-    }
-  }, {
-    key: "size",
-    get: function get() {
-      return this.items.length;
-    }
-  }]);
-})();
-var SetLike_default = typeof Set === "undefined" ? Set : SetLike;
-
-// node_modules/dom-accessibility-api/dist/util.mjs
-init_define_WORDPLAY_ENGINE();
-
-// node_modules/dom-accessibility-api/dist/getRole.mjs
-init_define_WORDPLAY_ENGINE();
-function getLocalName(element) {
-  var _element$localName;
-  return (
-    // eslint-disable-next-line no-restricted-properties -- actual guard for environments without localName
-    (_element$localName = element.localName) !== null && _element$localName !== void 0 ? _element$localName : (
-      // eslint-disable-next-line no-restricted-properties -- required for the fallback
-      element.tagName.toLowerCase()
-    )
-  );
-}
-var localNameToRoleMappings = {
-  article: "article",
-  aside: "complementary",
-  button: "button",
-  datalist: "listbox",
-  dd: "definition",
-  details: "group",
-  dialog: "dialog",
-  dt: "term",
-  fieldset: "group",
-  figure: "figure",
-  // WARNING: Only with an accessible name
-  form: "form",
-  footer: "contentinfo",
-  h1: "heading",
-  h2: "heading",
-  h3: "heading",
-  h4: "heading",
-  h5: "heading",
-  h6: "heading",
-  header: "banner",
-  hr: "separator",
-  html: "document",
-  legend: "legend",
-  li: "listitem",
-  math: "math",
-  main: "main",
-  menu: "list",
-  nav: "navigation",
-  ol: "list",
-  optgroup: "group",
-  // WARNING: Only in certain context
-  option: "option",
-  output: "status",
-  progress: "progressbar",
-  // WARNING: Only with an accessible name
-  section: "region",
-  summary: "button",
-  table: "table",
-  tbody: "rowgroup",
-  textarea: "textbox",
-  tfoot: "rowgroup",
-  // WARNING: Only in certain context
-  td: "cell",
-  th: "columnheader",
-  thead: "rowgroup",
-  tr: "row",
-  ul: "list"
+var JAVASCRIPT = /* @__PURE__ */ new Set([
+  "application/ecmascript",
+  "application/javascript",
+  "application/x-ecmascript",
+  "application/x-javascript",
+  "text/ecmascript",
+  "text/javascript",
+  "text/javascript1.0",
+  "text/javascript1.1",
+  "text/javascript1.2",
+  "text/javascript1.3",
+  "text/javascript1.4",
+  "text/javascript1.5",
+  "text/jscript",
+  "text/livescript",
+  "text/x-ecmascript",
+  "text/x-javascript"
+]);
+var scriptRuns = (script2) => {
+  const type = script2.getAttribute("type")?.trim().toLowerCase();
+  return !type || type === "module" || JAVASCRIPT.has(type);
 };
-var prohibitedAttributes = {
-  caption: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
-  code: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
-  deletion: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
-  emphasis: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
-  generic: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby", "aria-roledescription"]),
-  insertion: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
-  none: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
-  paragraph: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
-  presentation: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
-  strong: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
-  subscript: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
-  superscript: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"])
-};
-function hasGlobalAriaAttributes(element, role) {
-  return [
-    "aria-atomic",
-    "aria-busy",
-    "aria-controls",
-    "aria-current",
-    "aria-description",
-    "aria-describedby",
-    "aria-details",
-    // "disabled",
-    "aria-dropeffect",
-    // "errormessage",
-    "aria-flowto",
-    "aria-grabbed",
-    // "haspopup",
-    "aria-hidden",
-    // "invalid",
-    "aria-keyshortcuts",
-    "aria-label",
-    "aria-labelledby",
-    "aria-live",
-    "aria-owns",
-    "aria-relevant",
-    "aria-roledescription"
-  ].some(function(attributeName) {
-    var _prohibitedAttributes;
-    return element.hasAttribute(attributeName) && !((_prohibitedAttributes = prohibitedAttributes[role]) !== null && _prohibitedAttributes !== void 0 && _prohibitedAttributes.has(attributeName));
-  });
-}
-function ignorePresentationalRole(element, implicitRole) {
-  return hasGlobalAriaAttributes(element, implicitRole);
-}
-function getRole(element) {
-  var explicitRole = getExplicitRole(element);
-  if (explicitRole === null || presentationRoles.indexOf(explicitRole) !== -1) {
-    var implicitRole = getImplicitRole(element);
-    if (presentationRoles.indexOf(explicitRole || "") === -1 || ignorePresentationalRole(element, implicitRole || "")) {
-      return implicitRole;
-    }
-  }
-  return explicitRole;
-}
-function getImplicitRole(element) {
-  var mappedByTag = localNameToRoleMappings[getLocalName(element)];
-  if (mappedByTag !== void 0) {
-    return mappedByTag;
-  }
-  switch (getLocalName(element)) {
-    case "a":
-    case "area":
-    case "link":
-      if (element.hasAttribute("href")) {
-        return "link";
-      }
-      break;
-    case "img":
-      if (element.getAttribute("alt") === "" && !ignorePresentationalRole(element, "img")) {
-        return "presentation";
-      }
-      return "img";
-    case "input": {
-      var _ref = element, type = _ref.type;
-      switch (type) {
-        case "button":
-        case "image":
-        case "reset":
-        case "submit":
-          return "button";
-        case "checkbox":
-        case "radio":
-          return type;
-        case "range":
-          return "slider";
-        case "email":
-        case "tel":
-        case "text":
-        case "url":
-          if (element.hasAttribute("list")) {
-            return "combobox";
-          }
-          return "textbox";
-        case "search":
-          if (element.hasAttribute("list")) {
-            return "combobox";
-          }
-          return "searchbox";
-        case "number":
-          return "spinbutton";
-        default:
-          return null;
-      }
-    }
-    case "select":
-      if (element.hasAttribute("multiple") || element.size > 1) {
-        return "listbox";
-      }
-      return "combobox";
-  }
-  return null;
-}
-function getExplicitRole(element) {
-  var role = element.getAttribute("role");
-  if (role !== null) {
-    var explicitRole = role.trim().split(" ")[0];
-    if (explicitRole.length > 0) {
-      return explicitRole;
-    }
-  }
-  return null;
-}
 
-// node_modules/dom-accessibility-api/dist/util.mjs
-var presentationRoles = ["presentation", "none"];
-function isElement(node2) {
-  return node2 !== null && node2.nodeType === node2.ELEMENT_NODE;
-}
-function isHTMLTableCaptionElement(node2) {
-  return isElement(node2) && getLocalName(node2) === "caption";
-}
-function isHTMLInputElement(node2) {
-  return isElement(node2) && getLocalName(node2) === "input";
-}
-function isHTMLOptGroupElement(node2) {
-  return isElement(node2) && getLocalName(node2) === "optgroup";
-}
-function isHTMLSelectElement(node2) {
-  return isElement(node2) && getLocalName(node2) === "select";
-}
-function isHTMLTableElement(node2) {
-  return isElement(node2) && getLocalName(node2) === "table";
-}
-function isHTMLTextAreaElement(node2) {
-  return isElement(node2) && getLocalName(node2) === "textarea";
-}
-function safeWindow(node2) {
-  var _ref = node2.ownerDocument === null ? node2 : node2.ownerDocument, defaultView = _ref.defaultView;
-  if (defaultView === null) {
-    throw new TypeError("no window available");
-  }
-  return defaultView;
-}
-function isHTMLFieldSetElement(node2) {
-  return isElement(node2) && getLocalName(node2) === "fieldset";
-}
-function isHTMLLegendElement(node2) {
-  return isElement(node2) && getLocalName(node2) === "legend";
-}
-function isHTMLSlotElement(node2) {
-  return isElement(node2) && getLocalName(node2) === "slot";
-}
-function isSVGElement(node2) {
-  return isElement(node2) && node2.ownerSVGElement !== void 0;
-}
-function isSVGSVGElement(node2) {
-  return isElement(node2) && getLocalName(node2) === "svg";
-}
-function isSVGTitleElement(node2) {
-  return isSVGElement(node2) && getLocalName(node2) === "title";
-}
-function queryIdRefs(node2, attributeName) {
-  if (isElement(node2) && node2.hasAttribute(attributeName)) {
-    var ids = node2.getAttribute(attributeName).split(" ");
-    var root = node2.getRootNode ? node2.getRootNode() : node2.ownerDocument;
-    return ids.map(function(id) {
-      return root.getElementById(id);
-    }).filter(
-      function(element) {
-        return element !== null;
-      }
-      // TODO: why does this not narrow?
-    );
-  }
-  return [];
-}
-function hasAnyConcreteRoles(node2, roles) {
-  if (isElement(node2)) {
-    return roles.indexOf(getRole(node2)) !== -1;
-  }
-  return false;
-}
-
-// node_modules/dom-accessibility-api/dist/accessible-name-and-description.mjs
-function asFlatString(s) {
-  return s.trim().replace(/\s\s+/g, " ");
-}
-function isHidden(node2, getComputedStyleImplementation) {
-  if (!isElement(node2)) {
-    return false;
-  }
-  if (node2.hasAttribute("hidden") || node2.getAttribute("aria-hidden") === "true") {
-    return true;
-  }
-  var style = getComputedStyleImplementation(node2);
-  return style.getPropertyValue("display") === "none" || style.getPropertyValue("visibility") === "hidden";
-}
-function isControl(node2) {
-  return hasAnyConcreteRoles(node2, ["button", "combobox", "listbox", "textbox"]) || hasAbstractRole(node2, "range");
-}
-function hasAbstractRole(node2, role) {
-  if (!isElement(node2)) {
-    return false;
-  }
-  switch (role) {
-    case "range":
-      return hasAnyConcreteRoles(node2, ["meter", "progressbar", "scrollbar", "slider", "spinbutton"]);
-    default:
-      throw new TypeError("No knowledge about abstract role '".concat(role, "'. This is likely a bug :("));
-  }
-}
-function querySelectorAllSubtree(element, selectors) {
-  var elements = arrayFrom(element.querySelectorAll(selectors));
-  queryIdRefs(element, "aria-owns").forEach(function(root) {
-    elements.push.apply(elements, arrayFrom(root.querySelectorAll(selectors)));
-  });
-  return elements;
-}
-function querySelectedOptions(listbox) {
-  if (isHTMLSelectElement(listbox)) {
-    return listbox.selectedOptions || querySelectorAllSubtree(listbox, "[selected]");
-  }
-  return querySelectorAllSubtree(listbox, '[aria-selected="true"]');
-}
-function isMarkedPresentational(node2) {
-  return hasAnyConcreteRoles(node2, presentationRoles);
-}
-function isNativeHostLanguageTextAlternativeElement(node2) {
-  return isHTMLTableCaptionElement(node2);
-}
-function allowsNameFromContent(node2) {
-  return hasAnyConcreteRoles(node2, ["button", "cell", "checkbox", "columnheader", "gridcell", "heading", "label", "legend", "link", "menuitem", "menuitemcheckbox", "menuitemradio", "option", "radio", "row", "rowheader", "switch", "tab", "tooltip", "treeitem"]);
-}
-function isDescendantOfNativeHostLanguageTextAlternativeElement(node2) {
-  return false;
-}
-function getValueOfTextbox(element) {
-  if (isHTMLInputElement(element) || isHTMLTextAreaElement(element)) {
-    return element.value;
-  }
-  return element.textContent || "";
-}
-function getTextualContent(declaration) {
-  var content = declaration.getPropertyValue("content");
-  if (/^["'].*["']$/.test(content)) {
-    return content.slice(1, -1);
-  }
-  return "";
-}
-function isLabelableElement(element) {
-  var localName = getLocalName(element);
-  return localName === "button" || localName === "input" && element.getAttribute("type") !== "hidden" || localName === "meter" || localName === "output" || localName === "progress" || localName === "select" || localName === "textarea";
-}
-function findLabelableElement(element) {
-  if (isLabelableElement(element)) {
-    return element;
-  }
-  var labelableElement = null;
-  element.childNodes.forEach(function(childNode) {
-    if (labelableElement === null && isElement(childNode)) {
-      var descendantLabelableElement = findLabelableElement(childNode);
-      if (descendantLabelableElement !== null) {
-        labelableElement = descendantLabelableElement;
-      }
-    }
-  });
-  return labelableElement;
-}
-function getControlOfLabel(label) {
-  if (label.control !== void 0) {
-    return label.control;
-  }
-  var htmlFor = label.getAttribute("for");
-  if (htmlFor !== null) {
-    return label.ownerDocument.getElementById(htmlFor);
-  }
-  return findLabelableElement(label);
-}
-function getLabels(element) {
-  var labelsProperty = element.labels;
-  if (labelsProperty === null) {
-    return labelsProperty;
-  }
-  if (labelsProperty !== void 0) {
-    return arrayFrom(labelsProperty);
-  }
-  if (!isLabelableElement(element)) {
-    return null;
-  }
-  var document2 = element.ownerDocument;
-  return arrayFrom(document2.querySelectorAll("label")).filter(function(label) {
-    return getControlOfLabel(label) === element;
-  });
-}
-function getSlotContents(slot) {
-  var assignedNodes = slot.assignedNodes();
-  if (assignedNodes.length === 0) {
-    return arrayFrom(slot.childNodes);
-  }
-  return assignedNodes;
-}
-function computeTextAlternative(root) {
-  var options = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
-  var consultedNodes = new SetLike_default();
-  var computedStyles = typeof Map === "undefined" ? void 0 : /* @__PURE__ */ new Map();
-  var window2 = safeWindow(root);
-  var _options$compute = options.compute, compute = _options$compute === void 0 ? "name" : _options$compute, _options$computedStyl = options.computedStyleSupportsPseudoElements, computedStyleSupportsPseudoElements = _options$computedStyl === void 0 ? options.getComputedStyle !== void 0 : _options$computedStyl, _options$getComputedS = options.getComputedStyle, uncachedGetComputedStyle = _options$getComputedS === void 0 ? window2.getComputedStyle.bind(window2) : _options$getComputedS, _options$hidden = options.hidden, hidden2 = _options$hidden === void 0 ? false : _options$hidden;
-  var getComputedStyle = function getComputedStyle2(el, pseudoElement) {
-    if (pseudoElement !== void 0) {
-      throw new Error("use uncachedGetComputedStyle directly for pseudo elements");
-    }
-    if (computedStyles === void 0) {
-      return uncachedGetComputedStyle(el);
-    }
-    var cachedStyles = computedStyles.get(el);
-    if (cachedStyles) {
-      return cachedStyles;
-    }
-    var style = uncachedGetComputedStyle(el, pseudoElement);
-    computedStyles.set(el, style);
-    return style;
-  };
-  function computeMiscTextAlternative(node2, context) {
-    var accumulatedText = "";
-    if (isElement(node2) && computedStyleSupportsPseudoElements) {
-      var pseudoBefore = uncachedGetComputedStyle(node2, "::before");
-      var beforeContent = getTextualContent(pseudoBefore);
-      accumulatedText = "".concat(beforeContent, " ").concat(accumulatedText);
-    }
-    var childNodes = isHTMLSlotElement(node2) ? getSlotContents(node2) : arrayFrom(node2.childNodes).concat(queryIdRefs(node2, "aria-owns"));
-    childNodes.forEach(function(child) {
-      var result = computeTextAlternative2(child, {
-        isEmbeddedInLabel: context.isEmbeddedInLabel,
-        isReferenced: false,
-        recursion: true
-      });
-      var display = isElement(child) ? getComputedStyle(child).getPropertyValue("display") : "inline";
-      var separator = display !== "inline" ? " " : "";
-      accumulatedText += "".concat(separator).concat(result).concat(separator);
-    });
-    if (isElement(node2) && computedStyleSupportsPseudoElements) {
-      var pseudoAfter = uncachedGetComputedStyle(node2, "::after");
-      var afterContent = getTextualContent(pseudoAfter);
-      accumulatedText = "".concat(accumulatedText, " ").concat(afterContent);
-    }
-    return accumulatedText.trim();
-  }
-  function useAttribute(element, attributeName) {
-    var attribute3 = element.getAttributeNode(attributeName);
-    if (attribute3 !== null && !consultedNodes.has(attribute3) && attribute3.value.trim() !== "") {
-      consultedNodes.add(attribute3);
-      return attribute3.value;
-    }
-    return null;
-  }
-  function computeTooltipAttributeValue(node2) {
-    if (!isElement(node2)) {
-      return null;
-    }
-    return useAttribute(node2, "title");
-  }
-  function computeElementTextAlternative(node2) {
-    if (!isElement(node2)) {
-      return null;
-    }
-    if (isHTMLFieldSetElement(node2)) {
-      consultedNodes.add(node2);
-      var children = arrayFrom(node2.childNodes);
-      for (var i2 = 0; i2 < children.length; i2 += 1) {
-        var child = children[i2];
-        if (isHTMLLegendElement(child)) {
-          return computeTextAlternative2(child, {
-            isEmbeddedInLabel: false,
-            isReferenced: false,
-            recursion: false
-          });
-        }
-      }
-    } else if (isHTMLTableElement(node2)) {
-      consultedNodes.add(node2);
-      var _children = arrayFrom(node2.childNodes);
-      for (var _i6 = 0; _i6 < _children.length; _i6 += 1) {
-        var _child = _children[_i6];
-        if (isHTMLTableCaptionElement(_child)) {
-          return computeTextAlternative2(_child, {
-            isEmbeddedInLabel: false,
-            isReferenced: false,
-            recursion: false
-          });
-        }
-      }
-    } else if (isSVGSVGElement(node2)) {
-      consultedNodes.add(node2);
-      var _children2 = arrayFrom(node2.childNodes);
-      for (var _i22 = 0; _i22 < _children2.length; _i22 += 1) {
-        var _child2 = _children2[_i22];
-        if (isSVGTitleElement(_child2)) {
-          return _child2.textContent;
-        }
-      }
-      return null;
-    } else if (getLocalName(node2) === "img" || getLocalName(node2) === "area") {
-      var nameFromAlt = useAttribute(node2, "alt");
-      if (nameFromAlt !== null) {
-        return nameFromAlt;
-      }
-    } else if (isHTMLOptGroupElement(node2)) {
-      var nameFromLabel = useAttribute(node2, "label");
-      if (nameFromLabel !== null) {
-        return nameFromLabel;
-      }
-    }
-    if (isHTMLInputElement(node2) && (node2.type === "button" || node2.type === "submit" || node2.type === "reset")) {
-      var nameFromValue = useAttribute(node2, "value");
-      if (nameFromValue !== null) {
-        return nameFromValue;
-      }
-      if (node2.type === "submit") {
-        return "Submit";
-      }
-      if (node2.type === "reset") {
-        return "Reset";
-      }
-    }
-    var labels = getLabels(node2);
-    if (labels !== null && labels.length !== 0) {
-      consultedNodes.add(node2);
-      return arrayFrom(labels).map(function(element) {
-        return computeTextAlternative2(element, {
-          isEmbeddedInLabel: true,
-          isReferenced: false,
-          recursion: true
-        });
-      }).filter(function(label) {
-        return label.length > 0;
-      }).join(" ");
-    }
-    if (isHTMLInputElement(node2) && node2.type === "image") {
-      var _nameFromAlt = useAttribute(node2, "alt");
-      if (_nameFromAlt !== null) {
-        return _nameFromAlt;
-      }
-      var nameFromTitle = useAttribute(node2, "title");
-      if (nameFromTitle !== null) {
-        return nameFromTitle;
-      }
-      return "Submit Query";
-    }
-    if (hasAnyConcreteRoles(node2, ["button"])) {
-      var nameFromSubTree = computeMiscTextAlternative(node2, {
-        isEmbeddedInLabel: false,
-        isReferenced: false
-      });
-      if (nameFromSubTree !== "") {
-        return nameFromSubTree;
-      }
-    }
-    return null;
-  }
-  function computeTextAlternative2(current, context) {
-    if (consultedNodes.has(current)) {
-      return "";
-    }
-    if (!hidden2 && isHidden(current, getComputedStyle) && !context.isReferenced) {
-      consultedNodes.add(current);
-      return "";
-    }
-    var labelAttributeNode = isElement(current) ? current.getAttributeNode("aria-labelledby") : null;
-    var labelElements = labelAttributeNode !== null && !consultedNodes.has(labelAttributeNode) ? queryIdRefs(current, "aria-labelledby") : [];
-    if (compute === "name" && !context.isReferenced && labelElements.length > 0) {
-      consultedNodes.add(labelAttributeNode);
-      return labelElements.map(function(element) {
-        return computeTextAlternative2(element, {
-          isEmbeddedInLabel: context.isEmbeddedInLabel,
-          isReferenced: true,
-          // this isn't recursion as specified, otherwise we would skip
-          // `aria-label` in
-          // <input id="myself" aria-label="foo" aria-labelledby="myself"
-          recursion: false
-        });
-      }).join(" ");
-    }
-    var skipToStep2E = context.recursion && isControl(current) && compute === "name";
-    if (!skipToStep2E) {
-      var ariaLabel = (isElement(current) && current.getAttribute("aria-label") || "").trim();
-      if (ariaLabel !== "" && compute === "name") {
-        consultedNodes.add(current);
-        return ariaLabel;
-      }
-      if (!isMarkedPresentational(current)) {
-        var elementTextAlternative = computeElementTextAlternative(current);
-        if (elementTextAlternative !== null) {
-          consultedNodes.add(current);
-          return elementTextAlternative;
-        }
-      }
-    }
-    if (hasAnyConcreteRoles(current, ["menu"])) {
-      consultedNodes.add(current);
-      return "";
-    }
-    if (skipToStep2E || context.isEmbeddedInLabel || context.isReferenced) {
-      if (hasAnyConcreteRoles(current, ["combobox", "listbox"])) {
-        consultedNodes.add(current);
-        var selectedOptions = querySelectedOptions(current);
-        if (selectedOptions.length === 0) {
-          return isHTMLInputElement(current) ? current.value : "";
-        }
-        return arrayFrom(selectedOptions).map(function(selectedOption) {
-          return computeTextAlternative2(selectedOption, {
-            isEmbeddedInLabel: context.isEmbeddedInLabel,
-            isReferenced: false,
-            recursion: true
-          });
-        }).join(" ");
-      }
-      if (hasAbstractRole(current, "range")) {
-        consultedNodes.add(current);
-        if (current.hasAttribute("aria-valuetext")) {
-          return current.getAttribute("aria-valuetext");
-        }
-        if (current.hasAttribute("aria-valuenow")) {
-          return current.getAttribute("aria-valuenow");
-        }
-        return current.getAttribute("value") || "";
-      }
-      if (hasAnyConcreteRoles(current, ["textbox"])) {
-        consultedNodes.add(current);
-        return getValueOfTextbox(current);
-      }
-    }
-    if (allowsNameFromContent(current) || isElement(current) && context.isReferenced || isNativeHostLanguageTextAlternativeElement(current) || isDescendantOfNativeHostLanguageTextAlternativeElement(current)) {
-      var accumulatedText2F = computeMiscTextAlternative(current, {
-        isEmbeddedInLabel: context.isEmbeddedInLabel,
-        isReferenced: false
-      });
-      if (accumulatedText2F !== "") {
-        consultedNodes.add(current);
-        return accumulatedText2F;
-      }
-    }
-    if (current.nodeType === current.TEXT_NODE) {
-      consultedNodes.add(current);
-      return current.textContent || "";
-    }
-    if (context.recursion) {
-      consultedNodes.add(current);
-      return computeMiscTextAlternative(current, {
-        isEmbeddedInLabel: context.isEmbeddedInLabel,
-        isReferenced: false
-      });
-    }
-    var tooltipAttributeValue = computeTooltipAttributeValue(current);
-    if (tooltipAttributeValue !== null) {
-      consultedNodes.add(current);
-      return tooltipAttributeValue;
-    }
-    consultedNodes.add(current);
-    return "";
-  }
-  return asFlatString(computeTextAlternative2(root, {
-    isEmbeddedInLabel: false,
-    // by spec computeAccessibleDescription starts with the referenced elements as roots
-    isReferenced: compute === "description",
-    recursion: false
-  }));
-}
-
-// node_modules/dom-accessibility-api/dist/accessible-name.mjs
+// packages/format/src/wordplay.ts
 init_define_WORDPLAY_ENGINE();
-function prohibitsNaming(node2) {
-  return hasAnyConcreteRoles(node2, ["caption", "code", "deletion", "emphasis", "generic", "insertion", "none", "paragraph", "presentation", "strong", "subscript", "superscript"]);
-}
-function computeAccessibleName(root) {
-  var options = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
-  if (prohibitsNaming(root)) {
-    return "";
-  }
-  return computeTextAlternative(root, options);
-}
-
-// node_modules/dom-accessibility-api/dist/is-inaccessible.mjs
-init_define_WORDPLAY_ENGINE();
-
-// node_modules/dom-accessibility-api/dist/is-disabled.mjs
-init_define_WORDPLAY_ENGINE();
-
-// packages/format/src/page.ts
-init_define_WORDPLAY_ENGINE();
-function isPageAttrs(tag, has) {
-  return tag.toLowerCase() === "section" && !["data-context", "data-expect", "data-met"].some((name) => has(name));
-}
 
 // packages/format/src/dom.ts
 init_define_WORDPLAY_ENGINE();
@@ -48589,6 +47774,840 @@ function styleOf(_element) {
   return { getPropertyValue: () => "" };
 }
 
+// packages/format/src/page.ts
+init_define_WORDPLAY_ENGINE();
+function isPageAttrs(tag, has) {
+  return tag.toLowerCase() === "section" && !["data-context", "data-expect", "data-met"].some((name) => has(name));
+}
+
+// packages/format/src/names.ts
+init_define_WORDPLAY_ENGINE();
+
+// node_modules/dom-accessibility-api/dist/index.mjs
+init_define_WORDPLAY_ENGINE();
+
+// node_modules/dom-accessibility-api/dist/accessible-description.mjs
+init_define_WORDPLAY_ENGINE();
+
+// node_modules/dom-accessibility-api/dist/accessible-name-and-description.mjs
+init_define_WORDPLAY_ENGINE();
+
+// node_modules/dom-accessibility-api/dist/polyfills/array.from.mjs
+init_define_WORDPLAY_ENGINE();
+var toStr = Object.prototype.toString;
+function isCallable(fn) {
+  return typeof fn === "function" || toStr.call(fn) === "[object Function]";
+}
+function toInteger(value) {
+  var number4 = Number(value);
+  if (isNaN(number4)) {
+    return 0;
+  }
+  if (number4 === 0 || !isFinite(number4)) {
+    return number4;
+  }
+  return (number4 > 0 ? 1 : -1) * Math.floor(Math.abs(number4));
+}
+var maxSafeInteger = Math.pow(2, 53) - 1;
+function toLength(value) {
+  var len = toInteger(value);
+  return Math.min(Math.max(len, 0), maxSafeInteger);
+}
+function arrayFrom(arrayLike, mapFn) {
+  var C = Array;
+  var items = Object(arrayLike);
+  if (arrayLike == null) {
+    throw new TypeError("Array.from requires an array-like object - not null or undefined");
+  }
+  if (typeof mapFn !== "undefined") {
+    if (!isCallable(mapFn)) {
+      throw new TypeError("Array.from: when provided, the second argument must be a function");
+    }
+  }
+  var len = toLength(items.length);
+  var A = isCallable(C) ? Object(new C(len)) : new Array(len);
+  var k = 0;
+  var kValue;
+  while (k < len) {
+    kValue = items[k];
+    if (mapFn) {
+      A[k] = mapFn(kValue, k);
+    } else {
+      A[k] = kValue;
+    }
+    k += 1;
+  }
+  A.length = len;
+  return A;
+}
+
+// node_modules/dom-accessibility-api/dist/polyfills/SetLike.mjs
+init_define_WORDPLAY_ENGINE();
+function _typeof(o) {
+  "@babel/helpers - typeof";
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
+    return typeof o2;
+  } : function(o2) {
+    return o2 && "function" == typeof Symbol && o2.constructor === Symbol && o2 !== Symbol.prototype ? "symbol" : typeof o2;
+  }, _typeof(o);
+}
+function _classCallCheck(instance, Constructor) {
+  if (!(instance instanceof Constructor)) {
+    throw new TypeError("Cannot call a class as a function");
+  }
+}
+function _defineProperties(target, props) {
+  for (var i2 = 0; i2 < props.length; i2++) {
+    var descriptor = props[i2];
+    descriptor.enumerable = descriptor.enumerable || false;
+    descriptor.configurable = true;
+    if ("value" in descriptor) descriptor.writable = true;
+    Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
+  }
+}
+function _createClass(Constructor, protoProps, staticProps) {
+  if (protoProps) _defineProperties(Constructor.prototype, protoProps);
+  if (staticProps) _defineProperties(Constructor, staticProps);
+  Object.defineProperty(Constructor, "prototype", { writable: false });
+  return Constructor;
+}
+function _defineProperty(obj, key3, value) {
+  key3 = _toPropertyKey(key3);
+  if (key3 in obj) {
+    Object.defineProperty(obj, key3, { value, enumerable: true, configurable: true, writable: true });
+  } else {
+    obj[key3] = value;
+  }
+  return obj;
+}
+function _toPropertyKey(t) {
+  var i2 = _toPrimitive(t, "string");
+  return "symbol" == _typeof(i2) ? i2 : i2 + "";
+}
+function _toPrimitive(t, r) {
+  if ("object" != _typeof(t) || !t) return t;
+  var e = t[Symbol.toPrimitive];
+  if (void 0 !== e) {
+    var i2 = e.call(t, r || "default");
+    if ("object" != _typeof(i2)) return i2;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === r ? String : Number)(t);
+}
+var SetLike = /* @__PURE__ */ (function() {
+  function SetLike2() {
+    var items = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : [];
+    _classCallCheck(this, SetLike2);
+    _defineProperty(this, "items", void 0);
+    this.items = items;
+  }
+  return _createClass(SetLike2, [{
+    key: "add",
+    value: function add2(value) {
+      if (this.has(value) === false) {
+        this.items.push(value);
+      }
+      return this;
+    }
+  }, {
+    key: "clear",
+    value: function clear() {
+      this.items = [];
+    }
+  }, {
+    key: "delete",
+    value: function _delete(value) {
+      var previousLength = this.items.length;
+      this.items = this.items.filter(function(item) {
+        return item !== value;
+      });
+      return previousLength !== this.items.length;
+    }
+  }, {
+    key: "forEach",
+    value: function forEach(callbackfn) {
+      var _this = this;
+      this.items.forEach(function(item) {
+        callbackfn(item, item, _this);
+      });
+    }
+  }, {
+    key: "has",
+    value: function has(value) {
+      return this.items.indexOf(value) !== -1;
+    }
+  }, {
+    key: "size",
+    get: function get() {
+      return this.items.length;
+    }
+  }]);
+})();
+var SetLike_default = typeof Set === "undefined" ? Set : SetLike;
+
+// node_modules/dom-accessibility-api/dist/util.mjs
+init_define_WORDPLAY_ENGINE();
+
+// node_modules/dom-accessibility-api/dist/getRole.mjs
+init_define_WORDPLAY_ENGINE();
+function getLocalName(element) {
+  var _element$localName;
+  return (
+    // eslint-disable-next-line no-restricted-properties -- actual guard for environments without localName
+    (_element$localName = element.localName) !== null && _element$localName !== void 0 ? _element$localName : (
+      // eslint-disable-next-line no-restricted-properties -- required for the fallback
+      element.tagName.toLowerCase()
+    )
+  );
+}
+var localNameToRoleMappings = {
+  article: "article",
+  aside: "complementary",
+  button: "button",
+  datalist: "listbox",
+  dd: "definition",
+  details: "group",
+  dialog: "dialog",
+  dt: "term",
+  fieldset: "group",
+  figure: "figure",
+  // WARNING: Only with an accessible name
+  form: "form",
+  footer: "contentinfo",
+  h1: "heading",
+  h2: "heading",
+  h3: "heading",
+  h4: "heading",
+  h5: "heading",
+  h6: "heading",
+  header: "banner",
+  hr: "separator",
+  html: "document",
+  legend: "legend",
+  li: "listitem",
+  math: "math",
+  main: "main",
+  menu: "list",
+  nav: "navigation",
+  ol: "list",
+  optgroup: "group",
+  // WARNING: Only in certain context
+  option: "option",
+  output: "status",
+  progress: "progressbar",
+  // WARNING: Only with an accessible name
+  section: "region",
+  summary: "button",
+  table: "table",
+  tbody: "rowgroup",
+  textarea: "textbox",
+  tfoot: "rowgroup",
+  // WARNING: Only in certain context
+  td: "cell",
+  th: "columnheader",
+  thead: "rowgroup",
+  tr: "row",
+  ul: "list"
+};
+var prohibitedAttributes = {
+  caption: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
+  code: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
+  deletion: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
+  emphasis: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
+  generic: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby", "aria-roledescription"]),
+  insertion: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
+  none: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
+  paragraph: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
+  presentation: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
+  strong: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
+  subscript: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"]),
+  superscript: /* @__PURE__ */ new Set(["aria-label", "aria-labelledby"])
+};
+function hasGlobalAriaAttributes(element, role) {
+  return [
+    "aria-atomic",
+    "aria-busy",
+    "aria-controls",
+    "aria-current",
+    "aria-description",
+    "aria-describedby",
+    "aria-details",
+    // "disabled",
+    "aria-dropeffect",
+    // "errormessage",
+    "aria-flowto",
+    "aria-grabbed",
+    // "haspopup",
+    "aria-hidden",
+    // "invalid",
+    "aria-keyshortcuts",
+    "aria-label",
+    "aria-labelledby",
+    "aria-live",
+    "aria-owns",
+    "aria-relevant",
+    "aria-roledescription"
+  ].some(function(attributeName) {
+    var _prohibitedAttributes;
+    return element.hasAttribute(attributeName) && !((_prohibitedAttributes = prohibitedAttributes[role]) !== null && _prohibitedAttributes !== void 0 && _prohibitedAttributes.has(attributeName));
+  });
+}
+function ignorePresentationalRole(element, implicitRole) {
+  return hasGlobalAriaAttributes(element, implicitRole);
+}
+function getRole(element) {
+  var explicitRole = getExplicitRole(element);
+  if (explicitRole === null || presentationRoles.indexOf(explicitRole) !== -1) {
+    var implicitRole = getImplicitRole(element);
+    if (presentationRoles.indexOf(explicitRole || "") === -1 || ignorePresentationalRole(element, implicitRole || "")) {
+      return implicitRole;
+    }
+  }
+  return explicitRole;
+}
+function getImplicitRole(element) {
+  var mappedByTag = localNameToRoleMappings[getLocalName(element)];
+  if (mappedByTag !== void 0) {
+    return mappedByTag;
+  }
+  switch (getLocalName(element)) {
+    case "a":
+    case "area":
+    case "link":
+      if (element.hasAttribute("href")) {
+        return "link";
+      }
+      break;
+    case "img":
+      if (element.getAttribute("alt") === "" && !ignorePresentationalRole(element, "img")) {
+        return "presentation";
+      }
+      return "img";
+    case "input": {
+      var _ref = element, type = _ref.type;
+      switch (type) {
+        case "button":
+        case "image":
+        case "reset":
+        case "submit":
+          return "button";
+        case "checkbox":
+        case "radio":
+          return type;
+        case "range":
+          return "slider";
+        case "email":
+        case "tel":
+        case "text":
+        case "url":
+          if (element.hasAttribute("list")) {
+            return "combobox";
+          }
+          return "textbox";
+        case "search":
+          if (element.hasAttribute("list")) {
+            return "combobox";
+          }
+          return "searchbox";
+        case "number":
+          return "spinbutton";
+        default:
+          return null;
+      }
+    }
+    case "select":
+      if (element.hasAttribute("multiple") || element.size > 1) {
+        return "listbox";
+      }
+      return "combobox";
+  }
+  return null;
+}
+function getExplicitRole(element) {
+  var role = element.getAttribute("role");
+  if (role !== null) {
+    var explicitRole = role.trim().split(" ")[0];
+    if (explicitRole.length > 0) {
+      return explicitRole;
+    }
+  }
+  return null;
+}
+
+// node_modules/dom-accessibility-api/dist/util.mjs
+var presentationRoles = ["presentation", "none"];
+function isElement(node2) {
+  return node2 !== null && node2.nodeType === node2.ELEMENT_NODE;
+}
+function isHTMLTableCaptionElement(node2) {
+  return isElement(node2) && getLocalName(node2) === "caption";
+}
+function isHTMLInputElement(node2) {
+  return isElement(node2) && getLocalName(node2) === "input";
+}
+function isHTMLOptGroupElement(node2) {
+  return isElement(node2) && getLocalName(node2) === "optgroup";
+}
+function isHTMLSelectElement(node2) {
+  return isElement(node2) && getLocalName(node2) === "select";
+}
+function isHTMLTableElement(node2) {
+  return isElement(node2) && getLocalName(node2) === "table";
+}
+function isHTMLTextAreaElement(node2) {
+  return isElement(node2) && getLocalName(node2) === "textarea";
+}
+function safeWindow(node2) {
+  var _ref = node2.ownerDocument === null ? node2 : node2.ownerDocument, defaultView = _ref.defaultView;
+  if (defaultView === null) {
+    throw new TypeError("no window available");
+  }
+  return defaultView;
+}
+function isHTMLFieldSetElement(node2) {
+  return isElement(node2) && getLocalName(node2) === "fieldset";
+}
+function isHTMLLegendElement(node2) {
+  return isElement(node2) && getLocalName(node2) === "legend";
+}
+function isHTMLSlotElement(node2) {
+  return isElement(node2) && getLocalName(node2) === "slot";
+}
+function isSVGElement(node2) {
+  return isElement(node2) && node2.ownerSVGElement !== void 0;
+}
+function isSVGSVGElement(node2) {
+  return isElement(node2) && getLocalName(node2) === "svg";
+}
+function isSVGTitleElement(node2) {
+  return isSVGElement(node2) && getLocalName(node2) === "title";
+}
+function queryIdRefs(node2, attributeName) {
+  if (isElement(node2) && node2.hasAttribute(attributeName)) {
+    var ids = node2.getAttribute(attributeName).split(" ");
+    var root = node2.getRootNode ? node2.getRootNode() : node2.ownerDocument;
+    return ids.map(function(id) {
+      return root.getElementById(id);
+    }).filter(
+      function(element) {
+        return element !== null;
+      }
+      // TODO: why does this not narrow?
+    );
+  }
+  return [];
+}
+function hasAnyConcreteRoles(node2, roles) {
+  if (isElement(node2)) {
+    return roles.indexOf(getRole(node2)) !== -1;
+  }
+  return false;
+}
+
+// node_modules/dom-accessibility-api/dist/accessible-name-and-description.mjs
+function asFlatString(s) {
+  return s.trim().replace(/\s\s+/g, " ");
+}
+function isHidden(node2, getComputedStyleImplementation) {
+  if (!isElement(node2)) {
+    return false;
+  }
+  if (node2.hasAttribute("hidden") || node2.getAttribute("aria-hidden") === "true") {
+    return true;
+  }
+  var style = getComputedStyleImplementation(node2);
+  return style.getPropertyValue("display") === "none" || style.getPropertyValue("visibility") === "hidden";
+}
+function isControl(node2) {
+  return hasAnyConcreteRoles(node2, ["button", "combobox", "listbox", "textbox"]) || hasAbstractRole(node2, "range");
+}
+function hasAbstractRole(node2, role) {
+  if (!isElement(node2)) {
+    return false;
+  }
+  switch (role) {
+    case "range":
+      return hasAnyConcreteRoles(node2, ["meter", "progressbar", "scrollbar", "slider", "spinbutton"]);
+    default:
+      throw new TypeError("No knowledge about abstract role '".concat(role, "'. This is likely a bug :("));
+  }
+}
+function querySelectorAllSubtree(element, selectors) {
+  var elements = arrayFrom(element.querySelectorAll(selectors));
+  queryIdRefs(element, "aria-owns").forEach(function(root) {
+    elements.push.apply(elements, arrayFrom(root.querySelectorAll(selectors)));
+  });
+  return elements;
+}
+function querySelectedOptions(listbox) {
+  if (isHTMLSelectElement(listbox)) {
+    return listbox.selectedOptions || querySelectorAllSubtree(listbox, "[selected]");
+  }
+  return querySelectorAllSubtree(listbox, '[aria-selected="true"]');
+}
+function isMarkedPresentational(node2) {
+  return hasAnyConcreteRoles(node2, presentationRoles);
+}
+function isNativeHostLanguageTextAlternativeElement(node2) {
+  return isHTMLTableCaptionElement(node2);
+}
+function allowsNameFromContent(node2) {
+  return hasAnyConcreteRoles(node2, ["button", "cell", "checkbox", "columnheader", "gridcell", "heading", "label", "legend", "link", "menuitem", "menuitemcheckbox", "menuitemradio", "option", "radio", "row", "rowheader", "switch", "tab", "tooltip", "treeitem"]);
+}
+function isDescendantOfNativeHostLanguageTextAlternativeElement(node2) {
+  return false;
+}
+function getValueOfTextbox(element) {
+  if (isHTMLInputElement(element) || isHTMLTextAreaElement(element)) {
+    return element.value;
+  }
+  return element.textContent || "";
+}
+function getTextualContent(declaration) {
+  var content = declaration.getPropertyValue("content");
+  if (/^["'].*["']$/.test(content)) {
+    return content.slice(1, -1);
+  }
+  return "";
+}
+function isLabelableElement(element) {
+  var localName = getLocalName(element);
+  return localName === "button" || localName === "input" && element.getAttribute("type") !== "hidden" || localName === "meter" || localName === "output" || localName === "progress" || localName === "select" || localName === "textarea";
+}
+function findLabelableElement(element) {
+  if (isLabelableElement(element)) {
+    return element;
+  }
+  var labelableElement = null;
+  element.childNodes.forEach(function(childNode) {
+    if (labelableElement === null && isElement(childNode)) {
+      var descendantLabelableElement = findLabelableElement(childNode);
+      if (descendantLabelableElement !== null) {
+        labelableElement = descendantLabelableElement;
+      }
+    }
+  });
+  return labelableElement;
+}
+function getControlOfLabel(label) {
+  if (label.control !== void 0) {
+    return label.control;
+  }
+  var htmlFor = label.getAttribute("for");
+  if (htmlFor !== null) {
+    return label.ownerDocument.getElementById(htmlFor);
+  }
+  return findLabelableElement(label);
+}
+function getLabels(element) {
+  var labelsProperty = element.labels;
+  if (labelsProperty === null) {
+    return labelsProperty;
+  }
+  if (labelsProperty !== void 0) {
+    return arrayFrom(labelsProperty);
+  }
+  if (!isLabelableElement(element)) {
+    return null;
+  }
+  var document2 = element.ownerDocument;
+  return arrayFrom(document2.querySelectorAll("label")).filter(function(label) {
+    return getControlOfLabel(label) === element;
+  });
+}
+function getSlotContents(slot) {
+  var assignedNodes = slot.assignedNodes();
+  if (assignedNodes.length === 0) {
+    return arrayFrom(slot.childNodes);
+  }
+  return assignedNodes;
+}
+function computeTextAlternative(root) {
+  var options = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
+  var consultedNodes = new SetLike_default();
+  var computedStyles = typeof Map === "undefined" ? void 0 : /* @__PURE__ */ new Map();
+  var window2 = safeWindow(root);
+  var _options$compute = options.compute, compute = _options$compute === void 0 ? "name" : _options$compute, _options$computedStyl = options.computedStyleSupportsPseudoElements, computedStyleSupportsPseudoElements = _options$computedStyl === void 0 ? options.getComputedStyle !== void 0 : _options$computedStyl, _options$getComputedS = options.getComputedStyle, uncachedGetComputedStyle = _options$getComputedS === void 0 ? window2.getComputedStyle.bind(window2) : _options$getComputedS, _options$hidden = options.hidden, hidden2 = _options$hidden === void 0 ? false : _options$hidden;
+  var getComputedStyle = function getComputedStyle2(el, pseudoElement) {
+    if (pseudoElement !== void 0) {
+      throw new Error("use uncachedGetComputedStyle directly for pseudo elements");
+    }
+    if (computedStyles === void 0) {
+      return uncachedGetComputedStyle(el);
+    }
+    var cachedStyles = computedStyles.get(el);
+    if (cachedStyles) {
+      return cachedStyles;
+    }
+    var style = uncachedGetComputedStyle(el, pseudoElement);
+    computedStyles.set(el, style);
+    return style;
+  };
+  function computeMiscTextAlternative(node2, context) {
+    var accumulatedText = "";
+    if (isElement(node2) && computedStyleSupportsPseudoElements) {
+      var pseudoBefore = uncachedGetComputedStyle(node2, "::before");
+      var beforeContent = getTextualContent(pseudoBefore);
+      accumulatedText = "".concat(beforeContent, " ").concat(accumulatedText);
+    }
+    var childNodes = isHTMLSlotElement(node2) ? getSlotContents(node2) : arrayFrom(node2.childNodes).concat(queryIdRefs(node2, "aria-owns"));
+    childNodes.forEach(function(child) {
+      var result = computeTextAlternative2(child, {
+        isEmbeddedInLabel: context.isEmbeddedInLabel,
+        isReferenced: false,
+        recursion: true
+      });
+      var display = isElement(child) ? getComputedStyle(child).getPropertyValue("display") : "inline";
+      var separator = display !== "inline" ? " " : "";
+      accumulatedText += "".concat(separator).concat(result).concat(separator);
+    });
+    if (isElement(node2) && computedStyleSupportsPseudoElements) {
+      var pseudoAfter = uncachedGetComputedStyle(node2, "::after");
+      var afterContent = getTextualContent(pseudoAfter);
+      accumulatedText = "".concat(accumulatedText, " ").concat(afterContent);
+    }
+    return accumulatedText.trim();
+  }
+  function useAttribute(element, attributeName) {
+    var attribute3 = element.getAttributeNode(attributeName);
+    if (attribute3 !== null && !consultedNodes.has(attribute3) && attribute3.value.trim() !== "") {
+      consultedNodes.add(attribute3);
+      return attribute3.value;
+    }
+    return null;
+  }
+  function computeTooltipAttributeValue(node2) {
+    if (!isElement(node2)) {
+      return null;
+    }
+    return useAttribute(node2, "title");
+  }
+  function computeElementTextAlternative(node2) {
+    if (!isElement(node2)) {
+      return null;
+    }
+    if (isHTMLFieldSetElement(node2)) {
+      consultedNodes.add(node2);
+      var children = arrayFrom(node2.childNodes);
+      for (var i2 = 0; i2 < children.length; i2 += 1) {
+        var child = children[i2];
+        if (isHTMLLegendElement(child)) {
+          return computeTextAlternative2(child, {
+            isEmbeddedInLabel: false,
+            isReferenced: false,
+            recursion: false
+          });
+        }
+      }
+    } else if (isHTMLTableElement(node2)) {
+      consultedNodes.add(node2);
+      var _children = arrayFrom(node2.childNodes);
+      for (var _i6 = 0; _i6 < _children.length; _i6 += 1) {
+        var _child = _children[_i6];
+        if (isHTMLTableCaptionElement(_child)) {
+          return computeTextAlternative2(_child, {
+            isEmbeddedInLabel: false,
+            isReferenced: false,
+            recursion: false
+          });
+        }
+      }
+    } else if (isSVGSVGElement(node2)) {
+      consultedNodes.add(node2);
+      var _children2 = arrayFrom(node2.childNodes);
+      for (var _i22 = 0; _i22 < _children2.length; _i22 += 1) {
+        var _child2 = _children2[_i22];
+        if (isSVGTitleElement(_child2)) {
+          return _child2.textContent;
+        }
+      }
+      return null;
+    } else if (getLocalName(node2) === "img" || getLocalName(node2) === "area") {
+      var nameFromAlt = useAttribute(node2, "alt");
+      if (nameFromAlt !== null) {
+        return nameFromAlt;
+      }
+    } else if (isHTMLOptGroupElement(node2)) {
+      var nameFromLabel = useAttribute(node2, "label");
+      if (nameFromLabel !== null) {
+        return nameFromLabel;
+      }
+    }
+    if (isHTMLInputElement(node2) && (node2.type === "button" || node2.type === "submit" || node2.type === "reset")) {
+      var nameFromValue = useAttribute(node2, "value");
+      if (nameFromValue !== null) {
+        return nameFromValue;
+      }
+      if (node2.type === "submit") {
+        return "Submit";
+      }
+      if (node2.type === "reset") {
+        return "Reset";
+      }
+    }
+    var labels = getLabels(node2);
+    if (labels !== null && labels.length !== 0) {
+      consultedNodes.add(node2);
+      return arrayFrom(labels).map(function(element) {
+        return computeTextAlternative2(element, {
+          isEmbeddedInLabel: true,
+          isReferenced: false,
+          recursion: true
+        });
+      }).filter(function(label) {
+        return label.length > 0;
+      }).join(" ");
+    }
+    if (isHTMLInputElement(node2) && node2.type === "image") {
+      var _nameFromAlt = useAttribute(node2, "alt");
+      if (_nameFromAlt !== null) {
+        return _nameFromAlt;
+      }
+      var nameFromTitle = useAttribute(node2, "title");
+      if (nameFromTitle !== null) {
+        return nameFromTitle;
+      }
+      return "Submit Query";
+    }
+    if (hasAnyConcreteRoles(node2, ["button"])) {
+      var nameFromSubTree = computeMiscTextAlternative(node2, {
+        isEmbeddedInLabel: false,
+        isReferenced: false
+      });
+      if (nameFromSubTree !== "") {
+        return nameFromSubTree;
+      }
+    }
+    return null;
+  }
+  function computeTextAlternative2(current, context) {
+    if (consultedNodes.has(current)) {
+      return "";
+    }
+    if (!hidden2 && isHidden(current, getComputedStyle) && !context.isReferenced) {
+      consultedNodes.add(current);
+      return "";
+    }
+    var labelAttributeNode = isElement(current) ? current.getAttributeNode("aria-labelledby") : null;
+    var labelElements = labelAttributeNode !== null && !consultedNodes.has(labelAttributeNode) ? queryIdRefs(current, "aria-labelledby") : [];
+    if (compute === "name" && !context.isReferenced && labelElements.length > 0) {
+      consultedNodes.add(labelAttributeNode);
+      return labelElements.map(function(element) {
+        return computeTextAlternative2(element, {
+          isEmbeddedInLabel: context.isEmbeddedInLabel,
+          isReferenced: true,
+          // this isn't recursion as specified, otherwise we would skip
+          // `aria-label` in
+          // <input id="myself" aria-label="foo" aria-labelledby="myself"
+          recursion: false
+        });
+      }).join(" ");
+    }
+    var skipToStep2E = context.recursion && isControl(current) && compute === "name";
+    if (!skipToStep2E) {
+      var ariaLabel = (isElement(current) && current.getAttribute("aria-label") || "").trim();
+      if (ariaLabel !== "" && compute === "name") {
+        consultedNodes.add(current);
+        return ariaLabel;
+      }
+      if (!isMarkedPresentational(current)) {
+        var elementTextAlternative = computeElementTextAlternative(current);
+        if (elementTextAlternative !== null) {
+          consultedNodes.add(current);
+          return elementTextAlternative;
+        }
+      }
+    }
+    if (hasAnyConcreteRoles(current, ["menu"])) {
+      consultedNodes.add(current);
+      return "";
+    }
+    if (skipToStep2E || context.isEmbeddedInLabel || context.isReferenced) {
+      if (hasAnyConcreteRoles(current, ["combobox", "listbox"])) {
+        consultedNodes.add(current);
+        var selectedOptions = querySelectedOptions(current);
+        if (selectedOptions.length === 0) {
+          return isHTMLInputElement(current) ? current.value : "";
+        }
+        return arrayFrom(selectedOptions).map(function(selectedOption) {
+          return computeTextAlternative2(selectedOption, {
+            isEmbeddedInLabel: context.isEmbeddedInLabel,
+            isReferenced: false,
+            recursion: true
+          });
+        }).join(" ");
+      }
+      if (hasAbstractRole(current, "range")) {
+        consultedNodes.add(current);
+        if (current.hasAttribute("aria-valuetext")) {
+          return current.getAttribute("aria-valuetext");
+        }
+        if (current.hasAttribute("aria-valuenow")) {
+          return current.getAttribute("aria-valuenow");
+        }
+        return current.getAttribute("value") || "";
+      }
+      if (hasAnyConcreteRoles(current, ["textbox"])) {
+        consultedNodes.add(current);
+        return getValueOfTextbox(current);
+      }
+    }
+    if (allowsNameFromContent(current) || isElement(current) && context.isReferenced || isNativeHostLanguageTextAlternativeElement(current) || isDescendantOfNativeHostLanguageTextAlternativeElement(current)) {
+      var accumulatedText2F = computeMiscTextAlternative(current, {
+        isEmbeddedInLabel: context.isEmbeddedInLabel,
+        isReferenced: false
+      });
+      if (accumulatedText2F !== "") {
+        consultedNodes.add(current);
+        return accumulatedText2F;
+      }
+    }
+    if (current.nodeType === current.TEXT_NODE) {
+      consultedNodes.add(current);
+      return current.textContent || "";
+    }
+    if (context.recursion) {
+      consultedNodes.add(current);
+      return computeMiscTextAlternative(current, {
+        isEmbeddedInLabel: context.isEmbeddedInLabel,
+        isReferenced: false
+      });
+    }
+    var tooltipAttributeValue = computeTooltipAttributeValue(current);
+    if (tooltipAttributeValue !== null) {
+      consultedNodes.add(current);
+      return tooltipAttributeValue;
+    }
+    consultedNodes.add(current);
+    return "";
+  }
+  return asFlatString(computeTextAlternative2(root, {
+    isEmbeddedInLabel: false,
+    // by spec computeAccessibleDescription starts with the referenced elements as roots
+    isReferenced: compute === "description",
+    recursion: false
+  }));
+}
+
+// node_modules/dom-accessibility-api/dist/accessible-name.mjs
+init_define_WORDPLAY_ENGINE();
+function prohibitsNaming(node2) {
+  return hasAnyConcreteRoles(node2, ["caption", "code", "deletion", "emphasis", "generic", "insertion", "none", "paragraph", "presentation", "strong", "subscript", "superscript"]);
+}
+function computeAccessibleName(root) {
+  var options = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
+  if (prohibitsNaming(root)) {
+    return "";
+  }
+  return computeTextAlternative(root, options);
+}
+
+// node_modules/dom-accessibility-api/dist/is-inaccessible.mjs
+init_define_WORDPLAY_ENGINE();
+
+// node_modules/dom-accessibility-api/dist/is-disabled.mjs
+init_define_WORDPLAY_ENGINE();
+
 // packages/format/src/names.ts
 var CONTROL_ROLES = /* @__PURE__ */ new Set([
   "button",
@@ -48693,7 +48712,7 @@ function roleOf(element) {
       return null;
   }
 }
-function hiddenFromReader(element) {
+function hiddenFromLearner(element) {
   return element.getAttribute("aria-hidden") === "true" || element.hasAttribute("hidden") || SKIPPED.has(element.tagName.toLowerCase()) || foldedAway(element);
 }
 function foldedAway(element) {
@@ -48765,12 +48784,15 @@ var isPage = (element) => isPageAttrs(element.tagName, (name) => element.hasAttr
 var pagesOf = (body2) => addsOf({ body: body2 }).pages ? Array.from(body2.children).filter(isPage) : [];
 var pageName = (section, at) => squash(section.getAttribute("aria-label") ?? "").trim() || squash(section.querySelector("h1, h2, h3, h4, h5, h6")?.textContent ?? "").trim() || `Page ${at + 1}`;
 
+// packages/format/src/rich.ts
+init_define_WORDPLAY_ENGINE();
+
 // packages/format/src/commands.ts
 init_define_WORDPLAY_ENGINE();
 var COMMAND = "data[data-command]";
 var SHOW = "show";
 var CALLABLE_ID = /^[A-Za-z_][\w-]*$/;
-var uncallableId = (id) => `"${id}" can't be revealed or changed by the tutor: start it with a letter, and use only letters, numbers, - and _.`;
+var uncallableId = (id) => `"${id}" can't be given or changed by the tutor: start it with a letter, and use only letters, numbers, - and _.`;
 var squash2 = (text3) => text3.replace(/\s+/g, " ").trim();
 var NAME = /^[A-Za-z_$][\w$]*$/;
 function readSignature(text3) {
@@ -48873,13 +48895,294 @@ function commandProblems(body2) {
   return problems;
 }
 
+// packages/format/src/rich.ts
+var BEHAVIOR_PARTS = `${COMMAND}, script`;
+
+// packages/format/src/wordplay.ts
+var STANDARD_ATTRIBUTES = [
+  "data-wordplay",
+  "data-context",
+  "data-expect",
+  "data-description",
+  "data-state",
+  "data-command",
+  "data-when",
+  "data-name"
+];
+var WORDPLAY_ATTRIBUTES = [
+  "data-chat",
+  "data-no-box",
+  "data-pages",
+  "data-calculator",
+  "data-key",
+  "data-container",
+  "data-person",
+  "data-opening"
+];
+var KNOWN_ATTRIBUTES = [...STANDARD_ATTRIBUTES, ...WORDPLAY_ATTRIBUTES];
+var isPageElement = (element) => isPageAttrs(element.tagName, (name) => element.hasAttribute(name));
+var isNotes = (element) => element.hasAttribute("data-context");
+var isAnswerNote = (element) => isNotes(element) && element.closest(".wordplay-answer") !== null;
+var hasCondition = (element) => element.hasAttribute("data-expect");
+var mainNotesOf = (body2) => Array.from(body2.children).find(
+  (one) => isNotes(one) && !hasCondition(one) && one.tagName.toLowerCase() === "div"
+) ?? null;
+function isPlacedNote(element) {
+  if (!isNotes(element)) return false;
+  if (isAnswerNote(element)) return true;
+  const parent = element.parentElement;
+  if (!parent) return false;
+  if (parent === element.ownerDocument.body) return mainNotesOf(parent) === element;
+  return parent.hasAttribute("data-chat") && !parent.closest("[data-context]") && mainNotesOf(parent) === element;
+}
+var isSection = (element) => element.tagName.toLowerCase() === "section";
+function conditionOf(element) {
+  const expect = element.getAttribute("data-expect");
+  return expect === null ? null : expect.trim();
+}
+var squash3 = (text3) => text3.replace(/\s+/g, " ").trim();
+function nameOfElement(element, fallback) {
+  const named2 = squash3(element.getAttribute("data-name") ?? "");
+  if (named2) return named2;
+  const label = squash3(element.getAttribute("aria-label") ?? "");
+  if (label) return label;
+  const heading = element.querySelector("h1, h2, h3, h4, h5, h6");
+  const text3 = squash3(heading?.textContent ?? "");
+  return text3 || fallback;
+}
+function parseWordplay(source) {
+  const document2 = typeof source === "string" ? documentOf(source) : source;
+  const body2 = document2.body ?? document2.documentElement;
+  const version3 = body2?.getAttribute("data-wordplay") ?? null;
+  const parts = [];
+  const top = [];
+  let partCount = 0;
+  let keys2 = 0;
+  const visit2 = (element, holder) => {
+    for (const child of Array.from(element.children)) {
+      if (isNotes(child)) continue;
+      if (isKeyElement(child)) {
+        keys2++;
+        const kind = (child.getAttribute("data-key") ?? "").trim().toLowerCase();
+        const key3 = {
+          kind: "key",
+          id: child.getAttribute("id")?.trim() || `k${keys2}`,
+          element: child,
+          parent: holder,
+          children: [],
+          key: KEY_KINDS.includes(kind) ? kind : null,
+          label: squash3(child.textContent ?? ""),
+          value: (child.getAttribute("value") ?? "").trim(),
+          condition: conditionOf(child),
+          calculator: calculatorOf(child)
+        };
+        parts.push(key3);
+        (holder ? holder.children : top).push(key3);
+        continue;
+      }
+      if (!hasCondition(child)) {
+        visit2(child, holder);
+        continue;
+      }
+      const own2 = child.getAttribute("id")?.trim();
+      if (!(own2 && isSection(child))) partCount++;
+      const id = own2 || `r${partCount}`;
+      const part = {
+        kind: "part",
+        id,
+        element: child,
+        parent: holder,
+        children: [],
+        name: nameOfElement(child, id),
+        condition: conditionOf(child)
+      };
+      parts.push(part);
+      (holder ? holder.children : top).push(part);
+      visit2(child, part);
+    }
+  };
+  if (body2) visit2(body2, null);
+  const pages = Array.from(body2?.children ?? []).filter(isPageElement).map((element, at) => ({
+    id: `p${at + 1}`,
+    name: nameOfElement(element, `Page ${at + 1}`),
+    element
+  }));
+  const chats = Array.from(body2?.querySelectorAll("[data-chat]") ?? []).filter((element) => !element.closest("[data-context]")).map((element) => ({
+    name: chatName(element),
+    element,
+    calculator: element.hasAttribute("data-calculator"),
+    box: !element.hasAttribute("data-no-box")
+  }));
+  const wordplay = {
+    document: document2,
+    body: body2,
+    partsAndKeys: parts,
+    parts: parts.filter((part) => part.kind === "part"),
+    notes: body2 ? notesOf(body2, parts) : [],
+    keys: parts.filter((part) => part.kind === "key"),
+    slotted: parts,
+    top,
+    pages,
+    chats,
+    version: version3,
+    shared: readSharedBlock(document2).block,
+    problems: []
+  };
+  wordplay.problems = readableProblems(wordplay);
+  return wordplay;
+}
+function titleOf(wordplay) {
+  return squash3(wordplay.document.querySelector("title")?.textContent ?? "");
+}
+function givenParts(wordplay, held) {
+  const holds = new Set(held);
+  const given = /* @__PURE__ */ new Set();
+  for (const part of wordplay.partsAndKeys) {
+    const parentGiven = !part.parent || given.has(part.parent.id);
+    if (parentGiven && (part.condition === null || holds.has(part.id))) given.add(part.id);
+  }
+  return given;
+}
+function waitingParts(wordplay, held) {
+  const given = givenParts(wordplay, held);
+  return wordplay.partsAndKeys.filter(
+    (part) => !given.has(part.id) && (!part.parent || given.has(part.parent.id))
+  );
+}
+var INLINE2 = /* @__PURE__ */ new Set([
+  "a",
+  "abbr",
+  "b",
+  "bdi",
+  "bdo",
+  "br",
+  "cite",
+  "code",
+  "data",
+  "dfn",
+  "em",
+  "i",
+  "kbd",
+  "mark",
+  "q",
+  "s",
+  "samp",
+  "small",
+  "span",
+  "strong",
+  "sub",
+  "sup",
+  "time",
+  "u",
+  "var",
+  "del",
+  "ins"
+]);
+var NOT_READ = /* @__PURE__ */ new Set(["script", "style", "template", "button", "input", "select", "textarea"]);
+function plainNotesText(element) {
+  const paragraphs = [];
+  let line = "";
+  const end = () => {
+    const text3 = squash3(line);
+    if (text3) paragraphs.push(text3);
+    line = "";
+  };
+  const walk = (node2) => {
+    for (const child of Array.from(node2.childNodes)) {
+      if (child.nodeType === 3) {
+        line += child.textContent ?? "";
+        continue;
+      }
+      if (child.nodeType !== 1) continue;
+      const one = child;
+      if (isNotes(one) || hasCondition(one)) continue;
+      const tag = one.tagName.toLowerCase();
+      if (NOT_READ.has(tag)) continue;
+      if (INLINE2.has(tag)) {
+        line += tag === "br" ? " " : one.outerHTML;
+        continue;
+      }
+      end();
+      walk(one);
+      end();
+    }
+  };
+  walk(element);
+  end();
+  return paragraphs.join("\n\n");
+}
+function notesOf(body2, parts) {
+  const names = new Map(
+    parts.flatMap((part) => part.kind === "part" ? [[part.element, part.name]] : [])
+  );
+  const found = [];
+  const walk = (element, inNotes) => {
+    for (const child of Array.from(element.children)) {
+      const context = isNotes(child);
+      if (context || inNotes && hasCondition(child)) found.push(child);
+      walk(child, inNotes || context);
+    }
+  };
+  walk(body2, false);
+  return found.map((element, at) => ({
+    kind: "notes",
+    id: element.getAttribute("id")?.trim() || `c${at + 1}`,
+    element,
+    text: notesText(element, (part) => names.get(part) ?? nameOfElement(part, "a part"))
+  }));
+}
+function notesText(element, nameOfPart = (part) => nameOfElement(part, "a part")) {
+  const text3 = plainNotesText(element);
+  const moment = momentOf(element, nameOfPart);
+  return moment && text3 ? `${moment} ${text3}` : text3;
+}
+function momentOf(element, nameOfPart) {
+  const own2 = conditionOf(element);
+  if (own2) return `When ${own2}:`;
+  const parent = element.parentElement;
+  if (parent?.hasAttribute("data-chat") && mainNotesOf(parent) === element) return null;
+  for (let at = parent; at && at !== element.ownerDocument.body; at = at.parentElement) {
+    const condition = conditionOf(at);
+    if (!condition) continue;
+    return at.closest("[data-context]") ? `When ${condition}:` : `Once "${nameOfPart(at)}" is on their page:`;
+  }
+  return null;
+}
+function serialize(document2) {
+  const doctype = document2.doctype ? "<!doctype html>\n" : "";
+  const html = document2.documentElement.outerHTML.replace(
+    /<body\b[^>]*>/i,
+    (tag) => tag.replace(/ (data-(?:chat|pages))=""/g, " $1")
+  );
+  return doctype + html + "\n";
+}
+
+// packages/format/src/adds.ts
+var DECLARATIONS = ["data-chat", "data-pages"];
+function addsOf(wordplay) {
+  const has = (name) => wordplay.body?.hasAttribute(name) ?? false;
+  return { chat: has("data-chat"), pages: has("data-pages") };
+}
+function isJustAChat(wordplay) {
+  const body2 = wordplay.body;
+  if (!body2?.hasAttribute("data-chat")) return false;
+  const head = body2.ownerDocument.head;
+  if (head && Array.from(head.querySelectorAll("script")).some(scriptRuns)) return false;
+  return Array.from(body2.childNodes).every((node2) => {
+    if (node2.nodeType === 1) return isNotes(node2);
+    if (node2.nodeType === 3) return (node2.textContent ?? "").trim() === "";
+    return true;
+  });
+}
+var isChatLink = (id) => id === "chat";
+
 // packages/format/src/blocks.ts
+init_define_WORDPLAY_ENGINE();
 var MET = "data-met";
 var MAX_TABLE_ROWS = 20;
 var MAX_PICTURES = 20;
-var squash3 = (text3) => text3.replace(/\s+/g, " ").trim();
+var squash4 = (text3) => text3.replace(/\s+/g, " ").trim();
 var tagOf = (element) => element.tagName.toLowerCase();
-var isNotes = (element) => element.hasAttribute("data-context");
 var CHROME = `[data-chat-box], [data-calculator-button], [data-calculator-room], [data-wordplay-live], [data-wordplay-stand-in], data[data-key], ${COMMAND}`;
 var READ = /* @__PURE__ */ new Set([
   "p",
@@ -48897,19 +49200,15 @@ var READ = /* @__PURE__ */ new Set([
 var BOXES = /* @__PURE__ */ new Set(["div", "section", "aside", "article", "header", "footer", "main"]);
 var WORKS = "svg, canvas, button, input, select, textarea, iframe, video, audio, object, embed";
 var DRAWN = "svg, canvas, iframe, video, img";
-var runs = (script2) => {
-  const type = script2.getAttribute("type")?.trim().toLowerCase();
-  return !type || type === "module" || type.includes("javascript");
-};
 var handlersOf = (element) => Array.from(element.attributes).filter((one) => /^on/i.test(one.name));
 function codeOf(element) {
   const all = [element, ...Array.from(element.querySelectorAll("*"))];
   return all.flatMap((one) => [
     ...handlersOf(one).map((handler4) => handler4.value),
-    ...tagOf(one) === "script" && runs(one) ? [one.textContent ?? ""] : []
+    ...tagOf(one) === "script" && scriptRuns(one) ? [one.textContent ?? ""] : []
   ]).join("\n");
 }
-var framing = (element) => element.matches("[data-container], [data-group]");
+var framing = (element) => element.matches("[data-container]");
 function pictureIn(element) {
   const tag = tagOf(element);
   if (tag === "img") return element;
@@ -48948,15 +49247,15 @@ function isCustom(element) {
 }
 function descriptionOf(element) {
   const own2 = element.getAttribute("data-description");
-  if (own2 !== null) return squash3(own2);
+  if (own2 !== null) return squash4(own2);
   const drawings = element.matches("svg") ? [] : Array.from(element.querySelectorAll("svg"));
   const only = drawings.filter((one) => !one.parentElement?.closest("svg"));
-  return only.length === 1 ? squash3(only[0].getAttribute("data-description") ?? "") : "";
+  return only.length === 1 ? squash4(only[0].getAttribute("data-description") ?? "") : "";
 }
 var holdsBlocks = (element) => BOXES.has(tagOf(element)) && !isCustom(element);
 function skipped(element) {
   const tag = tagOf(element);
-  return SKIPPED.has(tag) || tag === "hr" || tag === "br" || isNotes(element) || hiddenFromReader(element) && !hidByItself(element) || element.matches(CHROME);
+  return SKIPPED.has(tag) || tag === "hr" || tag === "br" || isNotes(element) || hiddenFromLearner(element) && !hidByItself(element) || element.matches(CHROME);
 }
 function hidByItself(element) {
   if (!commandsOf(element).length || foldedAway(element)) return false;
@@ -48989,7 +49288,7 @@ function wordsIn(element) {
         continue;
       }
       if (tag === "img") {
-        const alt = squash3(one.getAttribute("alt") ?? "");
+        const alt = squash4(one.getAttribute("alt") ?? "");
         if (alt) out.push(` [${alt}] `);
         continue;
       }
@@ -49002,7 +49301,7 @@ function wordsIn(element) {
     }
   };
   visit2(element);
-  return squash3(out.join(""));
+  return squash4(out.join(""));
 }
 var SAID = {
   textbox: "field",
@@ -49044,7 +49343,7 @@ function sentenceOf(sentence, select) {
   let out = "";
   for (const node2 of Array.from(sentence.childNodes))
     out += node2 === select ? " ___ " : node2.nodeType === 1 ? wordsIn(node2) : node2.textContent ?? "";
-  return squash3(out);
+  return squash4(out);
 }
 function checkOf(element) {
   try {
@@ -49068,19 +49367,19 @@ function answerBlock(element) {
     const sentence = select.closest("p");
     if (sentence) lines.push(`sentence: ${JSON.stringify(sentenceOf(sentence, select))}`);
     for (const option of Array.from(select.querySelectorAll("option"))) {
-      const words2 = squash3(option.textContent ?? "");
-      if (!words2) continue;
-      lines.push(`option ${JSON.stringify(words2)}${right.includes(key2(words2)) ? " (right)" : ""}`);
+      const words3 = squash4(option.textContent ?? "");
+      if (!words3) continue;
+      lines.push(`option ${JSON.stringify(words3)}${right.includes(key2(words3)) ? " (right)" : ""}`);
     }
     const value = valueOf(select, "combobox");
     if (value) chosen.push(value);
   } else if (options.length) {
     for (const label of options) {
-      const words2 = wordsIn(label);
-      lines.push(`option ${JSON.stringify(words2)}${right.includes(key2(words2)) ? " (right)" : ""}`);
+      const words3 = wordsIn(label);
+      lines.push(`option ${JSON.stringify(words3)}${right.includes(key2(words3)) ? " (right)" : ""}`);
       const field = label.querySelector("input");
       if (field && statesOf(field, roleOf(field) ?? "radio").includes("checked"))
-        chosen.push(words2);
+        chosen.push(words3);
     }
   } else {
     const value = typeof check2.value === "string" ? check2.value : "";
@@ -49098,7 +49397,7 @@ function answerBlock(element) {
   const state = `${chosen.length ? `given ${chosen.map((one) => JSON.stringify(one)).join(", ")}` : "nothing given"}, ${how}`;
   return {
     kind: "answer",
-    text: squash3(element.getAttribute("aria-label") ?? "") || "An answer",
+    text: squash4(element.getAttribute("aria-label") ?? "") || "An answer",
     lines,
     state,
     controls: controlsIn(element)
@@ -49135,11 +49434,11 @@ function blocksOfElement(element, within) {
   const picture2 = pictureIn(element);
   if (picture2 && !element.hasAttribute("data-description")) {
     const caption = element.querySelector("figcaption");
-    const words3 = caption ? wordsIn(caption) : "";
+    const words4 = caption ? wordsIn(caption) : "";
     return finish({
       kind: "picture",
-      text: squash3(picture2.getAttribute("alt") ?? ""),
-      ...words3 ? { lines: [words3] } : {},
+      text: squash4(picture2.getAttribute("alt") ?? ""),
+      ...words4 ? { lines: [words4] } : {},
       ...reading.pictures.has(picture2) ? { picture: reading.pictures.get(picture2) } : {}
     });
   }
@@ -49164,14 +49463,14 @@ function blocksOfElement(element, within) {
     return finish({ kind: "control", text: "" });
   if (isCustom(element)) {
     const description = descriptionOf(element);
-    const named2 = description ? "" : squash3(element.getAttribute("aria-label") ?? "");
-    const words3 = description ? "" : wordsIn(element);
-    const state = squash3(element.getAttribute("data-state") ?? "");
-    if (!description && !words3 && !state && !element.matches(DRAWN) && !element.querySelector(DRAWN) && !codeOf(element).trim() && controlsIn(element).length)
+    const named2 = description ? "" : squash4(element.getAttribute("aria-label") ?? "");
+    const words4 = description ? "" : wordsIn(element);
+    const state = squash4(element.getAttribute("data-state") ?? "");
+    if (!description && !words4 && !state && !element.matches(DRAWN) && !element.querySelector(DRAWN) && !codeOf(element).trim() && controlsIn(element).length)
       return finish({ kind: "control", text: named2 });
     return finish({
       kind: "custom",
-      text: description || [named2, words3].filter(Boolean).join(": "),
+      text: description || [named2, words4].filter(Boolean).join(": "),
       ...description ? {} : { undescribed: true },
       ...state && state.length <= MAX_STATE ? { state } : {}
     });
@@ -49180,8 +49479,8 @@ function blocksOfElement(element, within) {
     const inner2 = blocksIn2(element, reading);
     if (inner2.length || BOXES.has(tag)) return inner2;
   }
-  const words2 = wordsIn(element);
-  if (/^h[1-6]$/.test(tag)) return finish({ kind: "heading", text: words2, level: Number(tag[1]) });
+  const words3 = wordsIn(element);
+  if (/^h[1-6]$/.test(tag)) return finish({ kind: "heading", text: words3, level: Number(tag[1]) });
   if (tag === "ul" || tag === "ol") {
     const items = Array.from(element.children).filter(
       (one) => tagOf(one) === "li" && !skipped(one)
@@ -49192,20 +49491,20 @@ function blocksOfElement(element, within) {
       lines: items.map((item, at) => `${tag === "ol" ? `${at + 1}.` : "-"} ${wordsIn(item)}`)
     });
   }
-  if (tag === "blockquote") return finish({ kind: "quote", text: words2 });
-  if (tag === "pre") return finish({ kind: "code", text: squash3(element.textContent ?? "") });
-  if (!words2 && !controlsIn(element).length && !commandsOf(element).length) return [];
-  if (/^\$\$[\s\S]*\$\$$/.test(words2)) return finish({ kind: "formula", text: words2 });
-  return finish({ kind: "text", text: words2 });
+  if (tag === "blockquote") return finish({ kind: "quote", text: words3 });
+  if (tag === "pre") return finish({ kind: "code", text: squash4(element.textContent ?? "") });
+  if (!words3 && !controlsIn(element).length && !commandsOf(element).length) return [];
+  if (/^\$\$[\s\S]*\$\$$/.test(words3)) return finish({ kind: "formula", text: words3 });
+  return finish({ kind: "text", text: words3 });
 }
 function blocksIn2(holder, reading = readingOf(holder)) {
   const out = [];
   let loose = "";
   const flush = () => {
-    if (squash3(loose))
+    if (squash4(loose))
       out.push({
         kind: "text",
-        text: squash3(loose),
+        text: squash4(loose),
         ...reading.part ? { in: reading.part } : {}
       });
     loose = "";
@@ -49253,37 +49552,37 @@ function pageBlocks(body2, current = 0) {
   ];
 }
 function headOf(block) {
-  const words2 = JSON.stringify(block.text);
+  const words3 = JSON.stringify(block.text);
   const hidden2 = block.hidden ? " (hidden by the page)" : "";
   switch (block.kind) {
     case "heading":
-      return `Heading ${block.level ?? 1}: ${words2}${hidden2}`;
+      return `Heading ${block.level ?? 1}: ${words3}${hidden2}`;
     case "text":
-      return `Text: ${words2}${hidden2}`;
+      return `Text: ${words3}${hidden2}`;
     case "quote":
-      return `Quote: ${words2}${hidden2}`;
+      return `Quote: ${words3}${hidden2}`;
     case "code":
-      return `Code: ${words2}${hidden2}`;
+      return `Code: ${words3}${hidden2}`;
     case "formula":
-      return `Formula: ${words2}${hidden2}`;
+      return `Formula: ${words3}${hidden2}`;
     case "list":
       return `List:${hidden2}`;
     case "table":
       return `Table:${hidden2}`;
     case "picture":
-      return `Picture${block.picture ? ` ${block.picture}` : ""}: ${block.text ? words2 : "with no description"}${hidden2}`;
+      return `Picture${block.picture ? ` ${block.picture}` : ""}: ${block.text ? words3 : "with no description"}${hidden2}`;
     case "answer":
-      return `Answer ${words2}${hidden2}`;
+      return `Answer ${words3}${hidden2}`;
     case "chat":
-      return `Chat ${words2}${block.open ? "" : " (folded)"}${hidden2}`;
+      return `Chat ${words3}${block.open ? "" : " (folded)"}${hidden2}`;
     case "page":
-      return `Page ${block.level ?? 1} of ${block.of ?? 1} ${words2}${block.open ? " (open)" : ""}`;
+      return `Page ${block.level ?? 1} of ${block.of ?? 1} ${words3}${block.open ? " (open)" : ""}`;
     case "fold":
-      return `Fold ${words2} (${block.open ? "open" : "closed"})${hidden2}`;
+      return `Fold ${words3} (${block.open ? "open" : "closed"})${hidden2}`;
     case "control":
-      return `Control${block.text ? ` ${words2}` : ""}${hidden2}`;
+      return `Control${block.text ? ` ${words3}` : ""}${hidden2}`;
     case "custom":
-      return `${block.undescribed ? "Element, with no description of its own" : "Element"}: ${words2}${hidden2}`;
+      return `${block.undescribed ? "Element, with no description of its own" : "Element"}: ${words3}${hidden2}`;
   }
 }
 function blocksText(blocks, depth = 0) {
@@ -49309,274 +49608,6 @@ function blocksText(blocks, depth = 0) {
   return lines;
 }
 
-// packages/format/src/wordplay.ts
-init_define_WORDPLAY_ENGINE();
-
-// packages/format/src/rich.ts
-init_define_WORDPLAY_ENGINE();
-var BEHAVIOR_PARTS = `${COMMAND}, script`;
-
-// packages/format/src/wordplay.ts
-var STANDARD_ATTRIBUTES = [
-  "data-wordplay",
-  "data-context",
-  "data-expect",
-  "data-description",
-  "data-state",
-  "data-command",
-  "data-when",
-  "data-name"
-];
-var WORDPLAY_ATTRIBUTES = [
-  "data-chat",
-  "data-no-box",
-  "data-pages",
-  "data-calculator",
-  "data-key",
-  "data-container",
-  "data-group",
-  "data-person",
-  "data-opening"
-];
-var KNOWN_ATTRIBUTES = [...STANDARD_ATTRIBUTES, ...WORDPLAY_ATTRIBUTES];
-var isPageElement = (element) => isPageAttrs(element.tagName, (name) => element.hasAttribute(name));
-var isContext = (element) => element.hasAttribute("data-context");
-var isAnswerNote = (element) => isContext(element) && element.closest(".wordplay-answer") !== null;
-var hasCondition = (element) => element.hasAttribute("data-expect");
-var generalContextOf = (body2) => Array.from(body2.children).find(
-  (one) => isContext(one) && !hasCondition(one) && one.tagName.toLowerCase() === "div"
-) ?? null;
-var chatContextOf = generalContextOf;
-function isPlacedNote(element) {
-  if (!isContext(element)) return false;
-  if (isAnswerNote(element)) return true;
-  const parent = element.parentElement;
-  if (!parent) return false;
-  if (parent === element.ownerDocument.body) return generalContextOf(parent) === element;
-  return parent.hasAttribute("data-chat") && !parent.closest("[data-context]") && chatContextOf(parent) === element;
-}
-var isSection = (element) => element.tagName.toLowerCase() === "section";
-function conditionOf(element) {
-  const expect = element.getAttribute("data-expect");
-  return expect === null ? null : expect.trim();
-}
-var squash4 = (text3) => text3.replace(/\s+/g, " ").trim();
-function nameOfElement(element, fallback) {
-  const named2 = squash4(element.getAttribute("data-name") ?? "");
-  if (named2) return named2;
-  const label = squash4(element.getAttribute("aria-label") ?? "");
-  if (label) return label;
-  const heading = element.querySelector("h1, h2, h3, h4, h5, h6");
-  const text3 = squash4(heading?.textContent ?? "");
-  return text3 || fallback;
-}
-function parseWordplay(source) {
-  const document2 = typeof source === "string" ? documentOf(source) : source;
-  const body2 = document2.body ?? document2.documentElement;
-  const version3 = body2?.getAttribute("data-wordplay") ?? null;
-  const parts = [];
-  const top = [];
-  let reveals = 0;
-  let keys2 = 0;
-  const visit2 = (element, holder) => {
-    for (const child of Array.from(element.children)) {
-      if (isContext(child)) continue;
-      if (isKeyElement(child)) {
-        keys2++;
-        const kind = (child.getAttribute("data-key") ?? "").trim().toLowerCase();
-        const key3 = {
-          kind: "key",
-          id: child.getAttribute("id")?.trim() || `k${keys2}`,
-          element: child,
-          parent: holder,
-          children: [],
-          key: KEY_KINDS.includes(kind) ? kind : null,
-          label: squash4(child.textContent ?? ""),
-          value: (child.getAttribute("value") ?? "").trim(),
-          condition: conditionOf(child),
-          calculator: calculatorOf(child)
-        };
-        parts.push(key3);
-        (holder ? holder.children : top).push(key3);
-        continue;
-      }
-      if (!hasCondition(child)) {
-        visit2(child, holder);
-        continue;
-      }
-      const own2 = child.getAttribute("id")?.trim();
-      if (!(own2 && isSection(child))) reveals++;
-      const id = own2 || `r${reveals}`;
-      const part = {
-        kind: "reveal",
-        id,
-        element: child,
-        parent: holder,
-        children: [],
-        name: nameOfElement(child, id),
-        condition: conditionOf(child)
-      };
-      parts.push(part);
-      (holder ? holder.children : top).push(part);
-      visit2(child, part);
-    }
-  };
-  if (body2) visit2(body2, null);
-  const pages = Array.from(body2?.children ?? []).filter(isPageElement).map((element, at) => ({
-    id: `p${at + 1}`,
-    name: nameOfElement(element, `Page ${at + 1}`),
-    element
-  }));
-  const chats = Array.from(body2?.querySelectorAll("[data-chat]") ?? []).filter((element) => !element.closest("[data-context]")).map((element) => ({
-    name: chatName(element),
-    element,
-    calculator: element.hasAttribute("data-calculator"),
-    box: !element.hasAttribute("data-no-box")
-  }));
-  const wordplay = {
-    document: document2,
-    body: body2,
-    parts,
-    reveals: parts.filter((part) => part.kind === "reveal"),
-    contexts: body2 ? notesOf(body2, parts) : [],
-    keys: parts.filter((part) => part.kind === "key"),
-    slotted: parts,
-    top,
-    pages,
-    chats,
-    version: version3,
-    shared: readSharedBlock(document2).block,
-    problems: []
-  };
-  wordplay.problems = readableProblems(wordplay);
-  return wordplay;
-}
-function titleOf(wordplay) {
-  return squash4(wordplay.document.querySelector("title")?.textContent ?? "");
-}
-function givenParts(wordplay, held) {
-  const holds = new Set(held);
-  const given = /* @__PURE__ */ new Set();
-  for (const part of wordplay.parts) {
-    const parentGiven = !part.parent || given.has(part.parent.id);
-    if (parentGiven && (part.condition === null || holds.has(part.id))) given.add(part.id);
-  }
-  return given;
-}
-function waitingParts(wordplay, held) {
-  const given = givenParts(wordplay, held);
-  return wordplay.parts.filter(
-    (part) => !given.has(part.id) && (!part.parent || given.has(part.parent.id))
-  );
-}
-var INLINE2 = /* @__PURE__ */ new Set([
-  "a",
-  "abbr",
-  "b",
-  "bdi",
-  "bdo",
-  "br",
-  "cite",
-  "code",
-  "data",
-  "dfn",
-  "em",
-  "i",
-  "kbd",
-  "mark",
-  "q",
-  "s",
-  "samp",
-  "small",
-  "span",
-  "strong",
-  "sub",
-  "sup",
-  "time",
-  "u",
-  "var",
-  "del",
-  "ins"
-]);
-var NOT_READ = /* @__PURE__ */ new Set(["script", "style", "template", "button", "input", "select", "textarea"]);
-function contextText(element) {
-  const paragraphs = [];
-  let line = "";
-  const end = () => {
-    const text3 = squash4(line);
-    if (text3) paragraphs.push(text3);
-    line = "";
-  };
-  const walk = (node2) => {
-    for (const child of Array.from(node2.childNodes)) {
-      if (child.nodeType === 3) {
-        line += child.textContent ?? "";
-        continue;
-      }
-      if (child.nodeType !== 1) continue;
-      const one = child;
-      if (isContext(one) || hasCondition(one)) continue;
-      const tag = one.tagName.toLowerCase();
-      if (NOT_READ.has(tag)) continue;
-      if (INLINE2.has(tag)) {
-        line += tag === "br" ? " " : one.outerHTML;
-        continue;
-      }
-      end();
-      walk(one);
-      end();
-    }
-  };
-  walk(element);
-  end();
-  return paragraphs.join("\n\n");
-}
-function notesOf(body2, parts) {
-  const names = new Map(
-    parts.flatMap((part) => part.kind === "reveal" ? [[part.element, part.name]] : [])
-  );
-  const found = [];
-  const walk = (element, inContext) => {
-    for (const child of Array.from(element.children)) {
-      const context = isContext(child);
-      if (context || inContext && hasCondition(child)) found.push(child);
-      walk(child, inContext || context);
-    }
-  };
-  walk(body2, false);
-  return found.map((element, at) => ({
-    kind: "context",
-    id: element.getAttribute("id")?.trim() || `c${at + 1}`,
-    element,
-    text: notesText(element, (reveal) => names.get(reveal) ?? nameOfElement(reveal, "a part"))
-  }));
-}
-function notesText(element, nameOfReveal = (reveal) => nameOfElement(reveal, "a part")) {
-  const text3 = contextText(element);
-  const moment = momentOf(element, nameOfReveal);
-  return moment && text3 ? `${moment} ${text3}` : text3;
-}
-function momentOf(element, nameOfReveal) {
-  const own2 = conditionOf(element);
-  if (own2) return `When ${own2}:`;
-  const parent = element.parentElement;
-  if (parent?.hasAttribute("data-chat") && chatContextOf(parent) === element) return null;
-  for (let at = parent; at && at !== element.ownerDocument.body; at = at.parentElement) {
-    const condition = conditionOf(at);
-    if (!condition) continue;
-    return at.closest("[data-context]") ? `When ${condition}:` : `Once "${nameOfReveal(at)}" is on their page:`;
-  }
-  return null;
-}
-function serialize(document2) {
-  const doctype = document2.doctype ? "<!doctype html>\n" : "";
-  const html = document2.documentElement.outerHTML.replace(
-    /<body\b[^>]*>/i,
-    (tag) => tag.replace(/ (data-(?:chat|pages))=""/g, " $1")
-  );
-  return doctype + html + "\n";
-}
-
 // packages/format/src/checks.ts
 function distance(a, b) {
   const row = Array.from({ length: b.length + 1 }, (_, i2) => i2);
@@ -49593,7 +49624,8 @@ function distance(a, b) {
 }
 var RETIRED_ATTRIBUTES = {
   "data-tutor": "data-tutor is no longer read: the tutor writes nowhere on its own. Give the block an id and a command its script does (data-command), and the tutor calls it.",
-  "data-verify": "data-verify is no longer read. Check the answer in a script that calls document.wordplay?.met(id), or write the moment as data-expect."
+  "data-verify": "data-verify is no longer read. Check the answer in a script that calls document.wordplay?.met(id), or write the moment as data-expect.",
+  "data-group": 'data-group is no longer read. Write a block group as data-container="group" on its <div>.'
 };
 var SILENT_ATTRIBUTES = /* @__PURE__ */ new Set(["data-progress", "data-skip"]);
 function nearlyKnown(attribute3) {
@@ -49605,12 +49637,13 @@ function nearlyKnown(attribute3) {
   return null;
 }
 var describe3 = (element) => `<${element.tagName.toLowerCase()}>`;
-var what = (part) => part.kind === "reveal" ? `the block "${part.name}"` : `the key "${part.label}"`;
+var what = (part) => part.kind === "part" ? `the block "${part.name}"` : `the key "${part.label}"`;
 function repeatedIds(wordplay) {
   const seen = /* @__PURE__ */ new Set();
   const twice = /* @__PURE__ */ new Set();
-  const notes = wordplay.contexts.filter((note) => note.element.getAttribute("id")?.trim());
-  for (const one of [...wordplay.parts, ...notes]) (seen.has(one.id) ? twice : seen).add(one.id);
+  const notes = wordplay.notes.filter((note) => note.element.getAttribute("id")?.trim());
+  for (const one of [...wordplay.partsAndKeys, ...notes])
+    (seen.has(one.id) ? twice : seen).add(one.id);
   return [...twice];
 }
 var BOX_NAME = /^\s*(chat about|ask about|chat:|ask:)/i;
@@ -49681,7 +49714,7 @@ function readableProblems(wordplay) {
           );
         if (!says)
           problems.push(
-            `The chat "${name}" has no box (data-no-box) and no script says anything for the reader, so nobody can answer there. Give it buttons that call document.wordplay.say(text, "${name}"), or take data-no-box off.`
+            `The chat "${name}" has no box (data-no-box) and no script says anything for the learner, so nobody can answer there. Give it buttons that call document.wordplay.say(text, "${name}"), or take data-no-box off.`
           );
       }
     }
@@ -49690,9 +49723,7 @@ function readableProblems(wordplay) {
       problems.push(`data-container goes on a <div>, not on a ${describe3(element)}.`);
     else if (container !== null && !CONTAINER_VALUES.includes(container))
       problems.push(`data-container is ${CONTAINER_VALUES.join(", ")}, not "${container}".`);
-    if (element.hasAttribute("data-group") && element.tagName.toLowerCase() !== "div")
-      problems.push(`data-group goes on a <div>, not on a ${describe3(element)}.`);
-    if (element !== body2 && isContext(element) && element.tagName.toLowerCase() !== "div" && !isAnswerNote(element))
+    if (element !== body2 && isNotes(element) && element.tagName.toLowerCase() !== "div" && !isAnswerNote(element))
       problems.push(`data-context goes on a <div>, not on a ${describe3(element)}.`);
     if (chat && BOX_NAME.test(chatName(element)))
       problems.push(
@@ -49711,7 +49742,7 @@ function readableProblems(wordplay) {
       );
   problems.push(...chatLinkProblems(wordplay));
   if (body2?.hasAttribute("data-context"))
-    problems.push("The <body> cannot be context: it is what the reader sees.");
+    problems.push("The <body> cannot be context: it is what the learner sees.");
   problems.push(...notesProblems(wordplay));
   if (body2 && hasCondition(body2))
     problems.push("The <body> is always shown, so a condition on it means nothing.");
@@ -49719,7 +49750,7 @@ function readableProblems(wordplay) {
   for (const chat of wordplay.chats) {
     if (!nameOfElement(chat.element, ""))
       problems.push(
-        "A chat has no name. Give it an aria-label, so the tutor knows which chat the reader is in."
+        "A chat has no name. Give it an aria-label, so the tutor knows which chat the learner is in."
       );
     const key3 = matchKey(chat.name);
     if (chatNames.has(key3))
@@ -49729,8 +49760,8 @@ function readableProblems(wordplay) {
     chatNames.add(key3);
   }
   problems.push(...commandProblems(body2));
-  for (const part of wordplay.parts)
-    if (part.kind === "reveal" && part.element.id === part.id && !CALLABLE_ID.test(part.id) && !Array.from(body2.querySelectorAll("[data-command]")).some(
+  for (const part of wordplay.partsAndKeys)
+    if (part.kind === "part" && part.element.id === part.id && !CALLABLE_ID.test(part.id) && !Array.from(body2.querySelectorAll("[data-command]")).some(
       (one) => ownerOf(one) === part.element
     ))
       problems.push(uncallableId(part.id));
@@ -49776,17 +49807,17 @@ function readableProblems(wordplay) {
   if (!addsOf(wordplay).chat) {
     if (body2?.hasAttribute("data-opening"))
       problems.push(
-        "This wordplay has no chat beside the page (no data-chat on its <body>), so the opening line on its <body> is never shown. Put it on a chat in the page, or put data-chat on the <body>."
+        "This wordplay has no main chat (no data-chat on its <body>), so the opening line on its <body> is never shown. Put it on a chat in the page, or put data-chat on the <body>."
       );
-    if (!wordplay.chats.length && wordplay.parts.some((part) => part.condition !== null))
+    if (!wordplay.chats.length && wordplay.partsAndKeys.some((part) => part.condition !== null))
       problems.push(
         "This wordplay has no chat anywhere, so the tutor hears nothing: a condition holds only when a script says so (document.wordplay.met). Put data-chat on the <body>, or draw a chat in the page (data-chat on a <div>)."
       );
   }
-  for (const reveal of wordplay.reveals)
-    if (reveal.element.tagName.toLowerCase() === "section" && !nameOfElement(reveal.element, ""))
+  for (const part of wordplay.parts)
+    if (part.element.tagName.toLowerCase() === "section" && !nameOfElement(part.element, ""))
       problems.push(
-        `The section ${reveal.id} that appears later has no name. Give its ${describe3(reveal.element)} an aria-label or a heading, so the chat can name it when it appears.`
+        `The section ${part.id} that appears later has no name. Give its ${describe3(part.element)} an aria-label or a heading, so the chat can name it when it appears.`
       );
   for (const [attribute3, most, what2] of [
     ["data-description", MAX_ELEMENT_DESCRIPTION, "description"],
@@ -49800,7 +49831,7 @@ function readableProblems(wordplay) {
           `The ${what2} on ${describe3(element)} is ${length} characters, over the ${most} it may be. Say only what the tutor needs.`
         );
     }
-  for (const part of wordplay.parts) {
+  for (const part of wordplay.partsAndKeys) {
     const condition = part.condition;
     if (condition === null) continue;
     if (!condition) problems.push(`The condition on ${what(part)} is empty.`);
@@ -49813,7 +49844,7 @@ function chatLinkProblems(wordplay) {
   const { document: document2 } = wordplay;
   if (document2.getElementById("chat"))
     return [
-      'The id "chat" is the link to the chat beside the page (href="#chat"). Give the element another id.'
+      'The id "chat" is the link to the main chat (href="#chat"). Give the element another id.'
     ];
   if (addsOf(wordplay).chat) return [];
   const toChat = Array.from(document2.querySelectorAll("a[href^='#'], area[href^='#']")).some(
@@ -49826,16 +49857,16 @@ function chatLinkProblems(wordplay) {
     }
   );
   return toChat ? [
-    "This wordplay has no chat beside the page (no data-chat on its <body>), so a link to #chat opens nothing. Put data-chat on the <body>, or take the link out."
+    "This wordplay has no main chat (no data-chat on its <body>), so a link to #chat opens nothing. Put data-chat on the <body>, or take the link out."
   ] : [];
 }
 var CONTROL_TAGS = /* @__PURE__ */ new Set(["button", "input", "select", "textarea", "form"]);
 function notesProblems(wordplay) {
   const { body: body2 } = wordplay;
   const problems = [];
-  const reveals = new Map(wordplay.reveals.map((reveal) => [reveal.element, reveal]));
+  const parts = new Map(wordplay.parts.map((part) => [part.element, part]));
   const pages = new Map(wordplay.pages.map((page2) => [page2.element, page2]));
-  const notes = wordplay.contexts.map((note) => note.element).filter((note) => isContext(note) && !isAnswerNote(note));
+  const notes = wordplay.notes.map((note) => note.element).filter((note) => isNotes(note) && !isAnswerNote(note));
   const besideNotes = (note) => note.parentElement === body2 || !!note.parentElement?.hasAttribute("data-chat");
   const astray = notes.find(
     (note) => note.tagName.toLowerCase() === "div" && !isPlacedNote(note) && !(besideNotes(note) && hasCondition(note))
@@ -49844,10 +49875,10 @@ function notesProblems(wordplay) {
     const parent = astray.parentElement;
     let where = parent === body2 ? "the <body> beside the general notes" : parent.hasAttribute("data-chat") ? `the chat "${chatName(parent)}" beside its notes` : `a ${describe3(parent)}`;
     for (let at = besideNotes(astray) ? null : parent; at && at !== body2; at = at.parentElement) {
-      const reveal = reveals.get(at);
+      const part = parts.get(at);
       const page2 = pages.get(at);
-      if (isContext(at)) where = "other notes";
-      else if (reveal) where = `the block "${reveal.name}"`;
+      if (isNotes(at)) where = "other notes";
+      else if (part) where = `the block "${part.name}"`;
       else if (page2) where = `the page "${page2.name}"`;
       else continue;
       break;
@@ -49856,7 +49887,7 @@ function notesProblems(wordplay) {
       `Notes for the tutor go directly in the <body> or in a chat: this ${describe3(astray)} is inside ${where}. Move its text into the general notes or the chat's.`
     );
   }
-  const waits = wordplay.contexts.find((note) => hasCondition(note.element));
+  const waits = wordplay.notes.find((note) => hasCondition(note.element));
   if (waits)
     problems.push(
       `Notes for the tutor are read from the start, so the condition on this ${describe3(waits.element)} only leads its text. Write the moment in front of its note, in the general notes or the chat's.`
@@ -49869,7 +49900,7 @@ function notesProblems(wordplay) {
   );
   if (control2)
     problems.push(
-      "A control inside the tutor's notes is one nobody can use: the reader never sees it, and the tutor reads notes as text. Put it on the page, named, and the tutor can set it."
+      "A control inside the tutor's notes is one nobody can use: the learner never sees it, and the tutor reads notes as text. Put it on the page, named, and the tutor can set it."
     );
   return problems;
 }
@@ -49892,7 +49923,7 @@ function unseenControls(region) {
   let live = false;
   const visit2 = (element) => {
     for (const child of Array.from(element.children)) {
-      if (hiddenFromReader(child) || isContext(child) || region.skip.includes(child)) continue;
+      if (hiddenFromLearner(child) || isNotes(child) || region.skip.includes(child)) continue;
       if (isLive(child)) live = true;
       const role = roleOf(child);
       if (role && CONTROL_ROLES.has(role) || child.tagName.toLowerCase() === "canvas") {
@@ -49967,7 +49998,7 @@ function undescribedElements(wordplay) {
   const visit2 = (holder) => {
     for (const child of Array.from(holder.children)) {
       const tag = child.tagName.toLowerCase();
-      if (isContext(child) || hiddenFromReader(child) || /^(hr|br|data)$/.test(tag)) continue;
+      if (isNotes(child) || hiddenFromLearner(child) || /^(hr|br|data)$/.test(tag)) continue;
       if (isPageElement(child) || child.hasAttribute("data-chat") || framing(child) || holdsBlocks(child)) {
         visit2(child);
         continue;
@@ -50032,13 +50063,11 @@ function linkedWordplays(document2) {
 
 // packages/format/src/standing.ts
 init_define_WORDPLAY_ENGINE();
+function wordplayStanding(title, count2, minutes, mine) {
+  return { title, readers: count2, minutes, mine };
+}
 function emptyStandings(self, names, title = self) {
-  const none = (name) => ({
-    title: name,
-    readers: 0,
-    minutes: null,
-    mine: null
-  });
+  const none = (name) => wordplayStanding(name, 0, null, null);
   return {
     self,
     wordplays: {
@@ -64651,18 +64680,18 @@ function folderPath(url2) {
   }
 }
 
-// packages/format/src/reader.ts
+// packages/format/src/learner.ts
 init_define_WORDPLAY_ENGINE();
 
 // packages/format/src/strip.ts
 init_define_WORDPLAY_ENGINE();
 function stripDocument(document2) {
   for (const element of Array.from(document2.querySelectorAll("[data-context]")))
-    if (isContext(element)) element.remove();
+    if (isNotes(element)) element.remove();
 }
 var CONDITION_ATTRIBUTES = ["data-expect"];
 
-// packages/format/src/reader.ts
+// packages/format/src/learner.ts
 var MET2 = "data-met";
 function loadingLater(wordplay) {
   const first = wordplay.pages[0]?.element;
@@ -64764,7 +64793,7 @@ function slotted(wordplay, given, order = []) {
   }
   stripDocument(wordplay.document);
 }
-function readerDocument(source, held) {
+function learnerDocument(source, held) {
   const wordplay = parseWordplay(source);
   const order = [...held];
   slotted(wordplay, givenParts(wordplay, order), order);
@@ -64785,9 +64814,9 @@ function partHtml(source, ids, held) {
   return out;
 }
 
-// packages/player/src/lib/author-layer.ts
+// packages/player/src/lib/creator-layer.ts
 init_define_WORDPLAY_ENGINE();
-var AUTHOR_LAYER = "wordplay-author";
+var CREATOR_LAYER = "creator-styles";
 var URL2 = String.raw`url\(\s*(?:"[^"]*"|'[^']*'|[^)]*)\s*\)|"[^"]*"|'[^']*'`;
 var IMPORT = new RegExp(
   String.raw`^@import\s+(${URL2})\s*(layer\(([^)]*)\)|layer\b)?([^;]*);`,
@@ -64795,7 +64824,7 @@ var IMPORT = new RegExp(
 );
 var STATEMENT = /^@(layer|namespace)\s+([^;{]*);/i;
 var SPACE = /^(\s+|\/\*[\s\S]*?\*\/)+/;
-var nested = (name) => name.trim() ? `${AUTHOR_LAYER}.${name.trim()}` : AUTHOR_LAYER;
+var nested = (name) => name.trim() ? `${CREATOR_LAYER}.${name.trim()}` : CREATOR_LAYER;
 function layered(css) {
   const lead = [];
   let rest = css.replace(/^\s*@charset\s+[^;]*;/i, "");
@@ -64817,7 +64846,7 @@ function layered(css) {
       rest = rest.slice(statement[0].length);
     } else break;
   }
-  return `${lead.join("")}@layer ${AUTHOR_LAYER}{${rest}}`;
+  return `${lead.join("")}@layer ${CREATOR_LAYER}{${rest}}`;
 }
 var ATTRIBUTES2 = String.raw`(?:=\s*"[^"]*"|=\s*'[^']*'|[^>])*`;
 function attributes(tag) {
@@ -64840,7 +64869,7 @@ function decoded(text3) {
     return { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }[lower] ?? whole;
   });
 }
-function authorLayered(html) {
+function creatorLayered(html) {
   return html.split(/(<script\b[\s\S]*?<\/script>|<textarea\b[\s\S]*?<\/textarea>|<!--[\s\S]*?-->)/i).map(
     (part, at) => at % 2 ? part : part.replace(
       new RegExp(String.raw`(<style\b${ATTRIBUTES2}>)([\s\S]*?)(<\/style>)`, "gi"),
@@ -64855,7 +64884,7 @@ function authorLayered(html) {
       const kept = [...all].filter(([name]) => /^(id|class|title|data-[\w-]+)$/.test(name)).concat(media ? [["media", media]] : []).map(
         ([name, value]) => ` ${name}="${value.replace(/"/g, "&quot;").replace(/</g, "&lt;")}"`
       ).join("");
-      return `<style${kept}>@import url(${JSON.stringify(address)}) layer(${AUTHOR_LAYER});</style>`;
+      return `<style${kept}>@import url(${JSON.stringify(address)}) layer(${CREATOR_LAYER});</style>`;
     })
   ).join("");
 }
@@ -64903,8 +64932,8 @@ function drawMath(root) {
   }
 }
 var escape6 = (text3) => text3.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-function readerPage(source, held, folder) {
-  const document2 = readerDocument(source, held);
+function learnerPage(source, held, folder) {
+  const document2 = learnerDocument(source, held);
   drawMath(document2.body);
   if (folder) inFolder(document2, folder);
   return serialize(document2);
@@ -64914,7 +64943,7 @@ function givenHtml(source, ids, held, folder) {
     const document2 = documentOf(`<html><body>${html}</body></html>`);
     drawMath(document2.body);
     if (folder) inFolder(document2, folder);
-    return { id, html: authorLayered(document2.body.innerHTML) };
+    return { id, html: creatorLayered(document2.body.innerHTML) };
   });
 }
 function inFolder(document2, folder) {
@@ -65019,7 +65048,7 @@ function keptAfter(wordplay, kept, change, cause) {
     reply: cause.reply
   });
   const events = [
-    ...wordplay.parts.filter((part) => part.kind === "reveal" && part.condition !== null).filter((part) => now.has(part.id) && !was.has(part.id)).map((part) => event("given", part.id)),
+    ...wordplay.partsAndKeys.filter((part) => part.kind === "part" && part.condition !== null).filter((part) => now.has(part.id) && !was.has(part.id)).map((part) => event("given", part.id)),
     ...[...new Set(change.called ?? [])].filter((id) => blockNamed(wordplay, id)).map((id) => event("called", id, "tutor"))
   ];
   const page2 = change.page ?? kept.page;
@@ -65038,8 +65067,8 @@ function shownEvents(wordplay, events) {
       const block = blockNamed(wordplay, event.id);
       return block ? [{ ...event, name: blockName(block) }] : [];
     }
-    const part = wordplay.parts.find((one) => one.id === event.id);
-    if (!part || part.kind !== "reveal") return [];
+    const part = wordplay.partsAndKeys.find((one) => one.id === event.id);
+    if (!part || part.kind !== "part") return [];
     const name = part.name !== part.id ? part.name : "Something new";
     return [{ ...event, name }];
   });
@@ -65077,11 +65106,12 @@ function localWordplay(source, held, meta4, events = []) {
     ...meta4.editable ? { editable: true } : {},
     changed: meta4.changed,
     title: titleOf(wordplay) || meta4.stem,
-    page: readerPage(source, held, meta4.folder),
+    page: learnerPage(source, held, meta4.folder),
     given: wordplay.slotted.filter((part) => given.has(part.id)).map((part) => part.id),
     events: shownEvents(wordplay, events),
     openings: { tutor: openingOf(wordplay), chats: chatOpenings(wordplay) },
     adds: addsOf(wordplay),
+    justChat: isJustAChat(wordplay),
     standings: emptyStandings(
       meta4.stem,
       linkedWordplays(wordplay.document),
@@ -65265,13 +65295,13 @@ function nowOf(block) {
   }
   return asData(parts.join("; "));
 }
-var partsOf = (wordplay) => wordplay.parts.filter((part) => part.condition !== null);
+var partsOf = (wordplay) => wordplay.partsAndKeys.filter((part) => part.condition !== null);
 var writtenPartIds = (wordplay) => partsOf(wordplay).map((part) => part.id);
 var written = /* @__PURE__ */ new Map();
 function writtenBlocks(wordplay, source) {
   const had = written.get(source);
   if (had) return had;
-  const blocks = pageBlocks(readerDocument(source, writtenPartIds(wordplay)).body);
+  const blocks = pageBlocks(learnerDocument(source, writtenPartIds(wordplay)).body);
   if (written.size > 20) written.clear();
   written.set(source, blocks);
   return blocks;
@@ -65284,7 +65314,7 @@ function writtenText(blocks) {
   });
 }
 function shownNow(wordplay, source, view) {
-  const blocks = view.blocks?.length ? view.blocks : pageBlocks(readerDocument(source, view.held).body);
+  const blocks = view.blocks?.length ? view.blocks : pageBlocks(learnerDocument(source, view.held).body);
   const out = {};
   for (const { key: key3, block, rewritten } of named(keyed(writtenBlocks(wordplay, source)), blocks)) {
     const now = nowOf(block);
@@ -65455,14 +65485,14 @@ function tutorEnvelope(wordplay, source, title, view) {
   return {
     title,
     // Every note from the start, each led by its moment (SPEC.md, "Notes").
-    context: wordplay.contexts.filter((context) => context.text).map((context) => {
+    notes: wordplay.notes.filter((context) => context.text).map((context) => {
       const chat = wordplay.chats.find((one) => one.element.contains(context.element))?.name;
       return { id: context.id, text: context.text, ...chat ? { chat } : {} };
     }),
-    parts: wordplay.parts.filter((part) => part.condition !== null).map((part) => ({
+    parts: wordplay.partsAndKeys.filter((part) => part.condition !== null).map((part) => ({
       id: part.id,
       kind: part.kind,
-      ...part.kind === "reveal" ? { name: part.name } : { name: part.label },
+      ...part.kind === "part" ? { name: part.name } : { name: part.label },
       condition: part.condition,
       ...part.parent ? { inside: part.parent.id } : {}
     })),
@@ -65486,13 +65516,13 @@ function fieldsInWords(fields) {
   }).join("; ");
 }
 var WHAT = {
-  reveal: (name) => `The part "${name}"`,
+  part: (name) => `The part "${name}"`,
   key: (name) => `The calculator key "${name}"`
 };
 function envelopeBindings(envelope) {
   return {
     title: envelope.title,
-    context: envelope.context.map((one) => `${one.id}${one.chat ? ` (the chat "${one.chat}" alone)` : ""}: ${one.text}`).join("\n\n"),
+    notes: envelope.notes.map((one) => `${one.id}${one.chat ? ` (the chat "${one.chat}" alone)` : ""}: ${one.text}`).join("\n\n"),
     parts: envelope.parts.map(
       (one) => `- ${one.id}: ${WHAT[one.kind](one.name ?? "")}${one.inside ? `, inside ${one.inside}` : ""}; \`${one.id}.show()\` when ${one.condition}`
     ),
@@ -65740,7 +65770,7 @@ function localRoutes({ source, meta: meta4, trials: trials2, ask, folder }) {
   function wordplay(path2) {
     const conversation = new URLSearchParams(path2.split("?")[1] ?? "").get("conversation");
     const trial = find3(conversation);
-    const { note, downloadable, saveAfter, words: words2, problems, ...rest } = meta4();
+    const { downloadable, words: words3, problems, ...rest } = meta4();
     const wordplay2 = parseWordplay(source());
     return {
       ...localWordplay(
@@ -65752,10 +65782,8 @@ function localRoutes({ source, meta: meta4, trials: trials2, ask, folder }) {
       ...trial?.page ? { pageState: trial.page } : {},
       // The wall, for a file that shares (SPEC.md, "Sharing").
       ...sharing(wordplay2) ? { shared: wall(wordplay2) } : {},
-      ...note ? { note } : {},
       ...downloadable ? { downloadable } : {},
-      ...saveAfter ? { saveAfter } : {},
-      ...words2 ? { words: words2 } : {}
+      ...words3 ? { words: words3 } : {}
     };
   }
   async function state(init) {
@@ -65903,7 +65931,7 @@ function localRoutes({ source, meta: meta4, trials: trials2, ask, folder }) {
         at: one.at,
         guest: false,
         ...one.by === "tutor" ? { by: "tutor" } : {},
-        ...block?.names ? { who: { name: trial.simulated?.reader ?? "You", username: "", picture: null } } : {},
+        ...block?.names ? { who: { name: trial.simulated?.learner ?? "You", username: "", picture: null } } : {},
         ...block?.facts.length ? { facts } : {}
       };
     };
@@ -66073,421 +66101,10 @@ import http from "node:http";
 import https from "node:https";
 import { basename as basename3, dirname as dirname3, join as join8, resolve as resolve2, sep } from "node:path";
 
-// packages/player/src/bridge/publishing.ts
-init_define_WORDPLAY_ENGINE();
-import { existsSync as existsSync2, mkdirSync as mkdirSync3, readFileSync as readFileSync3, renameSync, statSync, writeFileSync as writeFileSync3 } from "node:fs";
-import { basename, dirname, join as join3 } from "node:path";
-var placesOf = (wordplay) => join3(dirname(wordplay), ".wordplay", "labs.json");
-function readPlaces(wordplay) {
-  try {
-    return JSON.parse(readFileSync3(placesOf(wordplay), "utf8"));
-  } catch {
-    return {};
-  }
-}
-function placeOf2(wordplay, site2) {
-  const found = readPlaces(wordplay)[new URL(site2).origin]?.[basename(wordplay)];
-  return found && typeof found.id === "string" ? found : null;
-}
-function keepPlace(wordplay, site2, place) {
-  const all = readPlaces(wordplay);
-  const origin = new URL(site2).origin;
-  all[origin] = { ...all[origin], [basename(wordplay)]: place };
-  mkdirSync3(dirname(placesOf(wordplay)), { recursive: true });
-  const temp = `${placesOf(wordplay)}.${process.pid}.tmp`;
-  writeFileSync3(temp, `${JSON.stringify(all, null, 2)}
-`);
-  renameSync(temp, placesOf(wordplay));
-}
-async function publishedCopy(labs2, wordplay, site2) {
-  const place = placeOf2(wordplay, site2);
-  if (!place || !labs2.status().signedIn) return null;
-  const response = await labs2.call(`/api/publish?id=${encodeURIComponent(place.id)}`);
-  if (!response.ok) return null;
-  const copy = await response.json().catch(() => null);
-  return copy?.ok ? copy : null;
-}
-function folderFiles(wordplay, file2) {
-  const folder = dirname(wordplay);
-  const paths = /* @__PURE__ */ new Set();
-  for (const reference of referencesIn(parseWordplay(file2).document)) {
-    const path2 = reference.relative ? folderPath(reference.url) : null;
-    if (path2) paths.add(path2);
-  }
-  return [...paths].flatMap((path2) => {
-    const where = join3(folder, path2);
-    if (!existsSync2(where) || !statSync(where).isFile()) return [];
-    return [{ path: path2, base64: readFileSync3(where).toString("base64") }];
-  });
-}
-async function publishFromDisk(labs2, wordplay, site2, listing) {
-  const file2 = readFileSync3(wordplay, "utf8");
-  const place = placeOf2(wordplay, site2);
-  const response = await labs2.call("/api/publish", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      file: file2,
-      files: folderFiles(wordplay, file2),
-      ...place ? { id: place.id, version: place.version } : {},
-      title: listing.title,
-      description: listing.description,
-      tags: listing.tags,
-      coverHash: listing.coverHash,
-      unlisted: listing.unlisted
-    })
-  });
-  const answer = await response.json().catch(() => null) ?? {};
-  if (response.ok && typeof answer.id === "string" && typeof answer.version === "string") {
-    keepPlace(wordplay, site2, { id: answer.id, version: answer.version });
-  }
-  return { status: response.status, answer };
-}
-
-// packages/player/src/bridge/engine.ts
-init_define_WORDPLAY_ENGINE();
-import { spawn as spawn3 } from "node:child_process";
-import { existsSync as existsSync3, mkdirSync as mkdirSync4, readFileSync as readFileSync4, writeFileSync as writeFileSync4 } from "node:fs";
-import { createRequire } from "node:module";
-import { homedir } from "node:os";
-import { join as join4 } from "node:path";
-
-// packages/ui/src/lib/svg-purify.ts
-init_define_WORDPLAY_ENGINE();
-function svgSanitizer(make, window2, options = {}) {
-  let purifier = null;
-  const sanitizer = () => {
-    if (purifier) return purifier;
-    purifier = make(window2());
-    purifier.addHook("afterSanitizeAttributes", (node2) => {
-      for (const attribute3 of ["href", "xlink:href", "src"]) {
-        const value = node2.getAttribute?.(attribute3);
-        if (value && /^(https?:)?\/\//i.test(value.trim())) node2.removeAttribute(attribute3);
-      }
-      for (const { name, value } of Array.from(node2.attributes ?? [])) {
-        if (/url\(\s*(?!['"]?#)/i.test(value)) node2.removeAttribute(name);
-      }
-    });
-    return purifier;
-  };
-  return (source) => {
-    const clean2 = sanitizer().sanitize(source, {
-      USE_PROFILES: { svg: true, svgFilters: true },
-      // foreignObject is an HTML escape hatch inside SVG, and the one element
-      // that reopens everything the SVG profile just closed.
-      FORBID_TAGS: [
-        "script",
-        "foreignObject",
-        "iframe",
-        "use",
-        ...options.inline ? ["style"] : []
-      ],
-      FORBID_ATTR: ["onload", "onerror", "onclick", "onmouseover"]
-    });
-    return /<svg[\s>]/i.test(clean2) ? clean2 : null;
-  };
-}
-
-// packages/ui/src/lib/tikz-draw.ts
-init_define_WORDPLAY_ENGINE();
-import { createHash } from "node:crypto";
-import { Worker } from "node:worker_threads";
-var RENDER_TIMEOUT_MS = 1e4;
-var LOAD_TIMEOUT_MS = 6e4;
-var WORKER_SOURCE = `
-const { parentPort, workerData } = require("node:worker_threads");
-const { createRequire } = require("node:module");
-const engine = createRequire(workerData.from)("node-tikzjax");
-const loaded = engine.load();
-loaded.catch(() => {});
-parentPort.on("message", async (input) => {
-  try {
-    await loaded;
-  } catch (error) {
-    parentPort.postMessage({ failed: "The diagram engine did not load (" + String(error && error.message || error) + ")." });
-    return;
-  }
-  parentPort.postMessage({ started: true });
-  const log = [];
-  const print = console.log;
-  console.log = (...parts) => void log.push(parts.map(String).join(" "));
-  let dvi;
-  try {
-    dvi = await engine.tex(input, { showConsole: true });
-  } catch {
-    // TeX stopped on the writer's source: its log says why.
-    parentPort.postMessage({ log });
-    return;
-  } finally {
-    console.log = print;
-  }
-  try {
-    parentPort.postMessage({ svg: await engine.dvi2svg(dvi) });
-  } catch (error) {
-    parentPort.postMessage({ failed: "The diagram engine could not convert it (" + String(error && error.message || error) + ")." });
-  }
-});
-`;
-function engineInWorker(from, timeoutMs) {
-  let worker = null;
-  let queue = Promise.resolve();
-  async function draw3(input2) {
-    const path2 = await from();
-    if (!worker) {
-      worker = new Worker(WORKER_SOURCE, { eval: true, workerData: { from: path2 } });
-      worker.unref();
-    }
-    const current = worker;
-    return new Promise((resolve4, reject) => {
-      const settle2 = () => {
-        clearTimeout(timer);
-        current.off("message", onMessage);
-        current.off("error", onError);
-        current.off("exit", onExit);
-      };
-      const kill = (error62) => {
-        settle2();
-        if (worker === current) worker = null;
-        void current.terminate();
-        reject(error62);
-      };
-      const tooLong = () => kill(new Error("That diagram took too long to draw."));
-      let timer = setTimeout(tooLong, Math.max(timeoutMs, LOAD_TIMEOUT_MS));
-      const onMessage = (reply) => {
-        if (reply.started) {
-          clearTimeout(timer);
-          timer = setTimeout(tooLong, timeoutMs);
-          return;
-        }
-        settle2();
-        if (typeof reply.svg === "string") resolve4(reply.svg);
-        else if (typeof reply.failed === "string") reject(new Error(reply.failed));
-        else reject(new TexError(texError(reply.log ?? [])));
-      };
-      const onError = (error62) => kill(new Error(`The diagram engine stopped (${error62.message}).`));
-      const onExit = () => kill(new Error("The diagram engine stopped."));
-      current.on("message", onMessage);
-      current.once("error", onError);
-      current.once("exit", onExit);
-      current.postMessage(input2);
-    });
-  }
-  return (input2) => {
-    const run2 = queue.then(() => draw3(input2));
-    queue = run2.catch(() => void 0);
-    return run2;
-  };
-}
-var TexError = class extends Error {
-  constructor() {
-    super(...arguments);
-    this.name = "TexError";
-  }
-};
-var LINES_BEFORE_SOURCE = 2;
-function texError(log) {
-  const at = log.findIndex((line2) => line2.startsWith("! "));
-  if (at === -1) return "TeX could not draw it.";
-  const what2 = log[at].slice(2).replace(/\.$/, "").trim();
-  const where = log.slice(at + 1, at + 8).find((line2) => /^l\.\d+/.test(line2));
-  const line = where ? Number(/^l\.(\d+)/.exec(where)[1]) - LINES_BEFORE_SOURCE : null;
-  const culprit = /undefined control sequence/i.test(what2) ? [...(where ?? "").matchAll(/\\[A-Za-z@]+/g)].pop()?.[0] : void 0;
-  const said2 = culprit ? `${what2} ${culprit}` : what2;
-  return line && line > 0 ? `${said2}, on line ${line}` : said2;
-}
-var MAX_REMEMBERED_FAILURES = 500;
-var BLACK = /(stroke|fill)="(#000|#000000|black)"/gi;
-var FONT_FAMILY = /font-family="([A-Za-z][A-Za-z0-9]*)"/g;
-function dressTikzSvg(svg) {
-  const themed = svg.replace(BLACK, '$1="currentColor"').replace(/^<svg /, '<svg class="tikz" fill="currentColor" ');
-  const families = [...new Set([...themed.matchAll(FONT_FAMILY)].map((match) => match[1]))];
-  if (families.length === 0) return themed;
-  const faces = families.map(
-    (family) => `@font-face{font-family:${family};src:url(/f/cm/${family}.ttf) format("truetype");font-display:block}`
-  ).join("");
-  return themed.replace(/^(<svg[^>]*>)/, `$1<style>${faces}</style>`);
-}
-var UNSAFE = "The drawing could not be made safe to show.";
-function tikzDrawer(deps) {
-  const render6 = engineInWorker(deps.engineFrom, deps.timeoutMs ?? RENDER_TIMEOUT_MS);
-  const failed2 = /* @__PURE__ */ new Map();
-  const recleaned = /* @__PURE__ */ new Map();
-  return async (source) => {
-    const hash2 = createHash("sha256").update(source.trim()).digest("hex");
-    const known2 = failed2.get(hash2);
-    if (known2 !== void 0) return { error: known2 };
-    let clean2 = recleaned.get(hash2);
-    if (clean2 === void 0) {
-      const cached2 = await deps.store.get(hash2);
-      if (cached2) {
-        clean2 = await deps.sanitize(cached2);
-        if (recleaned.size >= MAX_REMEMBERED_FAILURES) recleaned.clear();
-        recleaned.set(hash2, clean2);
-        if (clean2 === null) deps.onEngineFailure?.(new Error(UNSAFE));
-      }
-    }
-    if (clean2) return { svg: dressTikzSvg(clean2) };
-    if (clean2 === null) return { error: UNSAFE };
-    try {
-      const svg = await render6(`\\begin{document}
-${source}
-\\end{document}`);
-      const drawn = await deps.sanitize(svg);
-      if (!drawn) {
-        deps.onEngineFailure?.(new Error(UNSAFE));
-        return { error: UNSAFE };
-      }
-      await deps.store.put(hash2, drawn).catch((error62) => {
-        console.warn("[tikz] a drawing was not kept:", String(error62));
-      });
-      return { svg: dressTikzSvg(drawn) };
-    } catch (error62) {
-      const reason = error62.message;
-      if (failed2.size >= MAX_REMEMBERED_FAILURES) failed2.clear();
-      failed2.set(hash2, reason);
-      if (error62 instanceof TexError || !deps.onEngineFailure)
-        console.warn("[tikz] render failed:", reason);
-      else deps.onEngineFailure(error62);
-      return { error: reason };
-    }
-  };
-}
-
-// packages/player/src/bridge/engine.ts
-var ENGINE = typeof define_WORDPLAY_ENGINE_default === "undefined" ? { "node-tikzjax": "1.0.5", jsdom: "30.1.1", dompurify: "3.4.15" } : define_WORDPLAY_ENGINE_default;
-var cacheDir = () => process.env.WORDPLAY_CACHE_DIR || join4(homedir(), ".cache", "wordplay");
-var engineDir = () => join4(cacheDir(), "engine");
-var installing2 = /* @__PURE__ */ new Map();
-function ensureEngine() {
-  const dir = engineDir();
-  const known2 = installing2.get(dir);
-  if (known2) return known2;
-  const install = (async () => {
-    const stamp = join4(dir, "installed.json");
-    const wanted = JSON.stringify(ENGINE);
-    if (existsSync3(stamp) && readFileSync4(stamp, "utf8") === wanted) return;
-    mkdirSync4(dir, { recursive: true });
-    if (!existsSync3(join4(dir, "package.json"))) {
-      writeFileSync4(join4(dir, "package.json"), '{ "private": true }\n');
-    }
-    console.error(
-      "[wordplay] installing the diagram engine, once:",
-      Object.keys(ENGINE).join(", ")
-    );
-    await run(
-      process.platform === "win32" ? "npm.cmd" : "npm",
-      [
-        "install",
-        "--no-audit",
-        "--no-fund",
-        "--loglevel=error",
-        ...Object.entries(ENGINE).map(([name, version3]) => `${name}@${version3}`)
-      ],
-      dir
-    );
-    writeFileSync4(stamp, wanted);
-  })().catch((error62) => {
-    installing2.delete(dir);
-    throw error62;
-  });
-  installing2.set(dir, install);
-  return install;
-}
-function run(command, args, cwd) {
-  return new Promise((resolve4, reject) => {
-    const child = spawn3(command, args, {
-      cwd,
-      stdio: ["ignore", "ignore", "pipe"],
-      shell: process.platform === "win32"
-    });
-    let said2 = "";
-    child.stderr.on("data", (chunk) => said2 = (said2 + chunk.toString()).slice(-1500));
-    child.on("error", (error62) => reject(error62));
-    child.on(
-      "close",
-      (code) => code === 0 ? resolve4() : reject(new Error(`npm install failed (${code}): ${said2.trim()}`))
-    );
-  });
-}
-var load = () => createRequire(join4(engineDir(), "package.json"));
-var sanitize = null;
-var drawLocally = tikzDrawer({
-  engineFrom: async () => {
-    await ensureEngine();
-    return join4(engineDir(), "package.json");
-  },
-  sanitize: async (svg) => {
-    if (!sanitize) {
-      const required2 = load();
-      const purify = required2("dompurify");
-      const { JSDOM } = required2("jsdom");
-      sanitize = svgSanitizer(purify.default ?? purify, () => new JSDOM("").window, {
-        inline: true
-      });
-    }
-    return sanitize(svg);
-  },
-  store: {
-    get: async (hash2) => {
-      const file2 = join4(cacheDir(), "tikz", `${hash2}.svg`);
-      return existsSync3(file2) ? readFileSync4(file2, "utf8") : null;
-    },
-    put: async (hash2, svg) => {
-      mkdirSync4(join4(cacheDir(), "tikz"), { recursive: true });
-      writeFileSync4(join4(cacheDir(), "tikz", `${hash2}.svg`), svg);
-    }
-  }
-});
-
-// packages/player/src/player/shell.ts
-init_define_WORDPLAY_ENGINE();
-function playerShell(title = "A wordplay", host = "artifact", at = "") {
-  const escaped = title.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  return `<title>${escaped}</title>
-<link rel="stylesheet" href="${at}player.css" />
-<div data-shell class="mx-auto flex w-full max-w-[1400px] gap-0 2xl:max-w-[1680px]">
-  <main class="min-w-0 flex-1 overflow-x-clip border-line pb-20 md:border-x lg:max-w-[52rem] 2xl:max-w-[68rem]">
-    <span data-preview-page hidden></span>
-    <div id="player"${host === "bridge" ? ' data-host="bridge"' : ""}><p class="px-4 py-6 text-[14px] text-ink-muted">Opening the wordplay\u2026</p></div>
-  </main>
-</div>
-<script type="module" src="${at}player.js"></script>
-`;
-}
-var PLAYER_ARTIFACT = "https://claude.ai/artifact/ANSJdy2JRLb7Bo3S8bBfBf";
-
-// packages/player/src/bridge/preview-creator.ts
-init_define_WORDPLAY_ENGINE();
-import { randomUUID as randomUUID2 } from "node:crypto";
-
-// packages/player/src/lib/builder-turn.ts
-init_define_WORDPLAY_ENGINE();
-
-// packages/player/src/lib/measure.ts
-init_define_WORDPLAY_ENGINE();
-function measureFile(source) {
-  const text3 = source.trim();
-  if (!text3) return { file: 0, scripts: 0, context: 0 };
-  const document2 = parseWordplay(text3).document;
-  const outer = (elements) => elements.reduce((sum, element) => sum + element.outerHTML.length, 0);
-  const contexts = Array.from(document2.querySelectorAll("[data-context]")).filter(
-    (element) => !element.parentElement?.closest("[data-context]")
-  );
-  const scripted = Array.from(document2.querySelectorAll("script, style")).filter(
-    (element) => !element.closest("[data-context]")
-  );
-  const scripts = Math.min(outer(scripted), text3.length);
-  const context = Math.min(outer(contexts), text3.length - scripts);
-  return { file: text3.length - scripts - context, scripts, context };
-}
-
-// packages/player/src/lib/wordplay-guide.ts
-init_define_WORDPLAY_ENGINE();
-
 // packages/player/src/lib/prompts.ts
 init_define_WORDPLAY_ENGINE();
-import { existsSync as existsSync4, readFileSync as readFileSync5 } from "node:fs";
-import { join as join5 } from "node:path";
+import { existsSync as existsSync2, readFileSync as readFileSync3 } from "node:fs";
+import { join as join3 } from "node:path";
 
 // packages/player/src/lib/calc-symbols.ts
 init_define_WORDPLAY_ENGINE();
@@ -66834,18 +66451,18 @@ function render5(template, bindings) {
 
 // packages/player/src/lib/prompts.ts
 var cache = /* @__PURE__ */ new Map();
-function load2(name) {
+function load(name) {
   const had = cache.get(name);
   if (had !== void 0) return had;
   const [where, file2] = name === "spec" ? ["format", "SPEC.md"] : ["player/prompts", `${name}.md`];
   const dirs = process.env.PROMPTS_DIR ? [process.env.PROMPTS_DIR] : [
-    join5(
+    join3(
       /*turbopackIgnore: true*/
       process.cwd(),
       "packages",
       ...where.split("/")
     ),
-    join5(
+    join3(
       /*turbopackIgnore: true*/
       process.cwd(),
       "..",
@@ -66855,13 +66472,13 @@ function load2(name) {
     )
   ];
   const own2 = process.env.PROMPTS_DIR ? `${name}.md` : file2;
-  const path2 = dirs.map((dir) => join5(dir, own2)).find((one) => existsSync4(
+  const path2 = dirs.map((dir) => join3(dir, own2)).find((one) => existsSync2(
     /*turbopackIgnore: true*/
     one
-  )) ?? join5(dirs[0], own2);
+  )) ?? join3(dirs[0], own2);
   let source;
   try {
-    source = readFileSync5(
+    source = readFileSync3(
       /*turbopackIgnore: true*/
       path2,
       "utf8"
@@ -66875,14 +66492,14 @@ function load2(name) {
   return source;
 }
 function prompt(name, bindings) {
-  return render5(load2(name), bindings).trimEnd();
+  return render5(load(name), bindings).trimEnd();
 }
 function tutorDefault() {
   return prompt("tutor-default", {}).trim();
 }
 var count = (n) => n.toLocaleString("en-US");
 function specText() {
-  return render5(load2("spec"), {
+  return render5(load("spec"), {
     maxFile: count(MAX_FILE),
     maxCondition: count(MAX_CONDITION),
     maxDescription: count(MAX_ELEMENT_DESCRIPTION),
@@ -66914,27 +66531,488 @@ function specText() {
   }).replace(/\n{3,}/g, "\n\n").trim();
 }
 
+// packages/player/src/bridge/publishing.ts
+init_define_WORDPLAY_ENGINE();
+import { existsSync as existsSync3, mkdirSync as mkdirSync3, readFileSync as readFileSync4, renameSync, statSync, writeFileSync as writeFileSync3 } from "node:fs";
+import { basename, dirname, join as join4 } from "node:path";
+var placesOf = (wordplay) => join4(dirname(wordplay), ".wordplay", "labs.json");
+function readPlaces(wordplay) {
+  try {
+    return JSON.parse(readFileSync4(placesOf(wordplay), "utf8"));
+  } catch {
+    return {};
+  }
+}
+function placeOf2(wordplay, site2) {
+  const found = readPlaces(wordplay)[new URL(site2).origin]?.[basename(wordplay)];
+  return found && typeof found.id === "string" ? found : null;
+}
+function keepPlace(wordplay, site2, place) {
+  const all = readPlaces(wordplay);
+  const origin = new URL(site2).origin;
+  all[origin] = { ...all[origin], [basename(wordplay)]: place };
+  mkdirSync3(dirname(placesOf(wordplay)), { recursive: true });
+  const temp = `${placesOf(wordplay)}.${process.pid}.tmp`;
+  writeFileSync3(temp, `${JSON.stringify(all, null, 2)}
+`);
+  renameSync(temp, placesOf(wordplay));
+}
+async function publishedCopy(labs2, wordplay, site2) {
+  const place = placeOf2(wordplay, site2);
+  if (!place || !labs2.status().signedIn) return null;
+  const response = await labs2.call(`/api/publish?id=${encodeURIComponent(place.id)}`);
+  if (!response.ok) return null;
+  const copy = await response.json().catch(() => null);
+  return copy?.ok ? copy : null;
+}
+function folderFiles(wordplay, file2) {
+  const folder = dirname(wordplay);
+  const paths = /* @__PURE__ */ new Set();
+  for (const reference of referencesIn(parseWordplay(file2).document)) {
+    const path2 = reference.relative ? folderPath(reference.url) : null;
+    if (path2) paths.add(path2);
+  }
+  return [...paths].flatMap((path2) => {
+    const where = join4(folder, path2);
+    if (!existsSync3(where) || !statSync(where).isFile()) return [];
+    return [{ path: path2, base64: readFileSync4(where).toString("base64") }];
+  });
+}
+async function publishFromDisk(labs2, wordplay, site2, listing) {
+  const file2 = readFileSync4(wordplay, "utf8");
+  const place = placeOf2(wordplay, site2);
+  const response = await labs2.call("/api/publish", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      file: file2,
+      files: folderFiles(wordplay, file2),
+      ...place ? { id: place.id, version: place.version } : {},
+      title: listing.title,
+      description: listing.description,
+      tags: listing.tags,
+      coverHash: listing.coverHash,
+      unlisted: listing.unlisted
+    })
+  });
+  const answer = await response.json().catch(() => null) ?? {};
+  if (response.ok && typeof answer.id === "string" && typeof answer.version === "string") {
+    keepPlace(wordplay, site2, { id: answer.id, version: answer.version });
+  }
+  return { status: response.status, answer };
+}
+
+// packages/player/src/bridge/engine.ts
+init_define_WORDPLAY_ENGINE();
+import { spawn as spawn3 } from "node:child_process";
+import { existsSync as existsSync4, mkdirSync as mkdirSync4, readFileSync as readFileSync5, writeFileSync as writeFileSync4 } from "node:fs";
+import { createRequire } from "node:module";
+import { homedir } from "node:os";
+import { join as join5 } from "node:path";
+
+// packages/ui/src/lib/svg-purify.ts
+init_define_WORDPLAY_ENGINE();
+function svgSanitizer(make, window2, options = {}) {
+  let purifier = null;
+  const sanitizer = () => {
+    if (purifier) return purifier;
+    purifier = make(window2());
+    purifier.addHook("afterSanitizeAttributes", (node2) => {
+      for (const attribute3 of ["href", "xlink:href", "src"]) {
+        const value = node2.getAttribute?.(attribute3);
+        if (value && /^(https?:)?\/\//i.test(value.trim())) node2.removeAttribute(attribute3);
+      }
+      for (const { name, value } of Array.from(node2.attributes ?? [])) {
+        if (/url\(\s*(?!['"]?#)/i.test(value)) node2.removeAttribute(name);
+      }
+    });
+    return purifier;
+  };
+  return (source) => {
+    const clean2 = sanitizer().sanitize(source, {
+      USE_PROFILES: { svg: true, svgFilters: true },
+      // foreignObject is an HTML escape hatch inside SVG, and the one element
+      // that reopens everything the SVG profile just closed.
+      FORBID_TAGS: [
+        "script",
+        "foreignObject",
+        "iframe",
+        "use",
+        ...options.inline ? ["style"] : []
+      ],
+      FORBID_ATTR: ["onload", "onerror", "onclick", "onmouseover"]
+    });
+    return /<svg[\s>]/i.test(clean2) ? clean2 : null;
+  };
+}
+
+// packages/ui/src/lib/tikz-draw.ts
+init_define_WORDPLAY_ENGINE();
+import { createHash } from "node:crypto";
+import { Worker } from "node:worker_threads";
+var RENDER_TIMEOUT_MS = 1e4;
+var LOAD_TIMEOUT_MS = 6e4;
+var WORKER_SOURCE = `
+const { parentPort, workerData } = require("node:worker_threads");
+const { createRequire } = require("node:module");
+const engine = createRequire(workerData.from)("node-tikzjax");
+const loaded = engine.load();
+loaded.catch(() => {});
+parentPort.on("message", async (input) => {
+  try {
+    await loaded;
+  } catch (error) {
+    parentPort.postMessage({ failed: "The diagram engine did not load (" + String(error && error.message || error) + ")." });
+    return;
+  }
+  parentPort.postMessage({ started: true });
+  const log = [];
+  const print = console.log;
+  console.log = (...parts) => void log.push(parts.map(String).join(" "));
+  let dvi;
+  try {
+    dvi = await engine.tex(input, { showConsole: true });
+  } catch {
+    // TeX stopped on the writer's source: its log says why.
+    parentPort.postMessage({ log });
+    return;
+  } finally {
+    console.log = print;
+  }
+  try {
+    parentPort.postMessage({ svg: await engine.dvi2svg(dvi) });
+  } catch (error) {
+    parentPort.postMessage({ failed: "The diagram engine could not convert it (" + String(error && error.message || error) + ")." });
+  }
+});
+`;
+function engineInWorker(from, timeoutMs) {
+  let worker = null;
+  let queue = Promise.resolve();
+  async function draw3(input2) {
+    const path2 = await from();
+    if (!worker) {
+      worker = new Worker(WORKER_SOURCE, { eval: true, workerData: { from: path2 } });
+      worker.unref();
+    }
+    const current = worker;
+    return new Promise((resolve4, reject) => {
+      const settle2 = () => {
+        clearTimeout(timer);
+        current.off("message", onMessage);
+        current.off("error", onError);
+        current.off("exit", onExit);
+      };
+      const kill = (error62) => {
+        settle2();
+        if (worker === current) worker = null;
+        void current.terminate();
+        reject(error62);
+      };
+      const tooLong = () => kill(new Error("That diagram took too long to draw."));
+      let timer = setTimeout(tooLong, Math.max(timeoutMs, LOAD_TIMEOUT_MS));
+      const onMessage = (reply) => {
+        if (reply.started) {
+          clearTimeout(timer);
+          timer = setTimeout(tooLong, timeoutMs);
+          return;
+        }
+        settle2();
+        if (typeof reply.svg === "string") resolve4(reply.svg);
+        else if (typeof reply.failed === "string") reject(new Error(reply.failed));
+        else reject(new TexError(texError(reply.log ?? [])));
+      };
+      const onError = (error62) => kill(new Error(`The diagram engine stopped (${error62.message}).`));
+      const onExit = () => kill(new Error("The diagram engine stopped."));
+      current.on("message", onMessage);
+      current.once("error", onError);
+      current.once("exit", onExit);
+      current.postMessage(input2);
+    });
+  }
+  return (input2) => {
+    const run2 = queue.then(() => draw3(input2));
+    queue = run2.catch(() => void 0);
+    return run2;
+  };
+}
+var TexError = class extends Error {
+  constructor() {
+    super(...arguments);
+    this.name = "TexError";
+  }
+};
+var LINES_BEFORE_SOURCE = 2;
+function texError(log) {
+  const at = log.findIndex((line2) => line2.startsWith("! "));
+  if (at === -1) return "TeX could not draw it.";
+  const what2 = log[at].slice(2).replace(/\.$/, "").trim();
+  const where = log.slice(at + 1, at + 8).find((line2) => /^l\.\d+/.test(line2));
+  const line = where ? Number(/^l\.(\d+)/.exec(where)[1]) - LINES_BEFORE_SOURCE : null;
+  const culprit = /undefined control sequence/i.test(what2) ? [...(where ?? "").matchAll(/\\[A-Za-z@]+/g)].pop()?.[0] : void 0;
+  const said2 = culprit ? `${what2} ${culprit}` : what2;
+  return line && line > 0 ? `${said2}, on line ${line}` : said2;
+}
+var MAX_REMEMBERED_FAILURES = 500;
+var BLACK = /(stroke|fill)="(#000|#000000|black)"/gi;
+var FONT_FAMILY = /font-family="([A-Za-z][A-Za-z0-9]*)"/g;
+function dressTikzSvg(svg) {
+  const themed = svg.replace(BLACK, '$1="currentColor"').replace(/^<svg /, '<svg class="tikz" fill="currentColor" ');
+  const families = [...new Set([...themed.matchAll(FONT_FAMILY)].map((match) => match[1]))];
+  if (families.length === 0) return themed;
+  const faces = families.map(
+    (family) => `@font-face{font-family:${family};src:url(/f/cm/${family}.ttf) format("truetype");font-display:block}`
+  ).join("");
+  return themed.replace(/^(<svg[^>]*>)/, `$1<style>${faces}</style>`);
+}
+var UNSAFE = "The drawing could not be made safe to show.";
+function tikzDrawer(deps) {
+  const render6 = engineInWorker(deps.engineFrom, deps.timeoutMs ?? RENDER_TIMEOUT_MS);
+  const failed2 = /* @__PURE__ */ new Map();
+  const recleaned = /* @__PURE__ */ new Map();
+  return async (source) => {
+    const hash2 = createHash("sha256").update(source.trim()).digest("hex");
+    const known2 = failed2.get(hash2);
+    if (known2 !== void 0) return { error: known2 };
+    let clean2 = recleaned.get(hash2);
+    if (clean2 === void 0) {
+      const cached2 = await deps.store.get(hash2);
+      if (cached2) {
+        clean2 = await deps.sanitize(cached2);
+        if (recleaned.size >= MAX_REMEMBERED_FAILURES) recleaned.clear();
+        recleaned.set(hash2, clean2);
+        if (clean2 === null) deps.onEngineFailure?.(new Error(UNSAFE));
+      }
+    }
+    if (clean2) return { svg: dressTikzSvg(clean2) };
+    if (clean2 === null) return { error: UNSAFE };
+    try {
+      const svg = await render6(`\\begin{document}
+${source}
+\\end{document}`);
+      const drawn = await deps.sanitize(svg);
+      if (!drawn) {
+        deps.onEngineFailure?.(new Error(UNSAFE));
+        return { error: UNSAFE };
+      }
+      await deps.store.put(hash2, drawn).catch((error62) => {
+        console.warn("[tikz] a drawing was not kept:", String(error62));
+      });
+      return { svg: dressTikzSvg(drawn) };
+    } catch (error62) {
+      const reason = error62.message;
+      if (failed2.size >= MAX_REMEMBERED_FAILURES) failed2.clear();
+      failed2.set(hash2, reason);
+      if (error62 instanceof TexError || !deps.onEngineFailure)
+        console.warn("[tikz] render failed:", reason);
+      else deps.onEngineFailure(error62);
+      return { error: reason };
+    }
+  };
+}
+
+// packages/player/src/bridge/engine.ts
+var ENGINE = typeof define_WORDPLAY_ENGINE_default === "undefined" ? { "node-tikzjax": "1.0.5", jsdom: "30.1.1", dompurify: "3.4.15" } : define_WORDPLAY_ENGINE_default;
+var cacheDir = () => process.env.WORDPLAY_CACHE_DIR || join5(homedir(), ".cache", "wordplay");
+var engineDir = () => join5(cacheDir(), "engine");
+var installing2 = /* @__PURE__ */ new Map();
+function ensureEngine() {
+  const dir = engineDir();
+  const known2 = installing2.get(dir);
+  if (known2) return known2;
+  const install = (async () => {
+    const stamp = join5(dir, "installed.json");
+    const wanted = JSON.stringify(ENGINE);
+    if (existsSync4(stamp) && readFileSync5(stamp, "utf8") === wanted) return;
+    mkdirSync4(dir, { recursive: true });
+    if (!existsSync4(join5(dir, "package.json"))) {
+      writeFileSync4(join5(dir, "package.json"), '{ "private": true }\n');
+    }
+    console.error(
+      "[wordplay] installing the diagram engine, once:",
+      Object.keys(ENGINE).join(", ")
+    );
+    await run(
+      process.platform === "win32" ? "npm.cmd" : "npm",
+      [
+        "install",
+        "--no-audit",
+        "--no-fund",
+        "--loglevel=error",
+        ...Object.entries(ENGINE).map(([name, version3]) => `${name}@${version3}`)
+      ],
+      dir
+    );
+    writeFileSync4(stamp, wanted);
+  })().catch((error62) => {
+    installing2.delete(dir);
+    throw error62;
+  });
+  installing2.set(dir, install);
+  return install;
+}
+function run(command, args, cwd) {
+  return new Promise((resolve4, reject) => {
+    const child = spawn3(command, args, {
+      cwd,
+      stdio: ["ignore", "ignore", "pipe"],
+      shell: process.platform === "win32"
+    });
+    let said2 = "";
+    child.stderr.on("data", (chunk) => said2 = (said2 + chunk.toString()).slice(-1500));
+    child.on("error", (error62) => reject(error62));
+    child.on(
+      "close",
+      (code) => code === 0 ? resolve4() : reject(new Error(`npm install failed (${code}): ${said2.trim()}`))
+    );
+  });
+}
+var load2 = () => createRequire(join5(engineDir(), "package.json"));
+var sanitize = null;
+var drawLocally = tikzDrawer({
+  engineFrom: async () => {
+    await ensureEngine();
+    return join5(engineDir(), "package.json");
+  },
+  sanitize: async (svg) => {
+    if (!sanitize) {
+      const required2 = load2();
+      const purify = required2("dompurify");
+      const { JSDOM } = required2("jsdom");
+      sanitize = svgSanitizer(purify.default ?? purify, () => new JSDOM("").window, {
+        inline: true
+      });
+    }
+    return sanitize(svg);
+  },
+  store: {
+    get: async (hash2) => {
+      const file2 = join5(cacheDir(), "tikz", `${hash2}.svg`);
+      return existsSync4(file2) ? readFileSync5(file2, "utf8") : null;
+    },
+    put: async (hash2, svg) => {
+      mkdirSync4(join5(cacheDir(), "tikz"), { recursive: true });
+      writeFileSync4(join5(cacheDir(), "tikz", `${hash2}.svg`), svg);
+    }
+  }
+});
+
+// packages/player/src/player/shell.ts
+init_define_WORDPLAY_ENGINE();
+function playerShell(title = "A wordplay", at = "") {
+  const escaped = title.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const head = `<title>${escaped}</title>
+<link rel="stylesheet" href="${at}player.css" />`;
+  const body2 = `<div data-shell class="mx-auto flex w-full max-w-[1400px] gap-0 2xl:max-w-[1680px]">
+  <main class="min-w-0 flex-1 overflow-x-clip border-line pb-20 md:border-x lg:max-w-[52rem] 2xl:max-w-[68rem]">
+    <span data-preview-page hidden></span>
+    <div id="player"><p class="px-4 py-6 text-[14px] text-ink-muted">Opening the wordplay\u2026</p></div>
+  </main>
+</div>
+<script type="module" src="${at}player.js"></script>
+`;
+  return { head, body: body2 };
+}
+
+// packages/player/src/bridge/preview-wordplay-creator.ts
+init_define_WORDPLAY_ENGINE();
+import { randomUUID as randomUUID2 } from "node:crypto";
+
+// packages/player/src/lib/builder-turn.ts
+init_define_WORDPLAY_ENGINE();
+
+// packages/player/src/lib/measure.ts
+init_define_WORDPLAY_ENGINE();
+function measureFile(source) {
+  const text3 = source.trim();
+  if (!text3) return { file: 0, scripts: 0, notes: 0 };
+  const document2 = parseWordplay(text3).document;
+  const outer = (elements) => elements.reduce((sum, element) => sum + element.outerHTML.length, 0);
+  const noteElements = Array.from(document2.querySelectorAll("[data-context]")).filter(
+    (element) => !element.parentElement?.closest("[data-context]")
+  );
+  const scripted = Array.from(document2.querySelectorAll("script, style")).filter(
+    (element) => !element.closest("[data-context]")
+  );
+  const scripts = Math.min(outer(scripted), text3.length);
+  const notes = Math.min(outer(noteElements), text3.length - scripts);
+  return { file: text3.length - scripts - notes, scripts, notes };
+}
+
 // packages/player/src/lib/wordplay-guide.ts
-function wordplayGuide(host) {
-  return prompt("wordplay-guide", {
+init_define_WORDPLAY_ENGINE();
+
+// packages/player/src/lib/new-wordplay.ts
+init_define_WORDPLAY_ENGINE();
+
+// packages/format/src/blank.ts
+init_define_WORDPLAY_ENGINE();
+var BLANK_WORDPLAY = `<!doctype html>
+<html lang="en">
+<body data-wordplay="1" data-chat data-pages>
+</body>
+</html>
+`;
+
+// packages/player/src/lib/new-wordplay.ts
+var words = (text3) => text3.replace(/\s+/g, " ").trim();
+var paragraphsOf = (text3) => text3.split(/\n\s*\n/).map((one) => one.trim()).filter(Boolean);
+function hasTutorDefault(file2) {
+  if (!file2.trim()) return false;
+  const notes = mainNotesOf(parseWordplay(file2).body);
+  const [, first] = paragraphsOf(tutorDefault());
+  return notes !== null && first !== void 0 && words(plainNotesText(notes)).includes(words(first));
+}
+function withTutorDefault(file2) {
+  if (!file2.trim() || hasTutorDefault(file2)) return file2;
+  const wordplay = parseWordplay(file2);
+  const document2 = wordplay.document;
+  const paragraphs = paragraphsOf(tutorDefault()).flatMap((one) => {
+    const paragraph = document2.createElement("p");
+    paragraph.textContent = one;
+    return ["\n", paragraph];
+  });
+  const found = mainNotesOf(wordplay.body);
+  if (found) found.prepend(...paragraphs);
+  else {
+    const notes = document2.createElement("div");
+    notes.setAttribute("data-context", "");
+    notes.append(...paragraphs, "\n");
+    wordplay.body.prepend("\n", notes);
+  }
+  return serialize(document2);
+}
+var newWordplayFile = () => withTutorDefault(BLANK_WORDPLAY);
+
+// packages/player/src/lib/wordplay-guide.ts
+var starterFile = () => newWordplayFile().trimEnd();
+var FORMAT_WHERE = {
+  apart: "read the format with `get_guide part=format` before you write the file",
+  given: "the format follows this guide, in `<format>`"
+};
+function guidePath(host, format = host !== "connector") {
+  return prompt(`paths/${host}`, { format: format ? FORMAT_WHERE.given : FORMAT_WHERE.apart });
+}
+var formatPart = () => `
+
+<format>
+${specText()}
+</format>`;
+function wordplayGuide(host, format = host !== "connector") {
+  const guide = prompt("wordplay-guide", {
+    path: guidePath(host, format),
+    starter: starterFile(),
     editor: prompt("editor", {
       maxDescription: MAX_ELEMENT_DESCRIPTION.toLocaleString("en-US"),
       maxState: MAX_STATE.toLocaleString("en-US")
-    }),
-    // Wordplay's recommended notes on how to answer, which every wordplay's notes start from.
-    tutorDefault: tutorDefault().split(/\n\s*\n/).join("\n\n     "),
-    // The format, whole: the guide never restates it (SPEC.md).
-    spec: specText(),
-    claudeCode: host === "claude-code",
-    claudeAi: host === "claude-ai",
-    creator: host === "creator" || host === "creator-local",
-    onLabs: host === "creator",
-    connector: host === "connector",
-    // Labs' MCP server's tools are there: Claude Code's, through the plugin, and a connector's.
-    labsTools: host === "claude-code" || host === "connector",
-    // The page the claude.ai builder publishes each wordplay as, and where its files come from.
-    player: PLAYER_ARTIFACT,
-    playerShell: playerShell("The wordplay's title").trimEnd()
+    })
+  });
+  return format ? `${guide}${formatPart()}` : guide;
+}
+function wordplayCreatorBlocks(host) {
+  return prompt("wordplay-creator-blocks", {
+    starter: starterFile(),
+    onLabs: host === "wordplay-creator"
   });
 }
 
@@ -66971,7 +67049,7 @@ function changeLines(changes) {
 }
 function trialText(turns) {
   return turns.slice(-TRIAL_TURNS).map(
-    (turn) => `${turn.role === "user" ? "Student" : "Tutor"}: ${turn.content.slice(0, TRIAL_CHARS)}`
+    (turn) => `${turn.role === "user" ? "Learner" : "Tutor"}: ${turn.content.slice(0, TRIAL_CHARS)}`
   ).join("\n\n");
 }
 var MAX_CONTEXT = 24e4;
@@ -67011,10 +67089,12 @@ function pageWhere(file2, sent) {
 function builderPrompt(...args) {
   return builderParts(...args).pieces;
 }
-function builderParts(file2, changes, trial, material = [], host = "creator", wordplays = [], page2 = null, fresh = true, element = null, seen = { pictures: false, svgFiles: [] }, behavior = null) {
+function builderParts(file2, changes, trial, material = [], host = "wordplay-creator", wordplays = [], page2 = null, fresh = true, element = null, seen = { pictures: false, svgFiles: [] }, behavior = null) {
   const text3 = file2.trim();
   const tried = trialText(trial);
   const guide = `${wordplayGuide(host)}
+
+${wordplayCreatorBlocks(host)}
 
 `;
   const materialPiece = material.length ? `${prompt("material", {
@@ -67033,7 +67113,7 @@ ${one.text}
   const trialPiece = tried ? `${prompt("trial", { trial: tried })}
 
 ` : "";
-  const last = prompt("creator", {
+  const last = prompt("wordplay-creator", {
     file: text3,
     problems: text3 ? fileProblems(file2) : [],
     changes: changeLines(changes),
@@ -67047,7 +67127,7 @@ ${prompt("behavior", { element: element.trim(), appears: behavior.appears ?? "",
 
 ${prompt("element", { element: element.trim() })}`);
   const pieces = [guide, materialPiece, wordplaysText, trialPiece, last].filter(Boolean);
-  const sized = last.includes(text3) ? measureFile(text3) : { file: 0, scripts: 0, context: 0 };
+  const sized = last.includes(text3) ? measureFile(text3) : { file: 0, scripts: 0, notes: 0 };
   const measure = {
     guide: guide.length,
     ...materialPiece ? { material: materialPiece.length } : {},
@@ -67055,8 +67135,8 @@ ${prompt("element", { element: element.trim() })}`);
     ...trialPiece ? { trial: trialPiece.length } : {},
     file: sized.file,
     scripts: sized.scripts,
-    context: sized.context,
-    instructions: last.length - sized.file - sized.scripts - sized.context
+    notes: sized.notes,
+    instructions: last.length - sized.file - sized.scripts - sized.notes
   };
   return { pieces, measure };
 }
@@ -67100,10 +67180,10 @@ function lengthWithout(envelope, blank) {
 function tutorMeasure(envelope) {
   const whole = lengthWithout(envelope, []);
   const of = (keys2) => Math.max(0, whole - lengthWithout(envelope, keys2));
-  const context = of(["context"]);
+  const notes = of(["notes"]);
   const page2 = of(["page"]);
   const waiting = of(["parts"]);
-  return { rules: whole - context - page2 - waiting, context, page: page2, waiting };
+  return { rules: whole - notes - page2 - waiting, notes, page: page2, waiting };
 }
 function withNote(wordplay, source, view, conversation) {
   const last = conversation.at(-1);
@@ -67129,9 +67209,9 @@ init_define_WORDPLAY_ENGINE();
 // packages/player/src/lib/trial-report.ts
 init_define_WORDPLAY_ENGINE();
 var HIDDEN_RUN = 8;
-var words = (text3) => text3.toLowerCase().replace(/<[^>]+>/g, " ").split(/[^\p{L}\p{N}.]+/u).filter(Boolean);
-function runs2(text3, size) {
-  const list = words(text3);
+var words2 = (text3) => text3.toLowerCase().replace(/<[^>]+>/g, " ").split(/[^\p{L}\p{N}.]+/u).filter(Boolean);
+function runs(text3, size) {
+  const list = words2(text3);
   const out = /* @__PURE__ */ new Set();
   for (let at = 0; at + size <= list.length; at++) out.add(list.slice(at, at + size).join(" "));
   return out;
@@ -67141,11 +67221,11 @@ function partText(part) {
   for (const note of Array.from(copy.querySelectorAll("[data-context]"))) note.remove();
   return (copy.textContent ?? "").replace(/\s+/g, " ");
 }
-var partName = (part) => part.kind === "reveal" ? `the part "${part.name}"` : `the key "${part.label}"`;
-var isWithheld = (part) => part.kind === "reveal";
-function readerView(source, held, current = 0) {
+var partName = (part) => part.kind === "part" ? `the part "${part.name}"` : `the key "${part.label}"`;
+var isWithheld = (part) => part.kind === "part";
+function learnerView(source, held, current = 0) {
   const wordplay = parseWordplay(source);
-  const page2 = blocksText(pageBlocks(readerDocument(source, held).body, current)).join("\n");
+  const page2 = blocksText(pageBlocks(learnerDocument(source, held).body, current)).join("\n");
   const title = titleOf(wordplay);
   return `${title ? `# ${title}
 
@@ -67165,10 +67245,10 @@ function trialReport(source, turns, acts = []) {
     const given = givenParts(wordplay, held);
     const waiting = new Map(waitingParts(wordplay, before2).map((part) => [part.id, part]));
     const { text: text3, show } = readMarkers(turn.content);
-    const said2 = runs2(text3, HIDDEN_RUN);
-    for (const part of wordplay.parts) {
+    const said2 = runs(text3, HIDDEN_RUN);
+    for (const part of wordplay.partsAndKeys) {
       if (given.has(part.id) || !isWithheld(part)) continue;
-      const shared = [...runs2(partText(part), HIDDEN_RUN)].find((run2) => said2.has(run2));
+      const shared = [...runs(partText(part), HIDDEN_RUN)].find((run2) => said2.has(run2));
       if (shared)
         flags.push(
           `Reply ${reply} said words of ${partName(part)} before it was given: "${shared}".`
@@ -67180,10 +67260,10 @@ function trialReport(source, turns, acts = []) {
     }
     const fresh = held.filter((id) => !before2.includes(id));
     timeline.push(
-      `Reply ${reply}: ${fresh.length ? `gave ${fresh.map((id) => wordplay.parts.find((part) => part.id === id)).filter((part) => Boolean(part)).map(partName).join(", ")}` : "gave nothing"}`
+      `Reply ${reply}: ${fresh.length ? `gave ${fresh.map((id) => wordplay.partsAndKeys.find((part) => part.id === id)).filter((part) => Boolean(part)).map(partName).join(", ")}` : "gave nothing"}`
     );
     for (const act2 of acts.filter((one) => one.after === reply))
-      timeline.push(`  then the reader: ${act2.text}`);
+      timeline.push(`  then the learner: ${act2.text}`);
   }
   return { exchanges: reply, timeline, flags };
 }
@@ -67199,7 +67279,7 @@ async function simulate(source, persona, id, host) {
   const turns = [];
   const place = host.place;
   const placeChat = place && "chat" in place ? wordplay.chats.find((one) => one.name === place.chat) : void 0;
-  let held = placeChat ? wordplay.parts.filter((part) => part.element.contains(placeChat.element)).map((part) => part.id) : [];
+  let held = placeChat ? wordplay.partsAndKeys.filter((part) => part.element.contains(placeChat.element)).map((part) => part.id) : [];
   const chats = wordplay.chats.map((chat) => chat.name);
   const pages = pagesOf(wordplay.body).length ? wordplay.pages : [];
   const chatPage = new Map(
@@ -67229,7 +67309,7 @@ async function simulate(source, persona, id, host) {
     return { content: typed2, page: onPage };
   };
   const most = host.most ?? MAX_SAID2;
-  const placeWords = placeChat ? `the chat \u201C${placeChat.name}\u201D${pages.length > 1 ? `, on page ${onPage}` : ""}. Everything you write goes in it` : place ? `${pages.length > 1 ? `page ${onPage}, \u201C${pages[onPage - 1]?.name ?? ""}\u201D, and ` : ""}the tutor's general chat. Everything you write goes there, about what is on ${pages.length > 1 ? "that page" : "the page"}` : "";
+  const placeWords = placeChat ? `the chat \u201C${placeChat.name}\u201D${pages.length > 1 ? `, on page ${onPage}` : ""}. Everything you write goes in it` : place ? `${pages.length > 1 ? `page ${onPage}, \u201C${pages[onPage - 1]?.name ?? ""}\u201D, and ` : ""}the main chat. Everything you write goes there, about what is on ${pages.length > 1 ? "that page" : "the page"}` : "";
   const pageOf = /* @__PURE__ */ new Map();
   const typed = (content, at) => {
     const { chat, text: text3 } = chatOfMessage(content);
@@ -67246,7 +67326,7 @@ async function simulate(source, persona, id, host) {
       (turn, at) => turn.role === "user" ? { role: "assistant", content: typed(turn.content, at) } : { role: "user", content: readMarkers(turn.content).text }
     )
   ];
-  let ended = "the reader stopped";
+  let ended = "the learner stopped";
   try {
     for (let said2 = 0; said2 < most; said2++) {
       const spent2 = await host.spend?.() ?? null;
@@ -67254,26 +67334,26 @@ async function simulate(source, persona, id, host) {
         ended = spent2;
         break;
       }
-      const page2 = readerView(source, held, onPage - 1);
+      const page2 = learnerView(source, held, onPage - 1);
       const bound = {
         persona,
         pages: !place && pages.length > 1 ? "yes" : "",
         place: placeWords,
         most: String(most)
       };
-      const learner = prompt("learner", { ...bound, page: page2 });
-      const viewChars = learner.length - prompt("learner", { ...bound, page: "" }).length;
-      const reader = (await host.ask({
+      const learnerPrompt = prompt("learner", { ...bound, page: page2 });
+      const viewChars = learnerPrompt.length - prompt("learner", { ...bound, page: "" }).length;
+      const learner = (await host.ask({
         who: "learner",
-        system: [learner],
+        system: [learnerPrompt],
         messages: theirs(),
         maxTokens: LEARNER_MAX_TOKENS,
-        measure: { rules: learner.length - viewChars, page: viewChars }
+        measure: { rules: learnerPrompt.length - viewChars, page: viewChars }
       })).trim();
-      if (!reader || DONE.test(reader)) break;
-      const { content: message, page: where } = inTheirChat(reader.slice(0, MAX_TUTOR_MESSAGE));
+      if (!learner || DONE.test(learner)) break;
+      const { content: message, page: where } = inTheirChat(learner.slice(0, MAX_TUTOR_MESSAGE));
       pageOf.set(turns.length, where);
-      const blocks = pageBlocks(readerDocument(source, held).body, onPage - 1);
+      const blocks = pageBlocks(learnerDocument(source, held).body, onPage - 1);
       turns.push({
         role: "user",
         content: message,
@@ -67296,11 +67376,11 @@ async function simulate(source, persona, id, host) {
       const before2 = new Set(held);
       held = heldAfterReply(wordplay, held, tutor);
       const given = held.filter((one) => !before2.has(one)).map((one) => {
-        const part = wordplay.parts.find((each) => each.id === one);
+        const part = wordplay.partsAndKeys.find((each) => each.id === one);
         return part && "name" in part && part.name || one;
       });
       host.send({ role: "assistant", content: tutor, ...given.length ? { given } : {} });
-      if (said2 === most - 1) ended = `the reader had said ${most} things`;
+      if (said2 === most - 1) ended = `the learner had said ${most} things`;
     }
     host.send({ done: true, id, ended });
   } catch (error62) {
@@ -67355,7 +67435,7 @@ var LabsSignIn = class {
     const kept = this.kept();
     return kept.refresh ? { signedIn: true, ...kept.who ? { who: kept.who } : {} } : { signedIn: false };
   }
-  /** Where to send the author to sign in: Labs' consent page, the preview registered first. */
+  /** Where to send the creator to sign in: Labs' consent page, the preview registered first. */
   async start() {
     let { clientId } = this.kept();
     if (!clientId || this.kept().redirect !== this.redirect) {
@@ -67430,7 +67510,7 @@ var LabsSignIn = class {
       ...kept.who ? { who: kept.who } : {}
     });
   }
-  /** Labs, asked as the author: a fresh token once the last has run out, signed out when refused. */
+  /** Labs, asked as the creator: a fresh token once the last has run out, signed out when refused. */
   async call(path2, init = {}) {
     const kept = this.kept();
     if (!kept.refresh || !kept.clientId) throw new Error("Sign in to Wordplay to publish.");
@@ -67488,20 +67568,20 @@ function tutorName(model, effort) {
   return `${modelName(model)}${effort && effortApplies(model) ? ` at ${effort}` : ""}`;
 }
 function tutorsLine(trial) {
-  const runs3 = [];
+  const runs2 = [];
   for (const one of trial.usage ?? []) {
     if (!one.model) continue;
     const who = tutorName(one.model, one.effort);
-    const last = runs3[runs3.length - 1];
+    const last = runs2[runs2.length - 1];
     if (last && last.who === who) last.to = one.after;
-    else runs3.push({ who, from: one.after, to: one.after });
+    else runs2.push({ who, from: one.after, to: one.after });
   }
-  if (runs3.length === 0) {
+  if (runs2.length === 0) {
     return trial.tutor ? `Tutor: ${tutorName(trial.tutor.model, trial.tutor.effort)}.` : null;
   }
-  if (runs3.length === 1) return `Tutor: ${runs3[0].who}.`;
+  if (runs2.length === 1) return `Tutor: ${runs2[0].who}.`;
   const span = (run2) => run2.from === run2.to ? `reply ${run2.from}` : `replies ${run2.from} to ${run2.to}`;
-  return `Tutor: ${runs3.map((run2) => `${run2.who} for ${span(run2)}`).join(", then ")}.`;
+  return `Tutor: ${runs2.map((run2) => `${run2.who} for ${span(run2)}`).join(", then ")}.`;
 }
 function spent(trial) {
   const lines = [tutorsLine(trial), trial.usage?.length ? tokensLine(trial.usage) : null];
@@ -67516,7 +67596,7 @@ function tokensLine(usage) {
   return `Tokens: ${n(input2)} in${read ? ` (${n(read)} of them read from cache)` : ""}, ${n(sum((one) => one.output))} out, over ${plural2(usage.length, "reply", "replies")}.`;
 }
 function changesBetween(wordplay, before2, after2) {
-  return wordplay.reveals.filter((reveal) => after2.includes(reveal.id) && !before2.includes(reveal.id)).map((reveal) => `\u201C${reveal.name}\u201D appeared on the page.`);
+  return wordplay.parts.filter((part) => after2.includes(part.id) && !before2.includes(part.id)).map((part) => `\u201C${part.name}\u201D appeared on the page.`);
 }
 function actionWords({ name, value }) {
   return value === void 0 ? `pressed \u201C${name}\u201D` : `put ${JSON.stringify(value)} in \u201C${name}\u201D`;
@@ -67590,8 +67670,8 @@ async function body(request, limit = 1e6) {
     return {};
   }
 }
-function said(response, words2) {
-  const safe = words2.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+function said(response, words3) {
+  const safe = words3.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   response.writeHead(400, { "Content-Type": "text/html; charset=utf-8" });
   response.end(
     `<!doctype html><meta charset="utf-8"><title>Wordplay</title><p style="font:15px system-ui;padding:2rem">${safe} <a href="/preview/local">Back to the wordplay</a></p>`
@@ -67619,7 +67699,7 @@ function previewState(options) {
   };
 }
 
-// packages/player/src/bridge/preview-creator.ts
+// packages/player/src/bridge/preview-wordplay-creator.ts
 function build2(s, sent, response) {
   const file2 = typeof sent.file === "string" ? sent.file : "";
   if (file2.length > MAX_FILE) {
@@ -67634,7 +67714,7 @@ function build2(s, sent, response) {
     readChanges(sent.changes),
     readTurns(sent.trial, MAX_MESSAGE),
     [],
-    "creator-local",
+    "wordplay-creator-local",
     [],
     pageWhere(file2, sent.page),
     sent.fresh !== false,
@@ -67647,7 +67727,7 @@ function build2(s, sent, response) {
     messages,
     role: "builder",
     maxTokens: BUILD_MAX_TOKENS,
-    names: ["Author", "You"]
+    names: ["Creator", "You"]
   });
   return streamTo(s, response, reply, "The assistant");
 }
@@ -67677,7 +67757,7 @@ async function simulateOf(s, sent, response) {
   const persona = typeof sent.persona === "string" ? sent.persona.trim().slice(0, 400) : "";
   if (!file2.trim()) return json3(response, 400, { error: "There is no wordplay to try yet." });
   if (file2.length > MAX_FILE) return json3(response, 413, { error: "The wordplay is too long." });
-  if (!persona) return json3(response, 400, { error: "Say who the reader is." });
+  if (!persona) return json3(response, 400, { error: "Say who the learner is." });
   response.writeHead(200, {
     "Content-Type": "application/x-ndjson; charset=utf-8",
     "Cache-Control": "no-store"
@@ -67698,7 +67778,7 @@ async function simulateOf(s, sent, response) {
         system,
         messages,
         maxTokens,
-        names: who === "learner" ? ["Tutor", "You (the reader)"] : ["Student", "Tutor (you)"]
+        names: who === "learner" ? ["Tutor", "You (the learner)"] : ["Student", "Tutor (you)"]
       });
       asking = reply.cancel;
       let answer = "";
@@ -67843,7 +67923,7 @@ async function handle(s, request, response) {
   if (url2.pathname === "/preview/local" && request.method === "GET") return page(s, response);
   const raw = (request.url ?? "/").split("?")[0];
   if (raw.startsWith(PLAY)) return byPath(s, raw.slice(PLAY.length), url2, request, response);
-  if (/^\/preview\/(player|creator)\.(js|css)$/.test(url2.pathname)) {
+  if (/^\/preview\/(player|wordplay-creator)\.(js|css)$/.test(url2.pathname)) {
     return asset(s, url2.pathname.slice("/preview/".length), response);
   }
   if (url2.pathname === "/api/tikz" && request.method === "POST") {
@@ -67981,26 +68061,28 @@ function page(s, response) {
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta name="color-scheme" content="light dark">'
   ];
-  if (existsSync7(join8(s.options.player, "creator.js"))) {
-    const guide = `${s.options.site.replace(/\/$/, "")}/create/how`.replace(/"/g, "&quot;");
+  if (existsSync7(join8(s.options.player, "wordplay-creator.js"))) {
     const named2 = (title || "Wordplay").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const recommended = tutorDefault().replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     return response.end(
       [
         ...head,
         `<title>${named2}</title>`,
-        '<link rel="stylesheet" href="/preview/creator.css"></head>',
-        `<body><div id="creator" data-guide="${guide}"><p class="px-4 py-6 text-[14px]">Opening the wordplay\u2026</p></div>`,
-        '<script type="module" src="/preview/creator.js"></script>',
+        '<link rel="stylesheet" href="/preview/wordplay-creator.css"></head>',
+        `<body><div id="wordplay-creator" data-recommended="${recommended}"><p class="px-4 py-6 text-[14px]">Opening the wordplay\u2026</p></div>`,
+        '<script type="module" src="/preview/wordplay-creator.js"></script>',
         "</body></html>"
       ].join("")
     );
   }
+  const shell = playerShell(title ? `${title} \xB7 Preview` : "Preview");
   response.end(
     [
       ...head,
+      shell.head,
       "</head>",
       '<body class="min-h-screen">',
-      playerShell(title ? `${title} \xB7 Preview` : "Preview", "bridge"),
+      shell.body,
       "</body></html>"
     ].join("")
   );
@@ -68024,15 +68106,17 @@ function playPage(s, play, response) {
     "Content-Type": "text/html; charset=utf-8",
     "Cache-Control": "no-store"
   });
+  const shell = playerShell(`${title || play.stem} \xB7 Preview`, "/preview/");
   response.end(
     [
       "<!doctype html>",
       '<html lang="en"><head><meta charset="utf-8">',
       '<meta name="viewport" content="width=device-width, initial-scale=1">',
       '<meta name="color-scheme" content="light dark">',
+      shell.head,
       "</head>",
       '<body class="min-h-screen">',
-      playerShell(`${title || play.stem} \xB7 Preview`, "bridge", "/preview/"),
+      shell.body,
       "</body></html>"
     ].join("")
   );
@@ -68266,9 +68350,9 @@ async function answerOf(s, routes, route, url2, request, response) {
   return relay(response, answer ?? Response.json({ error: "Nothing here." }, { status: 404 }));
 }
 async function byPath(s, rest, url2, request, response) {
-  const refuse = (words2) => {
+  const refuse = (words3) => {
     response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-    response.end(words2);
+    response.end(words3);
   };
   const encoded = rest.split("/").filter(Boolean);
   let parts;
@@ -68381,7 +68465,7 @@ import { randomUUID as randomUUID5 } from "node:crypto";
 init_define_WORDPLAY_ENGINE();
 function hidden(element) {
   for (let at = element; at; at = at.parentElement)
-    if (hiddenFromReader(at)) return true;
+    if (hiddenFromLearner(at)) return true;
   return false;
 }
 function controlNamed(document2, name) {
@@ -68450,7 +68534,7 @@ function toggleChecked(document2, control2, want) {
   else control2.removeAttribute("checked");
 }
 function simulatedBlocks(source, held, operations) {
-  const document2 = readerDocument(source, held);
+  const document2 = learnerDocument(source, held);
   let refused = null;
   for (const operation of operations) refused = operate(document2, operation);
   return { blocks: pageBlocks(document2.body), refused };
@@ -68464,7 +68548,7 @@ function simulatedView(source, held, operations) {
 }
 
 // packages/player/src/bridge/preview-trials.ts
-function startTrial(s, reader, choice, on = currentOf(s)) {
+function startTrial(s, learner, choice, on = currentOf(s)) {
   const read = on ? files(s, on) : null;
   if (!read || !on) {
     throw new Error(
@@ -68487,7 +68571,7 @@ function startTrial(s, reader, choice, on = currentOf(s)) {
     lastAskedAt: (/* @__PURE__ */ new Date()).toISOString(),
     turns: [],
     held,
-    reader: reader.trim().slice(0, 300),
+    learner: learner.trim().slice(0, 300),
     operations: [],
     acts: [],
     tutor: { model: settings.model, effort: settings.effort }
@@ -68561,7 +68645,7 @@ function act(s, id, name, value) {
   const { refused } = simulatedBlocks(source, trial.held, operations);
   if (refused) throw new Error(refused);
   const held = trial.held;
-  const line = `The reader ${actionWords(action)}`;
+  const line = `The learner ${actionWords(action)}`;
   writeTrial(play.dir, play.stem, {
     ...trial,
     lastAskedAt: (/* @__PURE__ */ new Date()).toISOString(),
@@ -68602,7 +68686,7 @@ function reportOf(s, id, on) {
   if (!trial) throw new Error(id ? `There is no trial ${id} for ${play.stem}.` : "No trials yet.");
   const report = trialReport(read.source, trial.turns, trial.acts ?? []);
   return [
-    `## Trial ${trial.id}${trial.reader ? `: ${trial.reader}` : ""}`,
+    `## Trial ${trial.id}${trial.learner ? `: ${trial.learner}` : ""}`,
     "",
     `${plural2(report.exchanges, "exchange")}.`,
     "",
@@ -68624,19 +68708,19 @@ var Preview = class {
   open(path2) {
     return open3(this.s, path2);
   }
-  /** The reader's page before anything has held, and what is wrong with the file. */
+  /** The learner's page before anything has held, and what is wrong with the file. */
   wordplay() {
     return wordplayOf(this.s);
   }
-  /** The tutor's settings: the author's, else the site's tutor, else the defaults. */
+  /** The tutor's settings: the creator's, else the site's tutor, else the defaults. */
   settings() {
     return settingsOf(this.s);
   }
-  /** The creator's assistant's settings: the author's, else the site's builder, else Opus. */
+  /** Wordplay Creator's assistant's settings: the creator's, else the site's builder, else Opus. */
   builderSettings() {
     return builderSettingsOf(this.s);
   }
-  /** The trials of a play, newest first: the creator's when none is named. */
+  /** The trials of a play, newest first: Wordplay Creator's when none is named. */
   trials(play) {
     return trials(this.s, play);
   }
@@ -68656,17 +68740,17 @@ var Preview = class {
     return close2(this.s);
   }
   /**
-   * **A simulated reader's trial** (`/wordplay:trial`): the same turns as
+   * **A simulated learner's trial** (`/wordplay:trial`): the same turns as
    * the page's, driven by a subagent through the plugin's tools instead of
    * by a person. It is shown the page as a screen reader reads it, never the
    * context, and works its controls by name (`simulated-page.ts`); every
-   * trial is a file like the teacher's own, which `trial_report` reads.
+   * trial is a file like the creator's own, which `trial_report` reads.
    */
-  startTrial(reader, choice, on) {
-    return startTrial(this.s, reader, choice, on);
+  startTrial(learner, choice, on) {
+    return startTrial(this.s, learner, choice, on);
   }
   /**
-   * The reader's message in a simulated trial, and the tutor's reply as the
+   * The learner's message in a simulated trial, and the tutor's reply as the
    * page shows it, with what changed: the tutor's `SHOW`s given, its `DO`s
    * done on the page.
    */
@@ -68674,7 +68758,7 @@ var Preview = class {
     return say(this.s, id, said2);
   }
   /**
-   * **A simulated reader's act on the page** (`do_on_page`): a control by
+   * **A simulated learner's act on the page** (`do_on_page`): a control by
    * its accessible name, pressed, or given a value, on the page's markup
    * (`simulated-page.ts`). The page's scripts do not run here, so nothing is
    * given by it: the tutor reads the page with the next message, and judges
@@ -68685,7 +68769,7 @@ var Preview = class {
   }
   /**
    * What `trial_report` prints for one trial: the newest when none is named.
-   * Of the play named, else the one the trial ran on, else the creator's.
+   * Of the play named, else the one the trial ran on, else Wordplay Creator's.
    */
   report(id, on) {
     return reportOf(this.s, id, on);
@@ -68733,7 +68817,7 @@ server.registerTool(
   "preview_wordplay",
   {
     title: "Preview a wordplay on this machine",
-    description: "Open a wordplay in Wordplay's creator on this machine, as a reader sees it, to edit and try with the tutor running on the author's own Claude Code. The first time, it opens the author's browser where it can. Call it again to switch the creator to another wordplay; to try one without moving the creator, use the reader's preview by path it answers with. Answers with the address to give the author, the preview by path, and anything wrong with the file.",
+    description: "Open a wordplay in Wordplay Creator on this machine, as a learner sees it, to edit and try with the tutor running on the creator's own Claude Code. The first time, it opens the creator's browser where it can. Call it again to switch Wordplay Creator to another wordplay; to try one without moving Wordplay Creator, use the learner's preview by path it answers with. Answers with the address to give the creator, the preview by path, and anything wrong with the file.",
     inputSchema: {
       path: external_exports.string().min(1).describe("The .wplay file, its stem, or a folder with one, e.g. 'clocks.wplay'.")
     },
@@ -68751,11 +68835,11 @@ server.registerTool(
       const shown = browserOpened || (browserOpened = openInBrowser(opened.url));
       return say2(
         [
-          shown ? `The creator is open in the author's browser at ${opened.url}, on ${opened.stem}; ${opened.wordplay.tutor}. If they do not see it, give them that address.` : `Open ${opened.url} to try ${opened.stem} as a learner; ${opened.wordplay.tutor}. No browser was opened here: give the author that address.`,
+          shown ? `Wordplay Creator is open in the creator's browser at ${opened.url}, on ${opened.stem}; ${opened.wordplay.tutor}. If they do not see it, give them that address.` : `Open ${opened.url} to try ${opened.stem} as a learner; ${opened.wordplay.tutor}. No browser was opened here: give the creator that address.`,
           // In the desktop app's Code tab you can look at the page and use it yourself.
-          `In the Claude desktop app, show it in the Browser pane beside this conversation: it attaches to a running server by its bare address, so add {"name": "Wordplay preview", "url": "${opened.origin}", "port": ${new URL(opened.origin).port}} to "configurations" in .claude/launch.json (with "version": "0.0.1") and open it. ${opened.origin} leads to the preview. There you can see the wordplay as a reader does, and talk to the tutor to try it.`,
+          `In the Claude desktop app, show it in the Browser pane beside this conversation: it attaches to a running server by its bare address, so add {"name": "Wordplay preview", "url": "${opened.origin}", "port": ${new URL(opened.origin).port}} to "configurations" in .claude/launch.json (with "version": "0.0.1") and open it. ${opened.origin} leads to the preview. There you can see the wordplay as a learner does, and talk to the tutor to try it.`,
           ...opened.notes,
-          opened.play ? `A reader's preview of this file alone, the wordplay and the tutor without the creator, is at ${opened.play}. Any .wplay under ${opened.root} opens the same way by its path (/play/<path>), several at once, and the creator stays on ${opened.stem}.` : `A reader's preview by path opens any .wplay under ${opened.root} at ${opened.origin}/play/<path>; this file is outside that folder.`,
+          opened.play ? `A learner's preview of this file alone, the wordplay and the tutor without Wordplay Creator, is at ${opened.play}. Any .wplay under ${opened.root} opens the same way by its path (/play/<path>), several at once, and Wordplay Creator stays on ${opened.stem}.` : `A learner's preview by path opens any .wplay under ${opened.root} at ${opened.origin}/play/<path>; this file is outside that folder.`,
           "The page follows the files as they are edited. Each conversation is kept as a file in .trials beside the wordplay, and read_trials reads them.",
           problems.length ? `Wrong with it now:
 ${problems.map((problem) => `  ! ${problem}`).join("\n")}` : "Nothing wrong with it that the checks can see."
@@ -68770,9 +68854,11 @@ server.registerTool(
   "read_trials",
   {
     title: "Read the trials of a wordplay",
-    description: "The conversations the teacher has had with the tutor in this machine's preview, newest first, with the tutor's markers left in ([[SHOW: id]] when it judged a moment had come, [[DO: name]] when it operated the page, [[WRITE: name: words]] when it wrote on it), and the ids whose conditions held. Read them to see what a reader would meet before revising the wordplay. Of the wordplay the creator shows, or of the one at path.",
+    description: "The conversations the creator has had with the tutor in this machine's preview, newest first, with the tutor's markers left in ([[SHOW: id]] when it judged a moment had come, [[DO: name]] when it operated the page, [[WRITE: name: words]] when it wrote on it), and the ids whose conditions held. Read them to see what a learner would meet before revising the wordplay. Of the wordplay Wordplay Creator shows, or of the one at path.",
     inputSchema: {
-      path: external_exports.string().min(1).optional().describe("The .wplay file, its stem or its folder; the creator's wordplay when left out."),
+      path: external_exports.string().min(1).optional().describe(
+        "The .wplay file, its stem or its folder; Wordplay Creator's wordplay when left out."
+      ),
       take: external_exports.number().int().min(1).max(12).optional().describe("How many, newest first; 3 when left out.")
     },
     annotations: READS
@@ -68795,7 +68881,7 @@ server.registerTool(
           `## Trial ${trial.id} (last turn ${trial.lastAskedAt})`,
           "",
           ...trial.turns.map(
-            (turn) => `**${turn.role === "user" ? "Student" : "Tutor"}:** ${turn.content}`
+            (turn) => `**${turn.role === "user" ? "Learner" : "Tutor"}:** ${turn.content}`
           ),
           `Held: ${trial.held.length ? trial.held.join(", ") : "nothing yet"}.`
         ].join("\n\n")
@@ -68806,34 +68892,34 @@ server.registerTool(
 server.registerTool(
   "start_trial",
   {
-    title: "Start a simulated reader's trial",
-    description: "Begin a trial of a wordplay as a simulated reader, for an automated trial (the learner agent, /wordplay:trial). Answers with the trial's id and the page as a reader's screen reader first reads it, and never with the wordplay's context. Then talk to the tutor with say_to_tutor and use the page's controls with do_on_page. The tutor is the site's unless the teacher names another: pass it as model (and effort) to try the wordplay on that one. For trying a wordplay yourself, use preview_wordplay instead.",
+    title: "Start a simulated learner's trial",
+    description: "Begin a trial of a wordplay as a simulated learner, for an automated trial (the learner agent, /wordplay:trial). Answers with the trial's id and the page as a learner's screen reader first reads it, and never with the wordplay's notes. Then talk to the tutor with say_to_tutor and use the page's controls with do_on_page. The tutor is the site's unless the creator names another: pass it as model (and effort) to try the wordplay on that one. For trying a wordplay yourself, use preview_wordplay instead.",
     inputSchema: {
       path: external_exports.string().min(1).optional().describe(
-        "The .wplay file, its stem or its folder: the trial runs on it, and the creator stays on the wordplay it shows. Left out, the trial runs on the creator's wordplay; with none open, this opens it."
+        "The .wplay file, its stem or its folder: the trial runs on it, and Wordplay Creator stays on the wordplay it shows. Left out, the trial runs on Wordplay Creator's wordplay; with none open, this opens it."
       ),
-      reader: external_exports.string().min(1).max(300).describe(
-        "Who this reader is, in a sentence, so the report can say which trial was which."
+      learner: external_exports.string().min(1).max(300).describe(
+        "Who this learner is, in a sentence, so the report can say which trial was which."
       ),
       model: external_exports.string().min(1).optional().describe(
-        `The tutor's model for this trial, when the teacher asked for one: one of ${TUTOR_MODELS.join(", ")}, or the site's own. Leave it out for the site's own.`
+        `The tutor's model for this trial, when the creator asked for one: one of ${TUTOR_MODELS.join(", ")}, or the site's own. Leave it out for the site's own.`
       ),
-      effort: external_exports.enum(["low", "medium", "high", "xhigh", "max"]).optional().describe("The tutor's effort for this trial, when the teacher asked for one.")
+      effort: external_exports.enum(["low", "medium", "high", "xhigh", "max"]).optional().describe("The tutor's effort for this trial, when the creator asked for one.")
     },
     annotations: TRIAL
   },
-  async ({ path: path2, reader, model, effort }) => {
+  async ({ path: path2, learner, model, effort }) => {
     try {
       if (path2 && !preview.current()) await preview.open(path2);
       const trial = preview.startTrial(
-        reader,
+        learner,
         { model, effort },
         path2 ? findPlay(path2) : void 0
       );
       return say2(
         [
           `Trial ${trial.id} has begun on ${trial.stem}; the tutor is ${trial.tutor}.`,
-          "You are the reader. This is the page as your screen reader reads it:",
+          "You are the learner. This is the page as your screen reader reads it:",
           "",
           trial.page,
           "",
@@ -68849,10 +68935,10 @@ server.registerTool(
   "say_to_tutor",
   {
     title: "Say something to the tutor, in a simulated trial",
-    description: "The simulated reader's next message to the tutor, in a trial begun with start_trial. Answers with the tutor's reply as the page shows it, and what changed on the page (a part appearing, the tutor operating a control), with the page as it now reads when anything did.",
+    description: "The simulated learner's next message to the tutor, in a trial begun with start_trial. Answers with the tutor's reply as the page shows it, and what changed on the page (a part appearing, the tutor operating a control), with the page as it now reads when anything did.",
     inputSchema: {
       trial: external_exports.string().min(1).describe("The trial's id, from start_trial."),
-      message: external_exports.string().min(1).max(MAX_TUTOR_MESSAGE).describe("What the reader says.")
+      message: external_exports.string().min(1).max(MAX_TUTOR_MESSAGE).describe("What the learner says.")
     },
     annotations: TRIAL
   },
@@ -68879,7 +68965,7 @@ server.registerTool(
   "do_on_page",
   {
     title: "Use a control on the page, in a simulated trial",
-    description: "The simulated reader uses one of the page's controls, in a trial begun with start_trial: named as the page reads it (its label), pressed when no value is given, or given one (a field's text or number, a checkbox's true or false, a select's choice). Answers with what changed (a part appearing) and the page as it now reads. The tutor reads the page with the next message.",
+    description: "The simulated learner uses one of the page's controls, in a trial begun with start_trial: named as the page reads it (its label), pressed when no value is given, or given one (a field's text or number, a checkbox's true or false, a select's choice). Answers with what changed (a part appearing) and the page as it now reads. The tutor reads the page with the next message.",
     inputSchema: {
       trial: external_exports.string().min(1).describe("The trial's id, from start_trial."),
       control: external_exports.string().min(1).max(120).describe("The control's name, as the page reads it."),
@@ -68905,11 +68991,11 @@ server.registerTool(
   "trial_report",
   {
     title: "Report what a trial did",
-    description: "What one trial of the open wordplay did, read mechanically: what each of the tutor's replies gave and when, what the reader did on the page, and flags for what a machine sees better than the teacher: the tutor saying words of a part before it was given, a marker naming nothing waiting, a [[SHOW]] of a condition the page checks itself. It does not judge the teaching. Works on simulated trials and the teacher's own; the newest when no trial is named.",
+    description: "What one trial of the open wordplay did, read mechanically: what each of the tutor's replies gave and when, what the learner did on the page, and flags for what a machine sees better than the creator: the tutor saying words of a part before it was given, a marker naming nothing waiting, a [[SHOW]] of a condition the page checks itself. It does not judge the teaching. Works on simulated trials and the creator's own; the newest when no trial is named.",
     inputSchema: {
       trial: external_exports.string().min(1).optional().describe("The trial's id; the newest when left out."),
       path: external_exports.string().min(1).optional().describe(
-        "The .wplay file, its stem or its folder; the trial's own wordplay, else the creator's, when left out."
+        "The .wplay file, its stem or its folder; the trial's own wordplay, else Wordplay Creator's, when left out."
       )
     },
     annotations: READS
