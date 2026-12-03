@@ -36327,7 +36327,7 @@ init_define_WORDPLAY_ENGINE();
 
 // packages/player/src/bridge/site.ts
 init_define_WORDPLAY_ENGINE();
-var PREVIEW_BUILD = false ? "source" : "c037d2a9d20e";
+var PREVIEW_BUILD = false ? "source" : "4006593344f2";
 function modelOf(value) {
   const one = value;
   return one && typeof one.model === "string" && one.model ? { model: one.model, effort: typeof one.effort === "string" ? one.effort : null } : null;
@@ -49476,9 +49476,11 @@ function blocksOfElement(element, within) {
       kind: "chat",
       text: chatName(element),
       open: !element.hasAttribute("data-folded"),
+      ...element.hasAttribute("data-no-box") ? { noBox: true } : {},
       children: blocksIn2(element, reading),
       controls: []
     });
+  if (element.hasAttribute("data-chat-opening")) return blocksIn2(element, reading);
   if (element.classList.contains("wordplay-answer")) return finish(answerBlock(element));
   const picture2 = pictureIn(element);
   if (picture2 && !element.hasAttribute("data-description")) {
@@ -49623,7 +49625,7 @@ function headOf(block) {
     case "answer":
       return `Answer ${words3}${hidden2}`;
     case "chat":
-      return `Chat ${words3}${block.open ? "" : " (folded)"}${hidden2}`;
+      return `Chat ${words3}${block.noBox ? " (no box)" : ""}${block.open ? "" : " (folded)"}${hidden2}`;
     case "page":
       return `Page ${block.level ?? 1} of ${block.of ?? 1} ${words3}${block.open ? " (open)" : ""}`;
     case "fold":
@@ -49757,10 +49759,6 @@ function readableProblems(wordplay) {
           problems.push(
             `The chat "${name}" has no box (data-no-box), so its calculator is never drawn. Take data-calculator off it, or take data-no-box off.`
           );
-        if (element.hasAttribute("data-opening"))
-          problems.push(
-            `The chat "${name}" has no box (data-no-box), so its opening line is never shown. Take data-opening off it, or take data-no-box off.`
-          );
         if (!says)
           problems.push(
             `The chat "${name}" has no box (data-no-box) and no script says anything for the learner, so nobody can answer there. Give it buttons that call document.wordplay.say(text, "${name}"), or take data-no-box off.`
@@ -49843,9 +49841,9 @@ function readableProblems(wordplay) {
     problems.push(`Two parts have the id "${id}". Each part's id is its own.`);
   problems.push(...readSharedBlock(document2).problems);
   for (const element of Array.from(document2.querySelectorAll("[data-opening]"))) {
-    if (element !== body2 && !element.hasAttribute("data-chat"))
+    if (element !== body2)
       problems.push(
-        `data-opening goes on the <body> or a chat (data-chat), not on a ${describe3(element)}.`
+        `data-opening goes on the <body>, where it is the main chat's opening line, not on a ${describe3(element)}. A chat in the page opens with what is written inside it.`
       );
     const line = (element.getAttribute("data-opening") ?? "").replace(/\s+/g, " ").trim();
     if (line.length > MAX_OPENING)
@@ -49856,7 +49854,7 @@ function readableProblems(wordplay) {
   if (!addsOf(wordplay).chat) {
     if (body2?.hasAttribute("data-opening"))
       problems.push(
-        "This wordplay has no main chat (no data-chat on its <body>), so the opening line on its <body> is never shown. Put it on a chat in the page, or put data-chat on the <body>."
+        "This wordplay has no main chat (no data-chat on its <body>), so the opening line on its <body> is never shown. Write it inside a chat in the page, or put data-chat on the <body>."
       );
     if (!wordplay.chats.length && wordplay.partsAndKeys.some((part) => part.condition !== null))
       problems.push(
@@ -50131,14 +50129,6 @@ init_define_WORDPLAY_ENGINE();
 var squash5 = (text3) => text3.replace(/\s+/g, " ").trim();
 function openingOf(wordplay) {
   return squash5(wordplay.body?.getAttribute("data-opening") ?? "") || null;
-}
-function chatOpenings(wordplay) {
-  const lines = {};
-  for (const chat of wordplay.chats) {
-    const line = squash5(chat.element.getAttribute("data-opening") ?? "");
-    if (line && !(chat.name in lines)) lines[chat.name] = line;
-  }
-  return lines;
 }
 
 // packages/player/src/lib/frame-document.ts
@@ -65158,7 +65148,7 @@ function localWordplay(source, held, meta4, events = []) {
     page: learnerPage(source, held, meta4.folder),
     given: wordplay.slotted.filter((part) => given.has(part.id)).map((part) => part.id),
     events: shownEvents(wordplay, events),
-    openings: { tutor: openingOf(wordplay), chats: chatOpenings(wordplay) },
+    openings: { tutor: openingOf(wordplay) },
     adds: addsOf(wordplay),
     justChat: isJustAChat(wordplay),
     standings: emptyStandings(
@@ -65549,12 +65539,7 @@ function tutorEnvelope(wordplay, source, title, view) {
     pictures: view.pictures ?? 0,
     share: wordplay.shared?.tutor ? fieldsInWords(wordplay.shared.fields) : null,
     report: view.report ?? false,
-    openings: [
-      ...openingOf(wordplay) ? [`In your chat: ${openingOf(wordplay)}`] : [],
-      ...Object.entries(chatOpenings(wordplay)).map(
-        ([name, line]) => `In the chat \u201C${name}\u201D: ${line}`
-      )
-    ]
+    openings: openingOf(wordplay) ? [`In your chat: ${openingOf(wordplay)}`] : []
   };
 }
 function fieldsInWords(fields) {
@@ -65743,6 +65728,7 @@ function readBlocks(value) {
       if (count2(block.picture)) kept.picture = count2(block.picture);
       if (block.open === true) kept.open = true;
       if (block.hidden === true) kept.hidden = true;
+      if (block.noBox === true) kept.noBox = true;
       if (block.undescribed === true) kept.undescribed = true;
       if (Array.isArray(block.children)) {
         const children = read(block.children, depth + 1);
@@ -67429,7 +67415,8 @@ async function simulate(source, persona, id, host) {
         return part && "name" in part && part.name || one;
       });
       host.send({ role: "assistant", content: tutor, ...given.length ? { given } : {} });
-      if (said2 === most - 1) ended = `the learner had said ${most} things`;
+      if (said2 === most - 1)
+        ended = `the learner had said ${most} ${most === 1 ? "thing" : "things"}`;
     }
     host.send({ done: true, id, ended });
   } catch (error62) {

@@ -203,18 +203,20 @@ How to write it:
    - **A question asked where it arises** is a chat in the page, named for
      its subject, which is its tab ("The far side", never "Chat about …"),
      beside what a learner would want to talk through, with its own notes
-     inside it. Its first line, a question that starts
-     the conversation where the page cannot, is `data-opening` on it; the
-     main chat's is on the body.
+     inside it. It opens with what is written inside it, its first blocks,
+     drawn as the tutor's first bubble: a question or a scene that starts
+     the conversation where the page cannot, and any figure it needs.
+     `data-opening` is the body's alone, the main chat's first line.
    - **A link where a question arises** is a plain link: `<a
      href="#units">` to a chat in the page by its id, `<a href="#chat">` to
      the main chat. The link's words say what it opens.
    - **What Wordplay draws for it**: the body of a new wordplay declares
      it, `data-chat`, the main chat, and `data-pages`.
      Leave `data-chat` off a wordplay whose questions are all asked in
-     chats on the page, or that asks none; an opening line then goes on a
-     chat in the page, not the body. Leave `data-pages` off a page that
-     draws its own navigation or reads as one scroll, and off just a chat.
+     chats on the page, or that asks none; the opening is then written
+     inside a chat in the page, and the body has no `data-opening`. Leave
+     `data-pages` off a page that draws its own navigation or reads as one
+     scroll, and off just a chat.
    - **Something the tutor does on the page**, a case to show, a length
      to set, a line for a character to say, is a command of its block (the
      format's Acting on the page), whatever the block is, a paragraph or
@@ -526,7 +528,7 @@ were for.
 line each, a block inside another on the lines under it: a paragraph, a
 heading, a list or a quotation as its text, a formula as its source, a
 picture as its `alt`, a multiple-choice question as its question, its
-options and what the learner gave, a chat and a `data-pages` page by name;
+choices and what the learner gave, a chat and a `data-pages` page by name;
 an element of the creator's own as its `data-description` and its
 `data-state`; and under each, its commands, the controls in it by accessible
 name, a field with its value. Then what its live regions have announced.
@@ -577,7 +579,8 @@ host gives every part.
 A host must strip every element marked `data-context` before anything
 reaches the learner's browser. A part must reach the browser only once
 it is given, and without its `data-expect`; before that, nothing of it,
-or at most its stand-in.
+or at most its stand-in, kept only for a part directly in a `reserved` or
+`fixed` `data-container` (What Wordplay adds).
 
 ## Scripts
 
@@ -804,8 +807,12 @@ page, or to anything in one, opens that chat where it stands, and
 `href="#chat"` opens the main chat.
 
 **Chats in the page.** A `<div data-chat>` is a chat with the tutor drawn
-in it, after what it holds, named by its `aria-label`, else its first
-heading. Every chat of a wordplay, in the page or beside it, belongs to one
+in it, named by its `aria-label`, else its first heading. What it holds is
+its opening: Wordplay draws it inside the tutor's first bubble, above the
+chat's messages, which scroll under it. The bubble is an element of
+Wordplay's between the chat and its blocks, so the creator's CSS reaches
+them as descendants, not children; a chat holding nothing opens with no
+bubble. Every chat of a wordplay, in the page or beside it, belongs to one
 conversation: the tutor reads every message in order, knowing which chat
 it was said in, and answers in that chat; the main chat, where there is
 one, shows every message of every chat in order, those of a chat in the
@@ -815,9 +822,11 @@ says the message in the chat named `chat`; with none, or a name no chat
 has, in the main chat; with no main chat, the tutor
 reads it and answers, and the learner sees neither. Every chat has its box
 to write in, whatever blocks it holds, unless it is marked `data-no-box`:
-that chat is drawn by the creator, with no messages and no box of
-Wordplay's in it, and what the learner says there is said by the creator's
-own controls, through `say(text, chat)`.
+that chat is drawn by the creator, with no bubble, no messages and no box
+of Wordplay's in it; under the creator's own HTML the host draws the label
+"AI tutor" and a button that says the tutor can make mistakes, and what
+the learner says there is said by the creator's own controls, through
+`say(text, chat)`.
 
 **Math.** `$…$` in text is a formula and `$$…$$` one on its own line, drawn
 with KaTeX, a library that draws math, except inside `code`, `pre`,
@@ -840,15 +849,15 @@ Wordplay's attributes:
 | `data-key="…"` | A `<data>` | A key on the calculator of the field or chat it is in, never shown in the page: `number` (its text: `<data data-key="number">24 h</data>`), `constant` (its text the name, its `value` the value: `<data data-key="constant" value="9.81 m/s^2">g</data>`), `unit` (its text a unit: `m/s`), or `function` (a key from the calculator's library, by name). A key with a condition is put on the calculator once it holds, named `k1`, `k2`, and so on when it has no `id`, by its place among all the keys. |
 | `data-container="…"` | A `<div>` | How its parts appear: `stack`, one under another in the order they are given, taking no room before; `reserved`, the same, with room kept for all of them from the start; `fixed`, each in its own place, room kept for all of them; `group`, blocks kept together under the one condition of the `<div>`, drawing nothing of its own. |
 | `data-person="…"` | Any element | Filled with the learner of the entry its value names, as `person` draws them: `mine`, or the entry's place in `entries`, from 0 ("Sharing"). |
-| `data-opening="…"` | The `<body>`, or a chat | The tutor's first line in the main chat, or in that chat: shown before anything is said, Markdown and math as in any reply, and the tutor is told it. Without it, the host's own line. At most 400 characters. |
+| `data-opening="…"` | The `<body>` | The tutor's first line in the main chat: shown before anything is said, Markdown and math as in any reply, and the tutor is told it. Without it, the host's own line. At most 400 characters. A chat in the page opens with what is written inside it ("Chats in the page"). |
 
-**Containers.** In a `reserved` or `fixed` container, each part not yet
-given has a stand-in: a hidden copy with its class, style and stylesheet,
-every letter an `x`, nothing quoted in its stylesheet, nothing drawn, and no
-address of a picture or link. It says how much room the part takes and
-nothing of what it says; a picture keeps only its `height`. In a `stack` or
-`reserved` container, what has no condition comes first, then the parts in
-the order they were given.
+**Containers.** In a `reserved` or `fixed` container, each part directly in
+it not yet given has a stand-in: a hidden copy with its class, style and
+stylesheet, every letter an `x`, nothing quoted in its stylesheet, nothing
+drawn, and no address of a picture or link. It says how much room the part
+takes and nothing of what it says; a picture keeps only its `height`. In a
+`stack` or `reserved` container, what has no condition comes first, then
+the parts in the order they were given.
 
 **The name of a part**, in the chat and in the editor where the site's
 creators write, is its
@@ -947,16 +956,16 @@ Wordplay reports, and still reads the file, what follows. The file: no
 `data-wordplay` on the body; `data-wordplay` or `data-pages` on anything but
 the body; a declaration with a value. Notes: the body marked `data-context`;
 notes anywhere but directly in the body or a chat, on anything but a `<div>`
-(apart from a note on an option of a multiple-choice question), with a
+(apart from a note on a choice of a multiple-choice question), with a
 condition, or holding a control. Conditions: a condition on the body; a
 condition empty or over 400 characters; a `<section>` with a
 condition and no accessible name; a condition in a wordplay with no chat
 anywhere. Chats: unnamed, named as another, named like the box's placeholder
 ("Chat about …"), or inside notes; a link to `#chat` with no main chat; an
 element with the id `chat`; `data-opening` on the body with no main chat,
-`data-opening` on anything but the body or a chat, or over 400
+`data-opening` on anything but the body, or over 400
 characters; `data-no-box` on anything but a chat in the page, or with a
-value; a chat with no box that has a calculator or `data-opening`, or in a
+value; a chat with no box that has a calculator, or in a
 file whose scripts never call `say`. Commands: `data-command` on anything
 but a `<data>`, in no block with an `id`, not a name and its parameters,
 named `show`, or named twice on a block; one with no `title` or `data-when`,

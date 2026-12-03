@@ -194,18 +194,20 @@ How to write it:
    - **A question asked where it arises** is a chat in the page, named for
      its subject, which is its tab ("The far side", never "Chat about …"),
      beside what a learner would want to talk through, with its own notes
-     inside it. Its first line, a question that starts
-     the conversation where the page cannot, is `data-opening` on it; the
-     main chat's is on the body.
+     inside it. It opens with what is written inside it, its first blocks,
+     drawn as the tutor's first bubble: a question or a scene that starts
+     the conversation where the page cannot, and any figure it needs.
+     `data-opening` is the body's alone, the main chat's first line.
    - **A link where a question arises** is a plain link: `<a
      href="#units">` to a chat in the page by its id, `<a href="#chat">` to
      the main chat. The link's words say what it opens.
    - **What Wordplay draws for it**: the body of a new wordplay declares
      it, `data-chat`, the main chat, and `data-pages`.
      Leave `data-chat` off a wordplay whose questions are all asked in
-     chats on the page, or that asks none; an opening line then goes on a
-     chat in the page, not the body. Leave `data-pages` off a page that
-     draws its own navigation or reads as one scroll, and off just a chat.
+     chats on the page, or that asks none; the opening is then written
+     inside a chat in the page, and the body has no `data-opening`. Leave
+     `data-pages` off a page that draws its own navigation or reads as one
+     scroll, and off just a chat.
    - **Something the tutor does on the page**, a case to show, a length
      to set, a line for a character to say, is a command of its block (the
      format's Acting on the page), whatever the block is, a paragraph or

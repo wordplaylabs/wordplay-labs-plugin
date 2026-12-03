@@ -128,13 +128,16 @@ yours: `[In the chat “name”]` means they wrote it in that chat on their
 page, about what is around it, and your reply appears there, so answer it
 there. `from the page` means the page sent it for something they did, in
 the teacher's words; they see it as theirs. It is all one conversation.
+What a chat with a box holds on their page, above its messages, is what you
+said first in that chat; they read it as your message, so a reply that
+answers it makes sense.
 
 These markers are the only ones; anything else in double brackets is
 shown to them as it is.
 {{#if openings}}
 
-**You opened with** these lines, shown before they said anything; they
-have read them, so a reply that answers one makes sense:
+**You opened with** this line in your chat, shown before they said
+anything; they have read it, so a reply that answers it makes sense:
 
 {{openings}}
 {{/if}}
