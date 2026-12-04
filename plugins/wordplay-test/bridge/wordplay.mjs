@@ -36325,9 +36325,29 @@ init_define_WORDPLAY_ENGINE();
 // packages/player/src/lib/ai/stream.ts
 init_define_WORDPLAY_ENGINE();
 
+// packages/player/src/lib/own-models.ts
+init_define_WORDPLAY_ENGINE();
+var OWN_EFFORTS = ["low", "medium", "high", "xhigh", "max"];
+var OWN_MODEL_CHOICES = {
+  anthropic: [
+    { id: "claude-fable-5-2", name: "Fable 5.2", efforts: OWN_EFFORTS },
+    { id: "claude-opus-5-5", name: "Opus 5.5", efforts: OWN_EFFORTS },
+    { id: "claude-sonnet-5-5", name: "Sonnet 5.5", efforts: OWN_EFFORTS },
+    { id: "claude-haiku-5-5", name: "Haiku 5.5", efforts: OWN_EFFORTS }
+  ],
+  openai: [
+    { id: "gpt-6.2-astra", name: "GPT-6.2 Astra", efforts: OWN_EFFORTS },
+    { id: "gpt-6.2-sol", name: "GPT-6.2 Sol", efforts: OWN_EFFORTS },
+    { id: "gpt-6-astra", name: "GPT-6 Astra", efforts: OWN_EFFORTS },
+    { id: "gpt-6.1-sol", name: "GPT-6.1 Sol", efforts: OWN_EFFORTS },
+    { id: "gpt-6.1-terra", name: "GPT-6.1 Terra", efforts: OWN_EFFORTS },
+    { id: "gpt-6-luna", name: "GPT-6 Luna", efforts: OWN_EFFORTS }
+  ]
+};
+
 // packages/player/src/bridge/site.ts
 init_define_WORDPLAY_ENGINE();
-var PREVIEW_BUILD = false ? "source" : "4006593344f2";
+var PREVIEW_BUILD = false ? "source" : "8c60bae9d8fe";
 function modelOf(value) {
   const one = value;
   return one && typeof one.model === "string" && one.model ? { model: one.model, effort: typeof one.effort === "string" ? one.effort : null } : null;
@@ -36393,12 +36413,7 @@ function roleSettings(role, site2) {
     siteSetsNoEffort: Boolean(siteModel) && !siteEffort
   };
 }
-var TUTOR_MODELS = [
-  "claude-fable-5-1",
-  "claude-opus-5-5",
-  "claude-sonnet-5-5",
-  "claude-haiku-4-5-20251001"
-];
+var TUTOR_MODELS = OWN_MODEL_CHOICES.anthropic.map((one) => one.id);
 function effortApplies(model) {
   return !/^claude-/i.test(model) || takesEffort(model);
 }
