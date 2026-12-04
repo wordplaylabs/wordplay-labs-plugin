@@ -36347,7 +36347,7 @@ var OWN_MODEL_CHOICES = {
 
 // packages/player/src/bridge/site.ts
 init_define_WORDPLAY_ENGINE();
-var PREVIEW_BUILD = false ? "source" : "8c60bae9d8fe";
+var PREVIEW_BUILD = false ? "source" : "09d1a9b2471f";
 function modelOf(value) {
   const one = value;
   return one && typeof one.model === "string" && one.model ? { model: one.model, effort: typeof one.effort === "string" ? one.effort : null } : null;
@@ -67035,22 +67035,27 @@ function withTutorDefault(file2) {
 var newWordplayFile = () => withTutorDefault(BLANK_WORDPLAY);
 
 // packages/player/src/lib/wordplay-guide.ts
+var LABS = "https://wordplaylabs.com";
 var starterFile = () => newWordplayFile().trimEnd();
 var FORMAT_WHERE = {
   apart: "read the format with `get_guide part=format` before you write the file",
   given: "the format follows this guide, in `<format>`"
 };
-function guidePath(host, format = host !== "connector") {
-  return prompt(`paths/${host}`, { format: format ? FORMAT_WHERE.given : FORMAT_WHERE.apart });
+var withFormat = (host) => host !== "connector" && host !== "file";
+function guidePath(host, format = withFormat(host), site2 = LABS) {
+  return prompt(`paths/${host}`, {
+    format: format ? FORMAT_WHERE.given : FORMAT_WHERE.apart,
+    site: site2
+  });
 }
 var formatPart = () => `
 
 <format>
 ${specText()}
 </format>`;
-function wordplayGuide(host, format = host !== "connector") {
+function wordplayGuide(host, format = withFormat(host), site2 = LABS) {
   const guide = prompt("wordplay-guide", {
-    path: guidePath(host, format),
+    path: guidePath(host, format, site2),
     starter: starterFile(),
     editor: prompt("editor", {
       maxDescription: MAX_ELEMENT_DESCRIPTION.toLocaleString("en-US"),
