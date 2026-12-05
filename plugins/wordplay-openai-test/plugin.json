@@ -1,14 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wordplay-test",
-  "version": "2026.1204.185005",
+  "version": "2026.1205.50919",
   "description": "Write and publish wordplays from your own material.",
   "author": {
     "name": "Wordplay Labs",
     "email": "plugin@wordplaylabs.com",
     "url": "https://test.wordplaylabs.com"
   },
-  "homepage": "https://test.wordplaylabs.com/create/ai?app=chatgpt",
+  "homepage": "https://test.wordplaylabs.com/mcp?app=chatgpt",
   "repository": "https://github.com/wordplaylabs/wordplay-labs",
   "license": "Apache-2.0",
   "keywords": [

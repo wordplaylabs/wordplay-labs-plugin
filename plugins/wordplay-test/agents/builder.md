@@ -456,7 +456,7 @@ may call on a block, and one names a block:
 | Attribute | Where | Value | Means |
 |---|---|---|---|
 | `data-wordplay` | `<body>` | `"1"`, the version | This document is a wordplay. |
-| `data-context` | A `<div>` directly in the `<body>` | None | The creator's notes for the tutor. The learner never sees it. |
+| `data-context` | A `<div>` directly in the `<body>` | None | The creator's notes for the tutor. Never shown on the learner's page. |
 | `data-expect` | Any element the learner sees, or a calculator key | The condition, in prose | The element is given once the condition holds. |
 | `data-description` | The outermost element of a block the host cannot read itself: an element of the creator's own | What it is and how it can change, by the learner, its script or the tutor, in prose | All the tutor reads of the element. At most 300 characters. |
 | `data-state` | The same element | What it shows now, in prose | Its script rewrites it whenever that changes; the file's value is where it starts. At most 150 characters. |
@@ -588,6 +588,11 @@ reaches the learner's browser. A part must reach the browser only once
 it is given, and without its `data-expect`; before that, nothing of it,
 or at most its stand-in, kept only for a part directly in a `reserved` or
 `fixed` `data-container` (What Wordplay adds).
+
+These requirements are on what a host sends to show a learner the
+wordplay. A host may also give the file itself, whole, as a download a
+person asks for; Wordplay gives it to every person who can open the
+wordplay's page.
 
 ## Scripts
 

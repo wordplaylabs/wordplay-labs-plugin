@@ -4,7 +4,7 @@ Write and publish wordplays from your own material. Save them in Wordplay's
 creator, revise them together, and publish when you choose.
 
 Install Wordplay in Codex or
-[connect it in ChatGPT](https://test.wordplaylabs.com/create/ai?app=chatgpt), then say:
+[connect it in ChatGPT](https://test.wordplaylabs.com/mcp?app=chatgpt), then say:
 “Help me write a wordplay from my notes.”
 
 A Wordplay account and plugin access are required. Sign in to Wordplay in
